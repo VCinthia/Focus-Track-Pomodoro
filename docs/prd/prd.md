@@ -1,0 +1,124 @@
+# PRD - Widget Pomodoro
+
+Date: 2026-06-01
+Status: Draft Restored
+
+Source artifacts:
+
+- `docs/DOCUMENTACION_APP.md`
+- `Widget Pomodoro.pdf`
+- `Widget Pomodoro.fig`
+- Expected audio inventory in `resources/pomodoro-session-audios/`
+
+Security source:
+
+- `docs/security-baseline.md`
+
+## Vision
+
+Widget Pomodoro es una aplicacion de escritorio compacta para sostener sesiones de foco breves con una experiencia visual tranquila y musica local. La app debe sentirse como un acompanante pequeno: se abre, permite elegir una duracion nominal, reproduce una pista lofi, muestra progreso y guia el retorno a descanso o nueva seleccion.
+
+## Problem Statement
+
+Las herramientas de productividad suelen exigir configuracion, cuentas o metricas antes de empezar. Este MVP resuelve un caso mas simple: iniciar foco rapido, mantener una senal visual clara del tiempo y acompanarlo con audio local sin depender de servicios externos.
+
+## Product Goals
+
+- Iniciar una sesion con una decision principal: `15`, `30` o `45` minutos nominales.
+- Mantener interfaz compacta, visual y calma.
+- Reproducir audio local real para foco y descanso.
+- Usar duracion real del audio local como duracion efectiva.
+- Guiar el flujo posterior: descanso nominal para 15/30, retorno al selector para 45.
+- Registrar sesiones localmente para derivar contador diario.
+- Mantener el MVP local-first con Tauri, assets locales, sin contenido remoto y con security baseline.
+
+## Non-Goals
+
+- Cuentas, login o sincronizacion cloud.
+- Backend remoto.
+- Metricas avanzadas.
+- Calendarios, tareas o integraciones.
+- Playlists complejas.
+- Base de datos local en MVP.
+- CDNs, YouTube, iframes, scripts remotos o assets externos en runtime.
+- Updater automatico.
+- Secretos, tokens, credenciales, telemetria o envio de datos fuera de la maquina.
+
+## Users And Stakeholders
+
+- Usuaria principal: persona que quiere iniciar ciclos de foco rapido desde escritorio.
+- Stakeholder de producto/diseno: CinthiaRV.
+- Implementadores: agentes o desarrolladores ejecutando el plan Tauri + React + TypeScript bajo `docs/security-baseline.md`.
+
+## Scope Included
+
+- Pantalla `Starting`.
+- Selector nominal `15`, `30`, `45`.
+- Transiciones breves.
+- Temporizador con transcurrido, restante y barra de progreso.
+- Play/stop reversible.
+- Descanso nominal despues de 15/30.
+- Saltear descanso.
+- Finalizar/cancelar sesion activa.
+- Minimizar sin pausar.
+- Cerrar/concluir app.
+- Registro local y contador diario derivado.
+- Assets visuales y audios locales.
+- Footer `CinthiaRV - 2026`.
+- Ventana final fija `300 x 400 px`, no redimensionable.
+
+## Scope Excluded
+
+- Historial visual avanzado.
+- Estadisticas agregadas.
+- Seleccion avanzada de audio.
+- Persistencia remota.
+- Multiusuario.
+- Distribucion con updater.
+
+## MVP First Functional Slice
+
+El primer slice valido abre una ventana Tauri con capabilities, permissions y scopes minimos, muestra `Starting`, avanza a `Inicio`, permite elegir `15`, ejecuta una sesion pausible con audio local, registra sesion completada, entra en descanso nominal, permite saltearlo o completarlo y vuelve a `Inicio`.
+
+## Functional Requirements
+
+1. Al abrir la app, se muestra `Starting` y luego `Inicio`.
+2. `Inicio` ofrece `15`, `30`, `45`.
+3. Elegir `15` inicia preparacion y foco nominal de 15.
+4. Elegir `30` inicia foco nominal de 30.
+5. Elegir `45` inicia foco nominal de 45.
+6. Durante foco, la app muestra elapsed, remaining, progreso, pista actual y sesiones completadas hoy.
+7. Play/stop pausa y reanuda temporizador y audio.
+8. Finalizar/cancelar vuelve a `Inicio` y registra interrupcion si no se completo.
+9. Completar foco nominal 15 o 30 incrementa contador y navega a descanso.
+10. Completar foco nominal 45 incrementa contador y vuelve al selector.
+11. Descanso usa pista local de descanso y permite saltear.
+12. Completar o saltear descanso vuelve a `Inicio`.
+13. Minimizar no pausa estado ni audio.
+14. Cerrar con sesion activa registra interrupcion sin modal pesado.
+15. Audio se reproduce desde archivos locales offline.
+16. Registro local conserva inicio, fin, duracion nominal, duracion planificada real, duracion real, tipo, resultado y pista.
+17. La UI no carga contenido remoto en runtime.
+18. Las sesiones y descansos finalizan por duracion real del audio local asociado.
+19. `5 minutes rest session.mp3` es el descanso confirmado y dura `00:05:50.87`.
+20. `interlude session.mp3` queda reservado para interludio/transicion.
+
+## Non-Functional Requirements
+
+- Performance: widget fluido en `300 x 400`.
+- Reliability: timer derivado de timestamps y duracion real del audio.
+- Offline: MVP completo funciona sin red despues de instalar.
+- Privacy: datos de sesion permanecen locales.
+- Security: toda implementacion Tauri usa capabilities minimas, permissions explicitas y scopes restringidos.
+- Maintainability: separar dominio de sesion/timer/audio/persistencia de UI.
+- Accessibility baseline: controles con etiquetas accesibles y foco razonable.
+
+## Success Criteria
+
+- Flujo `open -> select -> focus -> complete -> break/select -> repeat/exit` funciona.
+- Contador diario se deriva de registros, no de contador aislado.
+- Audio visible coincide con pista reproducida.
+- Duracion efectiva viene del audio local.
+- Ventana final es fija y no redimensionable.
+- No hay dependencia de cuentas, cloud o servicios externos.
+- No hay runtime remoto, telemetria, updater automatico ni backend.

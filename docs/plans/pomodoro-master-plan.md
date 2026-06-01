@@ -1,0 +1,117 @@
+# Master Plan - Widget Pomodoro
+
+Date: 2026-06-01
+Status: P1 Closed - Ready For P2
+Owner: `CinthiaRV`
+
+Source docs:
+
+- `docs/DOCUMENTACION_APP.md`
+- `docs/prd/prd.md`
+- `docs/security-baseline.md`
+- `docs/engineering-readiness.md`
+- `docs/adr/0001-tauri-react-typescript-npm.md`
+- `docs/adr/0002-local-first-session-storage.md`
+- `docs/adr/0003-session-timer-audio-state-machine.md`
+- `docs/adr/0004-fixed-tauri-widget-window.md`
+
+## 1. Goal
+
+Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm, experiencia compacta, offline y guiada para sesiones nominales 15/30/45 con audio local, descanso y registro diario. Todo trabajo Tauri queda sujeto a capabilities minimas, permissions explicitas y scopes restringidos.
+
+## 2. Current Program State
+
+P1 fue cerrado con evidencia:
+
+- Git existe.
+- Scaffold Tauri/React/TypeScript/npm existe.
+- `package.json`, `src/`, `src-tauri/` existen.
+- `node_modules/` y `dist/` existen.
+- `npm run build` pasa.
+- `npm run tauri dev` abre la ventana base desde el entorno Build Tools documentado en `docs/engineering-readiness.md`.
+- El scaffold inicial no habilita remote capabilities, updater, shell/open, dialog, filesystem amplio ni permisos no usados.
+- Docs originales se perdieron y fueron restaurados.
+- Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
+
+Por lo tanto, P2 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null`, ventana `800 x 600`, y PowerShell normal sin MSVC/Windows SDK reparado.
+
+## 3. Execution Contract
+
+- Modo de ejecucion: Markdown local.
+- GitHub issues: no requeridos para el arranque.
+- Branch sugerida por wave: `pomodoro/p<n>-w<m>-<slug>`.
+- No avanzar a la siguiente fase sin cumplir gates de la fase previa.
+- Toda wave debe actualizar docs si cambia realidad tecnica.
+
+## 4. Non-Negotiable Rules
+
+1. Usar Tauri + React + TypeScript + npm.
+2. Mantener MVP local-first y offline.
+3. Ventana final fija `300 x 400`, no redimensionable.
+4. Contador diario derivado desde registro local.
+5. Separar pausa, cancelacion y cierre.
+6. Duracion efectiva desde audio local asociado.
+7. Opciones visibles `15`, `30`, `45` y descanso `5` son etiquetas nominales.
+8. No CDNs, YouTube, iframes, scripts remotos, assets externos, backend remoto ni telemetria.
+9. No filesystem amplio, updater automatico ni comandos nativos no justificados.
+10. Dependencias adicionales requieren justificacion.
+
+## 5. Phases
+
+1. P1 - Tooling y scaffold.
+2. P2 - Flujo de sesion y temporizador.
+3. P3 - UI, ventana y assets visuales.
+4. P4 - Audio local y persistencia.
+5. P5 - Verificacion y release.
+
+## 6. Sub-Plans
+
+- [x] P1. Tooling y scaffold
+  - `docs/plans/pomodoro-p1-tooling-scaffold-plan.md`
+  - Cerrar scaffold existente con evidencia, security baseline y readiness actualizado.
+
+- [ ] P2. Flujo de sesion y temporizador
+  - `docs/plans/pomodoro-p2-session-flow-plan.md`
+  - Implementar state machine, timer derivado desde audio local y reglas 15/30/45/break.
+
+- [ ] P3. UI, ventana y assets visuales
+  - `docs/plans/pomodoro-p3-ui-window-assets-plan.md`
+  - Construir experiencia visual compacta, ventana final fija y assets locales.
+
+- [ ] P4. Audio local y persistencia
+  - `docs/plans/pomodoro-p4-audio-persistence-plan.md`
+  - Verificar/montar audios locales, sincronizar audio con timer y guardar sesiones.
+
+- [ ] P5. Verificacion y release
+  - `docs/plans/pomodoro-p5-verification-release-plan.md`
+  - Cerrar pruebas, smoke checks, build y security review.
+
+## 7. Exit Criteria
+
+El programa termina solo cuando:
+
+- MVP cumple PRD.
+- App inicia, corre, pausa, completa, descansa, registra y cierra correctamente.
+- 15/30 completados abren descanso.
+- 45 completado vuelve al selector.
+- Duracion efectiva viene del audio local.
+- Contador diario deriva del registro local.
+- Ventana final `300 x 400`, fija y minimizable.
+- Audio local reproduce foco y descanso.
+- No hay runtime remoto, telemetry, backend ni updater.
+- Capabilities/permissions/scopes son minimos y documentados.
+- Filesystem no concede home/downloads/desktop/documents/full access.
+- Tests y smoke checks de P5 pasan.
+- Build Tauri genera artefacto verificable.
+
+## 8. Canonical Validation
+
+```powershell
+npm install
+npm run build
+npm test
+npm run tauri dev
+npm run tauri build
+rg -n "https://|http://|youtube|iframe|cdn|script src|telemetry|updater" src src-tauri package.json
+rg -n "capabilities|permissions|scope|fs:" src-tauri
+```

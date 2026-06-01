@@ -1,0 +1,316 @@
+# Widget Pomodoro - Documentacion De App
+
+## 1. Proposito
+
+Widget Pomodoro es una aplicacion de escritorio orientada a sesiones de foco breves, con una experiencia visual calmada y acompanada por una pista musical. La intencion es que la usuaria elija rapidamente una duracion, entre en modo foco con pocas distracciones y, al finalizar, el flujo la guie hacia descanso o hacia una nueva eleccion de sesion segun el tipo de foco elegido.
+
+El diseno base proviene del Figma/PDF original del proyecto. La app esta pensada como widget compacto, no como una suite de productividad completa.
+
+Este documento describe producto, alcance, comportamiento y experiencia. No define arquitectura interna, estructura de carpetas, formato de almacenamiento, capabilities, permissions, scopes ni decisiones internas de Tauri.
+
+## 2. Alcance Funcional Del MVP
+
+La primera version debe cubrir:
+
+- Pantalla inicial de carga.
+- Selector de duracion de foco nominal: 15, 30 o 45 minutos.
+- Temporizador visual con barra de progreso.
+- Control de reproduccion basico: play/stop, donde stop significa pausa reversible.
+- Texto contextual de sesion actual y musica activa.
+- Descanso nominal de 5 minutos posterior a sesiones de 15 y 30, con opcion de saltearlo.
+- Conteo visible de sesiones completadas en el dia.
+- Minimizar el widget.
+- Finalizar/cancelar la sesion actual sin cerrar toda la app.
+- Cierre/salida del widget cuando la usuaria decide concluir el trabajo.
+- Retorno al selector cuando corresponda.
+- Registro local de sesiones para derivar el contador diario.
+
+Fuera del alcance inicial:
+
+- Cuentas de usuario.
+- Cloud sync.
+- Backend remoto.
+- Calendarios, tareas o integraciones externas.
+- Metricas avanzadas de concentracion o productividad.
+- Playlists complejas.
+- Base de datos local, salvo decision futura justificada.
+- Updater automatico.
+- Telemetria, autenticacion, secretos, tokens o envio de datos fuera de la maquina.
+
+## 3. Nota Local Y Seguridad Del MVP
+
+El MVP es una aplicacion local de escritorio con Tauri como tecnologia objetivo. La experiencia de usuario no carga contenido remoto en runtime: no usa YouTube, CDNs, iframes, scripts remotos ni assets externos para funcionar.
+
+Los audios del MVP son archivos locales. Las opciones de 15, 30, 45 y descanso de 5 minutos son etiquetas nominales de producto: la duracion efectiva de cada sesion debe seguir la duracion real del archivo de audio local asociado, porque los audios pueden no durar exactamente el valor visible.
+
+Las imagenes y assets visuales deben venir del repositorio, del diseno original o de una fuente oficial/documentada antes de incorporarse al proyecto.
+
+Las restricciones tecnicas de Tauri, incluyendo capabilities, permissions y scopes, se documentan fuera de este documento en `docs/security-baseline.md`.
+
+## 4. Intencion De Experiencia
+
+La app debe sentirse simple, pequena y acompanante. La usuaria no deberia configurar mucho: abre el widget, elige cuanto quiere enfocarse, escucha una pista lofi y mira el progreso si lo necesita.
+
+Principios de experiencia:
+
+- Baja friccion: iniciar una sesion requiere una sola decision principal.
+- Interfaz tranquila: ilustraciones suaves, tipografia clara y pocos controles.
+- Flujo guiado: al terminar una sesion, la app decide el siguiente paso esperado.
+- Widget compacto: todo debe caber en una superficie pequena sin parecer dashboard.
+- Estados explicitos: carga, seleccion, transicion, foco, descanso, completado y salida.
+- Uso local: la app se comporta como reproductor/temporizador personal, sin depender de cuentas o servicios remotos.
+
+## 5. Pantallas Identificadas
+
+### Starting
+
+Muestra `Starting . . .` y luego avanza automaticamente a `Inicio`.
+
+Comportamiento:
+
+- Se muestra durante unos segundos al abrir la app.
+- No requiere interaccion.
+- Luego navega al selector de foco.
+
+### Inicio
+
+Pantalla de seleccion con el texto `How long would you like to focus?`.
+
+Opciones:
+
+- `15'`
+- `30'`
+- `45'`
+
+Comportamiento:
+
+- Al elegir `15'`, inicia transicion previa y luego foco nominal de 15 minutos.
+- Al elegir `30'`, entra en foco nominal de 30 minutos.
+- Al elegir `45'`, entra en foco nominal de 45 minutos.
+- El control de cierre navega a salida o cierra la ventana segun implementacion aprobada.
+
+### Transiciones
+
+Textos detectados:
+
+- `Enjoy your focus track`
+- `Focus mode begins in 3... 2... 1`
+
+Comportamiento:
+
+- Funcionan como preparacion o cuenta regresiva.
+- Son breves.
+- Luego navegan a la sesion de foco correspondiente.
+
+### Focus 15
+
+Texto esperado:
+
+- `Focus: 15 minutes | Now Playing: Lofi Desk Study Beat`
+
+Comportamiento:
+
+- Temporizador inicia en `00:00`.
+- El restante se calcula desde la duracion real del audio local asociado a `15'`.
+- Al completar el audio local de la sesion nominal de 15 minutos, navega a descanso nominal de 5 minutos.
+- El descanso posterior puede saltearse desde la pantalla de descanso.
+
+### Focus 30
+
+Texto esperado:
+
+- `Focus: 30 minutes | Now Playing: Lofi Desk Study Beat`
+
+Comportamiento:
+
+- Temporizador inicia en `00:00`.
+- El restante se calcula desde la duracion real del audio local asociado a `30'`.
+- Al completar el audio local de la sesion nominal de 30 minutos, navega a descanso nominal de 5 minutos.
+
+### Focus 45
+
+Texto esperado:
+
+- `Focus: 45 minutes | Now Playing: Lofi Desk Study Beat`
+
+Comportamiento confirmado:
+
+- Temporizador inicia en `00:00`.
+- El restante se calcula desde la duracion real del audio local asociado a `45'`.
+- Al completar el audio local de la sesion nominal de 45 minutos, no inicia descanso automatico obligatorio.
+- Una vez finalizada, vuelve a `Inicio` para elegir nuevamente.
+
+### Descanso
+
+Texto esperado:
+
+- `Relax: 5 minutes | Now Playing: Tea Time Lofi`
+
+Comportamiento:
+
+- Se usa despues de sesiones nominales de 15 o 30 minutos.
+- Temporizador inicia en `00:00`.
+- El restante se calcula desde la duracion real de `5 minutes rest session.mp3`, confirmada en planificacion como `00:05:50.87`.
+- Al completar el descanso, vuelve a `Inicio`.
+- Puede saltearse manualmente.
+- Si se saltea, se registra como descanso salteado.
+
+### Session Completed
+
+Texto detectado:
+
+- `Session completed - break starts in 3... 2... 1`
+
+Uso recomendado:
+
+- Pantalla breve de transicion cuando una sesion finaliza.
+- Para `15'` y `30'`, puede preceder al descanso nominal.
+- Para `45'`, si se usa, termina en `Inicio`, no en descanso automatico.
+
+### Exit
+
+Texto detectado:
+
+- `GoodBye`
+
+Comportamiento:
+
+- Se alcanza desde el control de cierre.
+- Puede cerrar la ventana inmediatamente o mostrar brevemente despedida.
+- Cerrar representa concluir el trabajo con la app.
+- Si hay sesion activa al cerrar, se registra como interrumpida sin modal pesado.
+
+## 6. Flujo Principal
+
+```mermaid
+flowchart TD
+    Start["Starting"] -->|timeout| Inicio["Inicio: elegir duracion"]
+    Inicio -->|elige 15| T1["Transition"]
+    T1 --> Focus15["Focus 15 nominal"]
+    Inicio -->|elige 30| Focus30["Focus 30 nominal"]
+    Inicio -->|elige 45| Focus45["Focus 45 nominal"]
+    Focus15 -->|completa audio local| Done15["Sesion completada"]
+    Focus30 -->|completa audio local| Done30["Sesion completada"]
+    Done15 --> Break5["Relax 5 nominal"]
+    Done30 --> Break5
+    Break5 -->|completa audio local| Inicio
+    Break5 -->|saltear descanso| Inicio
+    Focus45 -->|completa audio local| Done45["Sesion completada"]
+    Done45 --> Inicio
+    Focus15 -->|cancelar| Inicio
+    Focus30 -->|cancelar| Inicio
+    Focus45 -->|cancelar| Inicio
+    Inicio -->|cerrar| Exit["Exit"]
+```
+
+## 7. Temporizador
+
+Los estados visuales del Figma (`start`, `Medium`, `complete`) no deben implementarse como saltos fijos. La implementacion debe derivar estado, restante y progreso desde timestamps y duracion real del audio:
+
+- `sessionDuration = duracion real del audio local seleccionado`
+- `elapsed = now - sessionStart - pausas acumuladas`
+- `remaining = sessionDuration - elapsed`
+- `progress = elapsed / sessionDuration`
+
+Formato visible:
+
+- Tiempo transcurrido: `MM:SS`.
+- Tiempo restante: `-MM:SS`.
+- Al completar: duracion real final del audio local en `MM:SS` y restante `--:--`.
+
+## 8. Controles
+
+### Play/Stop
+
+- `play` inicia o reanuda temporizador y audio.
+- `stop` pausa temporizador y audio.
+- Stop no cancela ni completa la sesion.
+
+### Saltear Descanso
+
+- Solo aparece durante descanso.
+- Finaliza el descanso y vuelve a `Inicio`.
+- No cuenta como foco completado.
+- Se registra como descanso salteado.
+
+### Finalizar Sesion Actual
+
+- Disponible durante foco y descanso.
+- Vuelve a `Inicio`.
+- Si una sesion de foco no llego a la duracion real del audio objetivo, se registra como interrumpida.
+- No cierra la aplicacion completa.
+
+### Minimizar
+
+- Minimiza a la barra de tareas normal.
+- No pausa sesion ni audio.
+- Al restaurar, mantiene temporizador, progreso, pista y estado.
+- La ventana no debe ser redimensionable.
+
+## 9. Fuente De Audio
+
+Ubicacion esperada:
+
+- `resources/pomodoro-session-audios/15 minutes session.mp3`
+- `resources/pomodoro-session-audios/30 minutes session.mp3`
+- `resources/pomodoro-session-audios/45 minutes session.mp3`
+- `resources/pomodoro-session-audios/5 minutes rest session.mp3`
+- `resources/pomodoro-session-audios/interlude session.mp3`
+
+Uso esperado:
+
+- `15 minutes session.mp3`, `30 minutes session.mp3` y `45 minutes session.mp3` son foco.
+- `5 minutes rest session.mp3` es descanso; duracion real esperada `00:05:50.87`.
+- `interlude session.mp3` es interludio/transicion.
+- Las sesiones finalizan por duracion real del audio local asociado.
+- El texto `Now Playing` debe corresponder al archivo realmente reproducido.
+
+## 10. Registro Local
+
+La app guarda un registro local de sesiones para derivar el contador diario visible.
+
+Datos conceptuales por sesion:
+
+- Inicio y fin.
+- Duracion nominal seleccionada.
+- Duracion planificada real derivada del audio local.
+- Duracion real.
+- Tipo: `focus` o `break`.
+- Resultado: `completed`, `paused`, `skipped` o `interrupted`.
+- Pista usada.
+
+Reglas:
+
+- Una sesion de foco cuenta como completada solo si llega a la duracion real del audio objetivo.
+- Una sesion pausada no se duplica.
+- Cancelar registra `interrupted`.
+- Descanso salteado registra `skipped`.
+- Cerrar con sesion activa registra `interrupted`.
+
+## 11. Requisitos Visuales
+
+- Footer visible: `CinthiaRV - 2026`.
+- Tamano fijo objetivo: `300 x 400 px`.
+- Ventana no redimensionable.
+- Ilustraciones locales alineadas a estado: inicio, foco, descanso, salida.
+- Jerarquia: imagen, texto de estado, temporizador/progreso, controles.
+- No cargar assets desde URLs remotas.
+
+## 12. Criterios De Aceptacion MVP
+
+- Al abrir, muestra `Starting` y luego `Inicio`.
+- Desde `Inicio`, permite iniciar opciones nominales 15, 30 o 45.
+- Temporizador muestra transcurrido, restante y progreso.
+- Play/stop pausa y reanuda.
+- Minimizar no pausa.
+- Cancelar/finalizar sesion activa no cierra toda la app.
+- 15 y 30 completadas llevan a descanso nominal.
+- 45 completada vuelve al selector.
+- El contador diario se deriva del registro local.
+- Descanso vuelve a `Inicio` al finalizar o saltearse.
+- Sesiones y descanso finalizan por duracion real del audio local.
+- Audio se reproduce desde archivos locales.
+- No hay contenido remoto, CDNs, YouTube, iframes, scripts remotos ni assets externos en runtime.
+- Footer visible `CinthiaRV - 2026`.
+- Ventana fija `300 x 400`, no redimensionable.
+- Cerrar con sesion activa registra interrupcion sin modal pesado.
