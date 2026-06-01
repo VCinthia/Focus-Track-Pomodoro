@@ -1,7 +1,7 @@
 # Phase Plan P2 - Flujo De Sesion Y Temporizador
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: P2-W1 Done - P2-W2 Pending
 Phase: `P2`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -37,7 +37,7 @@ Implementar modelo de sesion, estados, transiciones, temporizador, pausa, cancel
 
 ## 4. Checklist
 
-- [ ] R2.1 Definir contratos
+- [x] R2.1 Definir contratos
   Files:
   - `src/domain/session/`
   Acceptance:
@@ -46,7 +46,7 @@ Implementar modelo de sesion, estados, transiciones, temporizador, pausa, cancel
   Verification:
   - `npm test -- session`
 
-- [ ] R2.2 Implementar reducer/state machine
+- [x] R2.2 Implementar reducer/state machine
   Files:
   - `src/domain/session/sessionReducer.ts`
   - `src/domain/session/sessionReducer.test.ts`

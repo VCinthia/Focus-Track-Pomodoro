@@ -1,7 +1,7 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P1 Closed - Ready For P2
+Status: P2-W1 Done - P2-W2 Pending
 
 ## Verdict
 
@@ -36,9 +36,10 @@ El documento de producto fue restaurado en:
 `package.json`:
 
 - App: `widget-pomodoro`
-- Scripts: `dev`, `build`, `preview`, `tauri`
+- Scripts: `dev`, `build`, `preview`, `test`, `tauri`
 - Dependencies: `react`, `react-dom`
-- Dev dependencies: `@tauri-apps/cli`, `@vitejs/plugin-react`, `typescript`, `vite`, React types.
+- Dev dependencies: `@tauri-apps/cli`, `@vitejs/plugin-react`, `typescript`, `vite`, `vitest`, React types.
+- `vitest` is dev-only and was added for P2-W1 reducer unit tests because the scaffold did not include a test runner.
 
 `src-tauri/tauri.conf.json` observado:
 
@@ -129,6 +130,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- `npm test -- sessionReducer`: pasa para P2-W1; 1 archivo de test, 8 tests.
 - `npm run build`: pasa.
 - `rustup`, `rustc` y `cargo` desde PowerShell actual: fallan si `C:\Users\cinth\.cargo\bin` no se agrega a `PATH`; pasan con PATH explicito.
 - `npm run tauri dev` desde PowerShell normal: falla por entorno MSVC/SDK incompleto.
