@@ -1,7 +1,7 @@
 # Phase Plan P2 - Flujo De Sesion Y Temporizador
 
 Date: 2026-06-01
-Status: P2-W1 Done - P2-W2 Pending
+Status: Done - P3 Pending
 Phase: `P2`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -57,7 +57,7 @@ Implementar modelo de sesion, estados, transiciones, temporizador, pausa, cancel
   Verification:
   - `npm test -- sessionReducer`
 
-- [ ] R2.3 Implementar timer derivado
+- [x] R2.3 Implementar timer derivado
   Files:
   - `src/domain/timer/`
   Acceptance:
@@ -68,7 +68,7 @@ Implementar modelo de sesion, estados, transiciones, temporizador, pausa, cancel
   Verification:
   - `npm test -- timer`
 
-- [ ] R2.4 Integrar flujo minimo React
+- [x] R2.4 Integrar flujo minimo React
   Files:
   - `src/App.tsx`
   - `src/features/session/`

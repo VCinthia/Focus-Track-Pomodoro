@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P2-W1 Done - P2-W2 Pending
+Status: P2 Done - P3 Pending
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1` y `P1-W2` estan cerradas con evidencia. `npm run build` pasa, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana base usando el entorno Build Tools documentado abajo.
+La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1` y `P2-W2` estan cerradas con evidencia. `npm run build` pasa, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana base usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -57,7 +57,13 @@ El documento de producto fue restaurado en:
 
 `src/App.tsx` observado:
 
-- Scaffold basico, sin funcionalidad de producto.
+- Flujo React minimo de P2 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
+
+`src/domain/timer/` observado:
+
+- Timer derivado desde timestamps y `sessionDuration`.
+- Formato `MM:SS` y `-MM:SS`.
+- Pausa/reanudacion con progreso acumulado.
 
 ## Current Audio Inventory
 
@@ -131,6 +137,8 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 ## Current Validation Results
 
 - `npm test -- sessionReducer`: pasa para P2-W1; 1 archivo de test, 8 tests.
+- `npm test -- session`: pasa para P2; 1 archivo de test, 8 tests.
+- `npm test -- timer`: pasa para P2-W2; 1 archivo de test, 7 tests.
 - `npm run build`: pasa.
 - `rustup`, `rustc` y `cargo` desde PowerShell actual: fallan si `C:\Users\cinth\.cargo\bin` no se agrega a `PATH`; pasan con PATH explicito.
 - `npm run tauri dev` desde PowerShell normal: falla por entorno MSVC/SDK incompleto.

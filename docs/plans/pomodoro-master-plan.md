@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P1 Closed - Ready For P2
+Status: P2 Done - Ready For P3
 Owner: `CinthiaRV`
 
 Source docs:
@@ -20,6 +20,16 @@ Source docs:
 Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm, experiencia compacta, offline y guiada para sesiones nominales 15/30/45 con audio local, descanso y registro diario. Todo trabajo Tauri queda sujeto a capabilities minimas, permissions explicitas y scopes restringidos.
 
 ## 2. Current Program State
+
+P2 fue cerrado con evidencia:
+
+- State machine de sesion implementada y testeada.
+- Temporizador derivado desde timestamps y `sessionDuration` implementado y testeado.
+- Pausa/reanudacion congela y reanuda progreso acumulado.
+- Descanso cubre duracion no exacta `00:05:50.87`.
+- Flujo React minimo permite seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
+- `npm test -- session`, `npm test -- timer` y `npm run build` pasan.
+- No se agregaron dependencies, runtime remoto ni permissions Tauri en P2-W2.
 
 P1 fue cerrado con evidencia:
 
@@ -70,7 +80,7 @@ Por lo tanto, P2 puede empezar. Los gaps temporales de scaffold quedan documenta
   - `docs/plans/pomodoro-p1-tooling-scaffold-plan.md`
   - Cerrar scaffold existente con evidencia, security baseline y readiness actualizado.
 
-- [ ] P2. Flujo de sesion y temporizador
+- [x] P2. Flujo de sesion y temporizador
   - `docs/plans/pomodoro-p2-session-flow-plan.md`
   - Implementar state machine, timer derivado desde audio local y reglas 15/30/45/break.
 

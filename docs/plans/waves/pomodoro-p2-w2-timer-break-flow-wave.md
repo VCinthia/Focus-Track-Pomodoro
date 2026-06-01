@@ -1,7 +1,7 @@
 # Wave P2-W2 - Timer And Break Flow
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: Done
 Wave ID: `P2-W2`
 Source Phase: `P2`
 Source Phase Plan: `docs/plans/pomodoro-p2-session-flow-plan.md`
@@ -27,10 +27,10 @@ Agregar temporizador derivado, pausa/reanudacion e integracion React minima del 
 
 ## Checklist
 
-- [ ] W2.1 Calcular `elapsed`, `remaining` y `progress` contra `sessionDuration`.
-- [ ] W2.2 Formatear `MM:SS` y `-MM:SS`.
-- [ ] W2.3 Implementar pausa/reanudacion.
-- [ ] W2.4 Integrar flujo minimo en React.
+- [x] W2.1 Calcular `elapsed`, `remaining` y `progress` contra `sessionDuration`.
+- [x] W2.2 Formatear `MM:SS` y `-MM:SS`.
+- [x] W2.3 Implementar pausa/reanudacion.
+- [x] W2.4 Integrar flujo minimo en React.
 
 ## Acceptance Criteria
 
@@ -48,10 +48,25 @@ npm test -- timer
 npm test -- session
 npm run build
 rg -n "https://|http://|youtube|iframe|cdn|script src" src
+rg -n "capabilities|permissions|scope|fs:" src-tauri
 ```
+
+## Evidence
+
+Date: 2026-06-01
+
+- `npm test -- timer`: passed, 1 test file, 7 tests.
+- `npm test -- session`: passed, 1 test file, 8 tests.
+- `npm run build`: passed, TypeScript and Vite production build completed.
+- `rg -n "https://|http://|youtube|iframe|cdn|script src" src`: no matches.
+- `rg -n "capabilities|permissions|scope|fs:" src-tauri`: only existing baseline matches in `src-tauri/capabilities/default.json` permissions and `scopeguard` crate metadata in `Cargo.lock`.
+
+Dependency note:
+
+- No runtime or dev dependencies were added in P2-W2.
 
 ## Parent Plan Sync
 
-- [ ] Actualizar `R2.3` y `R2.4`.
-- [ ] Mantener phase plan alineado.
-- [ ] Registrar final status.
+- [x] Actualizar `R2.3` y `R2.4`.
+- [x] Mantener phase plan alineado.
+- [x] Registrar final status.
