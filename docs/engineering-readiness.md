@@ -1,17 +1,17 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P2 Done - P3 Pending
+Status: P3 In Progress - P3-W1 Done
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1` y `P2-W2` estan cerradas con evidencia. `npm run build` pasa, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana base usando el entorno Build Tools documentado abajo.
+La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2` y `P3-W1` estan cerradas con evidencia. `npm run build` pasa, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana base usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
 - El Developer Command Prompt de Build Tools queda aceptado como entorno local requerido hasta reparar la instalacion normal.
 - `C:\Users\cinth\.cargo\bin` debe agregarse a `PATH` o inyectarse explicitamente antes de ejecutar comandos Rust/Tauri.
-- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para P2.
+- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para P3.
 
 ## Current Repository State Observed
 
@@ -57,7 +57,8 @@ El documento de producto fue restaurado en:
 
 `src/App.tsx` observado:
 
-- Flujo React minimo de P2 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
+- Layout React/CSS compacto de P3-W1 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
+- Footer visible `CinthiaRV - 2026`.
 
 `src/domain/timer/` observado:
 
@@ -113,9 +114,9 @@ set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INC
 npm run tauri dev
 ```
 
-## Gates Before P2
+## Gates Before P3-W2
 
-No quedan gates bloqueantes para iniciar P2.
+No quedan gates bloqueantes para iniciar P3-W2.
 
 Condiciones y gaps que siguen vigentes:
 
@@ -136,10 +137,12 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- `npm run build`: pasa para P3-W1.
+- `npm test`: pasa para P3-W1; 2 archivos de test, 15 tests.
+- P3-W1 smoke visual en viewport `300 x 400`: selector -> transicion foco -> foco activo -> transicion descanso -> descanso activo -> selector, sin overflow de viewport y con footer visible.
 - `npm test -- sessionReducer`: pasa para P2-W1; 1 archivo de test, 8 tests.
 - `npm test -- session`: pasa para P2; 1 archivo de test, 8 tests.
 - `npm test -- timer`: pasa para P2-W2; 1 archivo de test, 7 tests.
-- `npm run build`: pasa.
 - `rustup`, `rustc` y `cargo` desde PowerShell actual: fallan si `C:\Users\cinth\.cargo\bin` no se agrega a `PATH`; pasan con PATH explicito.
 - `npm run tauri dev` desde PowerShell normal: falla por entorno MSVC/SDK incompleto.
 - `npm run tauri dev` desde Build Tools con el entorno documentado: pasa para P1-W2; abre `target\debug\widget-pomodoro.exe`; la ventana base fue detectada como proceso `widget-pomodoro` y cerrada durante smoke verification.
@@ -161,6 +164,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Iniciar P2 sin modificar los gaps temporales de scaffold fuera de su wave.
+1. Iniciar P3-W2 para configurar ventana fija y controles sin ampliar permisos fuera de lo necesario.
 2. Ejecutar comandos Tauri desde Build Tools con Rust en `PATH`.
 3. Mantener los checks de runtime remoto y capabilities en cada wave.

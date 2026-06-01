@@ -1,7 +1,7 @@
 # Phase Plan P3 - UI, Ventana Y Assets Visuales
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: P3-W1 Done - P3-W2 Pending
 Phase: `P3`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -36,7 +36,7 @@ Construir la experiencia visual compacta del widget, configurar ventana Tauri fi
 
 ## 4. Checklist
 
-- [ ] R3.1 Organizar assets visuales
+- [x] R3.1 Organizar assets visuales
   Files:
   - `src/assets/`
   Acceptance:
@@ -45,7 +45,7 @@ Construir la experiencia visual compacta del widget, configurar ventana Tauri fi
   Verification:
   - `rg -n "https://|http://|cdn|iframe|script src" src`
 
-- [ ] R3.2 Implementar layout visual
+- [x] R3.2 Implementar layout visual
   Files:
   - `src/App.tsx`
   - `src/features/`

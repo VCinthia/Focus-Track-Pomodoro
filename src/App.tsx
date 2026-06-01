@@ -3,9 +3,12 @@ import { SessionFlow } from "./features/session/SessionFlow";
 
 function App() {
   return (
-    <main className="container">
-      <SessionFlow />
-    </main>
+    <div className="app-shell">
+      <main className="app-main">
+        <SessionFlow />
+      </main>
+      <footer className="app-footer">CinthiaRV - 2026</footer>
+    </div>
   );
 }
 

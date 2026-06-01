@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P2 Done - Ready For P3
+Status: P3 In Progress - P3-W1 Done
 Owner: `CinthiaRV`
 
 Source docs:
@@ -20,6 +20,14 @@ Source docs:
 Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm, experiencia compacta, offline y guiada para sesiones nominales 15/30/45 con audio local, descanso y registro diario. Todo trabajo Tauri queda sujeto a capabilities minimas, permissions explicitas y scopes restringidos.
 
 ## 2. Current Program State
+
+P3-W1 fue cerrado con evidencia:
+
+- Layout React/CSS compacto orientado a `300 x 400` implementado para pantallas MVP existentes.
+- Footer visible `CinthiaRV - 2026`.
+- Asset visual local organizado bajo `src/assets/`.
+- Smoke visual cubrio selector, transicion a foco, foco activo, transicion a descanso, descanso activo y vuelta al selector.
+- `npm run build`, `npm test` y checks de contenido remoto/capabilities pasan sin agregar dependencias ni permisos Tauri.
 
 P2 fue cerrado con evidencia:
 
@@ -43,7 +51,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, P2 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null`, ventana `800 x 600`, y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, P3-W2 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null`, ventana `800 x 600`, y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 

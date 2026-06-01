@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, type ReactNode } from "react";
 import {
   focusNominalLabels,
   initialSessionState,
@@ -6,6 +6,7 @@ import {
   type SessionResult,
   type SessionState,
 } from "../../domain/session";
+import { pomodoroMarkAsset } from "../../assets/visualAssets";
 import { createSessionFlowFocusPlan } from "./sessionPlans";
 import { useSessionTimer } from "./useSessionTimer";
 
@@ -36,21 +37,23 @@ export function SessionFlow() {
 
   if (sessionState.status === "starting") {
     return (
-      <section className="panel" aria-label="Loading session flow">
-        <p>Starting...</p>
-      </section>
+      <SessionPanel ariaLabel="Loading session flow">
+        <div className="status-card">
+          <PomodoroMark />
+          <p>Starting...</p>
+        </div>
+      </SessionPanel>
     );
   }
 
   if (sessionState.status === "select") {
     return (
-      <section className="panel" aria-label="Session selector">
-        <p className="eyebrow">Widget Pomodoro</p>
-        <h1>Choose focus</h1>
-        <div className="button-row" aria-label="Focus duration options">
+      <SessionPanel ariaLabel="Session selector">
+        <SessionHeader eyebrow="Widget Pomodoro" title="Choose focus" />
+        <div className="focus-grid" aria-label="Focus duration options">
           {focusNominalLabels.map((label) => (
             <button
-              className="primary-button"
+              className="duration-button"
               key={label}
               type="button"
               onClick={() =>
@@ -60,14 +63,15 @@ export function SessionFlow() {
                 })
               }
             >
-              {label}
+              <span>{label}</span>
+              <small>min</small>
             </button>
           ))}
         </div>
         {sessionState.lastResult ? (
           <SessionResultSummary result={sessionState.lastResult} />
         ) : null}
-      </section>
+      </SessionPanel>
     );
   }
 
@@ -78,10 +82,9 @@ export function SessionFlow() {
         : `${sessionState.next.nominalLabel} minute break`;
 
     return (
-      <section className="panel" aria-label="Session transition">
-        <p className="eyebrow">Up next</p>
-        <h1>{nextLabel}</h1>
-        <p>Now Playing: {sessionState.next.audio.displayName}</p>
+      <SessionPanel ariaLabel="Session transition">
+        <SessionHeader eyebrow="Up next" title={nextLabel} />
+        <AudioLabel displayName={sessionState.next.audio.displayName} />
         <div className="button-row">
           <button
             className="primary-button"
@@ -98,7 +101,7 @@ export function SessionFlow() {
             Cancel
           </button>
         </div>
-      </section>
+      </SessionPanel>
     );
   }
 
@@ -125,19 +128,19 @@ export function SessionFlow() {
 
   if (sessionState.status === "exit") {
     return (
-      <section className="panel" aria-label="Session exit">
-        <p className="eyebrow">Session closed</p>
+      <SessionPanel ariaLabel="Session exit">
+        <SessionHeader eyebrow="Session closed" title="Done" />
         {sessionState.lastResult ? (
           <SessionResultSummary result={sessionState.lastResult} />
         ) : null}
-      </section>
+      </SessionPanel>
     );
   }
 
   return (
-    <section className="panel" aria-label="Session completed">
+    <SessionPanel ariaLabel="Session completed">
       <SessionResultSummary result={sessionState.result} />
-    </section>
+    </SessionPanel>
   );
 }
 
@@ -170,10 +173,9 @@ function ActiveSessionPanel({
       : `${sessionState.plan.nominalLabel} minute break`;
 
   return (
-    <section className="panel" aria-label={`${sessionState.status} session`}>
-      <p className="eyebrow">{sessionState.status}</p>
-      <h1>{title}</h1>
-      <p>Now Playing: {sessionState.plan.audio.displayName}</p>
+    <SessionPanel ariaLabel={`${sessionState.status} session`}>
+      <SessionHeader eyebrow={sessionState.status} title={title} />
+      <AudioLabel displayName={sessionState.plan.audio.displayName} />
       <div className="timer-readout" aria-live="polite">
         {timerSnapshot?.remainingText ?? "00:00"}
       </div>
@@ -209,7 +211,7 @@ function ActiveSessionPanel({
           Cancel
         </button>
       </div>
-    </section>
+    </SessionPanel>
   );
 }
 
@@ -218,5 +220,53 @@ function SessionResultSummary({ result }: { readonly result: SessionResult }) {
     <p className="result-summary">
       Last {result.kind}: {result.nominalLabel} min {result.outcome}
     </p>
+  );
+}
+
+function SessionPanel({
+  ariaLabel,
+  children,
+}: {
+  readonly ariaLabel: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <section className="panel" aria-label={ariaLabel}>
+      {children}
+    </section>
+  );
+}
+
+function SessionHeader({
+  eyebrow,
+  title,
+}: {
+  readonly eyebrow: string;
+  readonly title: string;
+}) {
+  return (
+    <div className="session-header">
+      <PomodoroMark />
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+      </div>
+    </div>
+  );
+}
+
+function AudioLabel({ displayName }: { readonly displayName: string }) {
+  return <p className="audio-label">Now Playing: {displayName}</p>;
+}
+
+function PomodoroMark() {
+  return (
+    <span
+      className={pomodoroMarkAsset.className}
+      role="img"
+      aria-label={pomodoroMarkAsset.title}
+    >
+      <span className="brand-mark-hand" />
+    </span>
   );
 }
