@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P5-W1 Done - P5-W2 Pending
+Status: Complete
 Owner: `CinthiaRV`
 
 Source docs:
@@ -20,6 +20,20 @@ Source docs:
 Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm, experiencia compacta, offline y guiada para sesiones nominales 15/30/45 con audio local, descanso y registro diario. Todo trabajo Tauri queda sujeto a capabilities minimas, permissions explicitas y scopes restringidos.
 
 ## 2. Current Program State
+
+P5 fue cerrado con evidencia:
+
+- `npm test` pasa con 11 archivos de test y 45 tests.
+- `npm run tauri build` pasa desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+- Build release genera `src-tauri/target/release/widget-pomodoro.exe`.
+- Build release genera bundles instalables:
+  - `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi`
+  - `src-tauri/target/release/bundle/nsis/Widget Pomodoro_0.1.0_x64-setup.exe`
+- Smoke release abre `Widget Pomodoro`, responde y queda sin procesos residuales luego del cierre controlado.
+- Smoke Tauri dev abre la app desde Build Tools y queda sin procesos residuales luego del cierre controlado.
+- Security-first grep sin `Cargo.lock` solo reporta schema Tauri y `devUrl` localhost; no hay runtime remoto, telemetria ni updater automatico.
+- Capabilities siguen en minimo privilegio con `permissions: ["core:default"]`; no hay filesystem amplio ni scopes home/downloads/desktop/documents.
+- Code signing y CSP estricta quedan como hardening previo a distribucion externa, no como blocker para MVP local.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -80,7 +94,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, P5 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null` y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, el MVP local queda completo. Los gaps que siguen vivos para distribucion externa quedan documentados: `security.csp = null`, code signing pendiente y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 
@@ -130,10 +144,10 @@ Por lo tanto, P5 puede empezar. Los gaps temporales de scaffold quedan documenta
   - P4-W1 completo: audios locales y controlador sincronizado con timer.
   - P4-W2 completo: persistencia local, contador diario y cierre con sesion activa persistido.
 
-- [ ] P5. Verificacion y release
+- [x] P5. Verificacion y release
   - `docs/plans/pomodoro-p5-verification-release-plan.md`
   - P5-W1 completo: pruebas MVP consolidadas y checks estaticos agregados.
-  - P5-W2 pendiente: smoke Tauri final, build release y documentacion final.
+  - P5-W2 completo: smoke Tauri final, build release, artefactos localizados y documentacion final.
 
 ## 7. Exit Criteria
 
@@ -152,6 +166,8 @@ El programa termina solo cuando:
 - Filesystem no concede home/downloads/desktop/documents/full access.
 - Tests y smoke checks de P5 pasan.
 - Build Tauri genera artefacto verificable.
+
+Estado final: todos los exit criteria del MVP local estan cumplidos al 2026-06-02.
 
 ## 8. Canonical Validation
 

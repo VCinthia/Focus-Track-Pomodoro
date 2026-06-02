@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: Verified For Local MVP Release
 
 Source artifacts:
 
@@ -13,6 +13,17 @@ Source artifacts:
 Security source:
 
 - `docs/security-baseline.md`
+
+## Implementation Status
+
+Local MVP completed on 2026-06-02:
+
+- Functional scope implemented for `Starting`, selector, focus, break, pause/resume, cancel, minimize, close and local session counting.
+- Effective durations derive from local audio metadata with tested fallback behavior.
+- `npm test` passes with 11 test files and 45 tests.
+- `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
+- Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
+- External distribution still requires CSP hardening and code signing review.
 
 ## Vision
 

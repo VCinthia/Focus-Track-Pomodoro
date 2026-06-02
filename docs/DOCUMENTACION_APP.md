@@ -1,5 +1,20 @@
 # Widget Pomodoro - Documentacion De App
 
+## Estado De Implementacion
+
+MVP local completo al 2026-06-02:
+
+- App Tauri + React + TypeScript + npm implementada.
+- Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable.
+- Selector de foco `15`, `30`, `45`, temporizador, pausa/reanudacion, cancelacion, cierre y descanso implementados.
+- Duracion efectiva derivada de metadata de audio local con fallback verificado.
+- Audios locales versionados en `resources/pomodoro-session-audios/`.
+- Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
+- Tests automatizados pasan: 11 archivos, 45 tests.
+- Build release Tauri pasa y genera ejecutable, MSI y NSIS.
+- Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
+- Distribucion externa queda pendiente de CSP estricta y code signing.
+
 ## 1. Proposito
 
 Widget Pomodoro es una aplicacion de escritorio orientada a sesiones de foco breves, con una experiencia visual calmada y acompanada por una pista musical. La intencion es que la usuaria elija rapidamente una duracion, entre en modo foco con pocas distracciones y, al finalizar, el flujo la guie hacia descanso o hacia una nueva eleccion de sesion segun el tipo de foco elegido.

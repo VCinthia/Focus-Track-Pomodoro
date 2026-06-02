@@ -1,7 +1,7 @@
 # Security Baseline - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: Verified For Local MVP Release
 
 Source docs:
 
@@ -142,3 +142,17 @@ El MVP no puede considerarse listo salvo que:
 - Updater plugin no este habilitado.
 - No existan telemetria, secretos, tokens, credenciales ni autenticacion.
 - Toda dependencia fuera del template tenga justificacion.
+
+## 9. MVP Verification
+
+Completed: 2026-06-02
+
+- `npm test` pasa con 11 archivos de test y 45 tests.
+- Security baseline test suite pasa contra `src/`, `src-tauri/`, `package.json` e `index.html`.
+- Remote-content grep sin `Cargo.lock` solo reporta `tauri.conf.json` schema y `devUrl` localhost.
+- Grep completo reporta registry sources en `Cargo.lock`; no hay runtime UI remoto.
+- Capability/filesystem grep reporta solo `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
+- Updater automatico no esta configurado.
+- `npm run tauri build` genera `widget-pomodoro.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
+- `security.csp = null` queda aceptado para MVP local y debe endurecerse antes de distribucion externa.
+- Code signing queda fuera del MVP local y debe revisarse antes de distribucion externa.

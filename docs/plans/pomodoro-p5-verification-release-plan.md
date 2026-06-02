@@ -1,7 +1,7 @@
 # Phase Plan P5 - Verificacion Y Release
 
 Date: 2026-06-01
-Status: P5-W1 Done - P5-W2 Pending
+Status: Done
 Phase: `P5`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -49,7 +49,7 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   Verification:
   - `npm test` pasa: 11 archivos de test, 45 tests.
 
-- [ ] R5.2 Smoke checks Tauri
+- [x] R5.2 Smoke checks Tauri
   Files:
   - `docs/plans/pomodoro-p5-verification-release-plan.md`
   Acceptance:
@@ -61,9 +61,13 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   Verification:
   - `npm run tauri dev`
   Status:
-  - Pendiente para `P5-W2`. P5-W1 documento los gaps de smoke manual y cubrio play/stop, skip break, cancelar y close mediante tests automatizados de dominio/control model.
+  - Completo en `P5-W2`.
+  Evidence:
+  - `npm run tauri dev` lanza `target/debug/widget-pomodoro.exe` desde Build Tools y queda sin procesos residuales luego del cierre controlado.
+  - Smoke release lanza `src-tauri/target/release/widget-pomodoro.exe`, muestra `Widget Pomodoro`, responde y queda sin procesos residuales luego del cierre controlado.
+  - Ventana fija `300 x 400`, no redimensionable y no maximizizable confirmada por `src-tauri/tauri.conf.json`.
 
-- [ ] R5.3 Build release
+- [x] R5.3 Build release
   Files:
   - `src-tauri/tauri.conf.json`
   - `src-tauri/Cargo.toml`
@@ -73,8 +77,15 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   - Artefacto se localiza y abre.
   Verification:
   - `npm run tauri build`
+  Evidence:
+  - `npm run tauri build` pasa desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+  - Artefactos generados:
+    - `src-tauri/target/release/widget-pomodoro.exe`
+    - `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi`
+    - `src-tauri/target/release/bundle/nsis/Widget Pomodoro_0.1.0_x64-setup.exe`
+  - El primer intento fallo por variable `INCLUDE` mal expandida en el comando de shell, no por codigo de la app; el retry con `cmd.exe /v:on` paso.
 
-- [ ] R5.4 Auditoria security-first
+- [x] R5.4 Auditoria security-first
   Files:
   - `src/`
   - `src-tauri/`
@@ -92,8 +103,14 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   P5-W1 Evidence:
   - Tests estaticos agregados en `src/domain/security/securityBaseline.test.ts`.
   - Greps reportan solo registry sources de `Cargo.lock`, schema/devUrl localhost de Tauri y `core:default`; `scopeguard` es falso positivo de crate.
+  P5-W2 Evidence:
+  - Remote-content grep sin `Cargo.lock` solo reporta schema Tauri y `devUrl` localhost.
+  - Grep completo reporta registry sources en `Cargo.lock`; no hay runtime UI remoto.
+  - Capability/filesystem grep reporta solo `permissions: ["core:default"]`; no hay `fs:` ni scopes amplios.
+  - Updater automatico no esta configurado.
+  - El build descarga tooling MSI/NSIS verificado por hash durante build; esto no se incorpora como contenido remoto runtime.
 
-- [ ] R5.5 Sincronizar docs finales
+- [x] R5.5 Sincronizar docs finales
   Files:
   - `docs/`
   Acceptance:
@@ -101,6 +118,9 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   - Riesgos restantes documentados.
   Verification:
   - `rg "Status:|Exit Criteria|Verification" docs`
+  Evidence:
+  - Wave P5-W2, phase P5, master plan, engineering readiness y security baseline sincronizados con resultados finales.
+  - Code signing y CSP quedan documentados como hardening previo a distribucion externa, no como blocker para MVP local.
 
 ## 5. Exit Criteria
 
@@ -109,6 +129,8 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
 - Build release pasa.
 - Security baseline pasa sin excepciones MVP.
 - Docs reflejan estado real.
+
+All exit criteria met for the local MVP release on 2026-06-02.
 
 ## 6. Wave Split
 

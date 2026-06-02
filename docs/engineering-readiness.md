@@ -1,17 +1,17 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P5-W1 Done - P5-W2 Pending
+Status: Complete Local MVP Release
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2` y `P5-W1` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
+La implementacion del MVP local esta completa con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1` y `P5-W2` estan cerradas con evidencia. `npm test`, `npm run build`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
 - El Developer Command Prompt de Build Tools queda aceptado como entorno local requerido hasta reparar la instalacion normal.
 - `C:\Users\cinth\.cargo\bin` debe agregarse a `PATH` o inyectarse explicitamente antes de ejecutar comandos Rust/Tauri.
-- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para P4.
+- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para el MVP local.
 
 ## Current Repository State Observed
 
@@ -49,7 +49,7 @@ El documento de producto fue restaurado en:
 - `devUrl`: `http://localhost:1420`
 - `frontendDist`: `../dist`
 - Ventana `main` esta en `300 x 400`, no redimensionable y no maximizizable.
-- `security.csp` esta en `null`; queda revisado como gap de scaffold y debe endurecerse antes de cerrar hardening/release.
+- `security.csp` esta en `null`; queda aceptado para MVP local y debe endurecerse antes de distribucion externa.
 
 `src-tauri/capabilities/default.json` observado:
 
@@ -150,29 +150,62 @@ set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INC
 npm run tauri dev
 ```
 
-## Gates Before P5-W2
+## Final Run Instructions
 
-No quedan gates bloqueantes para iniciar P5-W2.
+Desde `E:\02.FreelanceProjects\Pomodoro`:
 
-Condiciones y gaps que siguen vigentes:
+```powershell
+npm install
+npm run dev
+```
 
-1. Para comandos Rust/Tauri, usar el entorno Build Tools documentado o inyectar sus variables equivalentes.
-2. Normalizar `C:\Users\cinth\.cargo\bin` en `PATH` del entorno elegido o inyectarlo explicitamente en los comandos Tauri.
-3. Mantener `security.csp = null` documentado como gap temporal de scaffold; definir CSP antes de hardening/release.
-4. Mantener las capabilities en minimo privilegio durante hardening y release.
+Para desarrollo o build desktop Tauri, usar Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`:
+
+```bat
+call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
+set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
+set "SCOPE=C:\Program Files\Microsoft Visual Studio\18\Community\SDK\ScopeCppSDK\vc15\SDK"
+set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INCLUDE%"
+npm run tauri dev
+```
+
+Para reproducir la build release en un `cmd.exe` no interactivo, usar delayed expansion para que `INCLUDE` tome el valor correcto luego de `VsDevCmd.bat`:
+
+```bat
+cmd /d /v:on /c "call \"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat\" -arch=x64 -host_arch=x64 && set \"PATH=!USERPROFILE!\.cargo\bin;!PATH!\" && set \"SCOPE=C:\Program Files\Microsoft Visual Studio\18\Community\SDK\ScopeCppSDK\vc15\SDK\" && set \"INCLUDE=!SCOPE!\include\shared;!SCOPE!\include\um;!SCOPE!\include\ucrt;!INCLUDE!\" && npm run tauri build"
+```
+
+Artefactos finales generados:
+
+- `src-tauri/target/release/widget-pomodoro.exe`
+- `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi`
+- `src-tauri/target/release/bundle/nsis/Widget Pomodoro_0.1.0_x64-setup.exe`
 
 ## Current Validation Commands
 
 ```powershell
+npm test
 npm run build
 npm run tauri dev
+npm run tauri build
 rg -n "https://|http://|youtube|iframe|cdn|script src|telemetry|updater" src src-tauri package.json
+rg -n "https://|http://|youtube|iframe|cdn|script src|telemetry|updater" src src-tauri package.json -g "!src-tauri/Cargo.lock"
 rg -n "capabilities|permissions|scope|fs:" src-tauri
 Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 ```
 
 ## Current Validation Results
 
+- `npm test`: pasa para P5-W2; 11 archivos de test, 45 tests.
+- `npm run tauri build`: pasa para P5-W2 desde Build Tools con delayed expansion, Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+- `npm run tauri build`: genera `src-tauri/target/release/widget-pomodoro.exe` de 126,469,120 bytes.
+- `npm run tauri build`: genera `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi` de 120,913,920 bytes.
+- `npm run tauri build`: genera `src-tauri/target/release/bundle/nsis/Widget Pomodoro_0.1.0_x64-setup.exe` de 121,023,293 bytes.
+- Smoke release: `widget-pomodoro.exe` abre con titulo `Widget Pomodoro`, responde y queda sin procesos residuales luego del cierre controlado.
+- Smoke Tauri dev P5-W2: `npm run tauri dev` abre `target/debug/widget-pomodoro.exe` desde Build Tools y queda sin procesos residuales luego del cierre controlado.
+- P5-W2 remote-content grep sin `Cargo.lock`: solo encuentra `tauri.conf.json` schema y `devUrl` localhost; no hay runtime UI remoto.
+- P5-W2 capability/filesystem grep: solo `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
+- `npm run tauri build` descarga tooling MSI/NSIS desde fuentes Tauri/Wix verificadas por hash durante build; esto no agrega contenido remoto runtime.
 - `npm test`: pasa para P5-W1; 11 archivos de test, 45 tests.
 - `npm run build`: pasa para P5-W1.
 - `npm test -- securityBaseline`: pasa; checks estaticos contra runtime remoto, servicios no permitidos y filesystem amplio en capabilities.
@@ -215,12 +248,13 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 | PowerShell normal no compila Tauri por MSVC/SDK incompleto | Reparar VS/SDK o usar Build Tools Developer Prompt documentado |
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
-| CSP null queda en MVP | Hardening obligatorio antes de P5 |
+| CSP null queda en MVP | Aceptado solo para MVP local; endurecer antes de distribucion externa |
+| Build MSI/NSIS descarga tooling durante build | Mantener registro de fuentes verificadas por hash; cachear tooling si se requiere build offline |
 | Permisos Tauri se amplian por comodidad | Revisar capabilities/permissions/scopes en cada wave |
 | Runtime remoto entra por facilidad | Checks `rg` en P3/P4/P5 |
 
 ## Recommended Next Step
 
-1. Iniciar P5-W2 para ejecutar smoke Tauri final y build release.
-2. Ejecutar comandos Tauri desde Build Tools con Rust en `PATH`.
-3. Mantener los checks de runtime remoto y capabilities en P5-W2.
+1. Usar los artefactos generados para validacion local.
+2. Antes de distribucion externa, definir CSP estricta y code signing.
+3. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
