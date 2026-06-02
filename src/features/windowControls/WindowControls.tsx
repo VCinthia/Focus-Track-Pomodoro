@@ -1,36 +1,25 @@
 interface WindowControlsProps {
   readonly canFinalizeSession: boolean;
-  readonly onMinimize: () => void;
   readonly onFinalizeSession: () => void;
   readonly onClose: () => void;
 }
 
 export function WindowControls({
   canFinalizeSession,
-  onMinimize,
   onFinalizeSession,
   onClose,
 }: WindowControlsProps) {
   return (
     <nav className="window-controls" aria-label="Window controls">
-      <button
-        className="window-control-button"
-        type="button"
-        aria-label="Minimize window"
-        title="Minimize window"
-        onClick={onMinimize}
-      >
-        -
-      </button>
       {canFinalizeSession ? (
         <button
-          className="window-control-button end"
+          className="window-control-button finalize"
           type="button"
-          aria-label="End session"
-          title="End session"
+          aria-label="Finalize session"
+          title="Finalize session"
           onClick={onFinalizeSession}
         >
-          End
+          Finalize session
         </button>
       ) : null}
       <button

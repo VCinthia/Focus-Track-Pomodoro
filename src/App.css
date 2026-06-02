@@ -103,8 +103,8 @@ body {
   line-height: 1;
 }
 
-.window-control-button.end {
-  width: 36px;
+.window-control-button.finalize {
+  width: 106px;
   font-size: 0.72rem;
 }
 

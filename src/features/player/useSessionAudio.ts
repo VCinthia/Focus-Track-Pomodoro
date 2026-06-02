@@ -7,9 +7,14 @@ import {
 } from "../../domain/session";
 
 export interface SessionAudioControls {
-  readonly play: (track: LocalAudioAsset, errorMessage?: string) => void;
+  readonly play: (
+    track: LocalAudioAsset,
+    errorMessage?: string,
+    options?: { readonly fadeIn?: boolean },
+  ) => void;
   readonly pause: () => void;
   readonly stop: () => void;
+  readonly stopWithFadeOut: () => Promise<boolean>;
 }
 
 export function useSessionAudio(
@@ -29,13 +34,14 @@ export function useSessionAudio(
     (
       track: LocalAudioAsset,
       errorMessage = "Failed to play session audio.",
+      options: { readonly fadeIn?: boolean } = {},
     ) => {
       const controller = ensureController();
       if (!controller) {
         return;
       }
 
-      void controller.play(track).catch((error) => {
+      void controller.play(track, options).catch((error) => {
         console.error(errorMessage, error);
       });
     },
@@ -48,6 +54,10 @@ export function useSessionAudio(
 
   const stop = useCallback(() => {
     controllerRef.current?.stop();
+  }, []);
+
+  const stopWithFadeOut = useCallback(async () => {
+    return (await controllerRef.current?.stopWithFadeOut()) ?? true;
   }, []);
 
   useEffect(() => {
@@ -67,7 +77,6 @@ export function useSessionAudio(
 
     const track = getSessionAudioTrack(sessionState);
     if (!track) {
-      stop();
       return;
     }
 
@@ -76,9 +85,9 @@ export function useSessionAudio(
         pause();
       }
     }
-  }, [pause, sessionState, stop]);
+  }, [pause, sessionState]);
 
-  return { play, pause, stop };
+  return { play, pause, stop, stopWithFadeOut };
 }
 
 function getSessionAudioTrack(

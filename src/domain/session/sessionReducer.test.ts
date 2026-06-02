@@ -114,10 +114,17 @@ describe("sessionReducer", () => {
     });
   });
 
-  it("cancels active focus without counting it as completed", () => {
+  it("finalizes only the current active focus without counting it as completed", () => {
     const focus = startFocus("30", 1_806_543);
 
-    const next = sessionReducer(focus, { type: "CANCEL_SESSION" });
+    const next = sessionReducer(focus, {
+      type: "CANCEL_SESSION",
+      timestampIso: "2026-06-01T10:05:00.000Z",
+    });
+    const repeatedFinalize = sessionReducer(next, {
+      type: "CANCEL_SESSION",
+      timestampIso: "2026-06-01T10:06:00.000Z",
+    });
 
     expect(next).toMatchObject({
       status: "select",
@@ -128,6 +135,7 @@ describe("sessionReducer", () => {
         countsAsCompleted: false,
       },
     });
+    expect(repeatedFinalize).toEqual(next);
   });
 
   it("pauses and resumes active sessions without changing their plan", () => {
@@ -148,14 +156,6 @@ describe("sessionReducer", () => {
         plannedDuration: durationFromAudio(923_456),
       },
     });
-  });
-
-  it("keeps active session state unchanged when the window is minimized", () => {
-    const focus = startFocus("15", 923_456);
-
-    const next = sessionReducer(focus, { type: "MINIMIZE_WINDOW" });
-
-    expect(next).toEqual(focus);
   });
 
   it("marks active session interrupted when the app closes", () => {

@@ -128,7 +128,6 @@ export type SessionEvent =
   | { readonly type: "BREAK_COMPLETED"; readonly timestampIso?: string }
   | { readonly type: "SKIP_BREAK"; readonly timestampIso?: string }
   | { readonly type: "CANCEL_SESSION"; readonly timestampIso?: string }
-  | { readonly type: "MINIMIZE_WINDOW" }
   | { readonly type: "CLOSE_APP"; readonly timestampIso?: string };
 
 export const focusAudioByNominalLabel: Record<

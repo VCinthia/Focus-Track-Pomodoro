@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P5 Done - P6 Pending - P7 Intake Pending
+Status: P6 Done - P7 Intake Pending
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1` y `P5-W2` estan cerradas con evidencia. `npm test`, `npm run build`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. P6 sigue abierto para cerrar el MVP funcional y P7 espera el brief de handoff visual.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2` y `P6-W1` estan cerradas con evidencia. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. P7 espera el brief de handoff visual.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -38,7 +38,7 @@ El documento de producto fue restaurado en:
 - App: `widget-pomodoro`
 - Scripts: `dev`, `build`, `preview`, `test`, `tauri`
 - Dependencies: `react`, `react-dom`
-- Dependency added by P3-W2: `@tauri-apps/api`, official Tauri frontend API used for window minimize, close, and close-request handling.
+- Dependency added by P3-W2: `@tauri-apps/api`, official Tauri frontend API now used for close-request handling and the explicit app-exit command bridge. The native frame owns minimize.
 - Dev dependencies: `@tauri-apps/cli`, `@vitejs/plugin-react`, `typescript`, `vite`, `vitest`, React types.
 - `vitest` is dev-only and was added for P2-W1 reducer unit tests because the scaffold did not include a test runner.
 
@@ -61,7 +61,8 @@ El documento de producto fue restaurado en:
 - Layout React/CSS compacto de P3-W1 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
 - Contador visible `Focus today: N` derivado del registro local persistido.
 - Footer visible `CinthiaRV - 2026`.
-- Controles de P3-W2 para minimizar, finalizar sesion y cerrar app.
+- Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
+- El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
 
 `src/domain/timer/` observado:
 
@@ -72,12 +73,13 @@ El documento de producto fue restaurado en:
 `src/domain/audio/` observado:
 
 - Controlador de audio local testeable para cargar, reproducir, pausar y detener un unico elemento `Audio`.
+- Fade-in y fade-out de aproximadamente 2 segundos cubiertos por pruebas del controlador.
 - Resolucion de duracion desde metadata real del audio con fallback verificado.
 
 `src/features/player/` observado:
 
 - Hook de integracion de audio con el flujo de sesion.
-- Play, pausa, stop y cambios de pista conectados desde handlers de usuario y estado de sesion.
+- Play, pausa, stop, fade-out y cambios de pista conectados desde handlers de usuario, estado de sesion y cierre de app.
 
 `src/domain/sessionLog/` observado:
 
@@ -152,11 +154,8 @@ npm run tauri dev
 
 ## Open Gaps
 
-- La sesion debe arrancar y terminar con un fade de volumen de aproximadamente 2 segundos.
-- El boton interno de minimizar debe desaparecer del widget; el marco de la ventana ya cubre esa necesidad.
-- `Session closed` debe renombrarse a `Finalize session`.
-- El boton de cerrar del marco de la app debe cerrar realmente la ventana/proceso.
 - El rediseno UI post-MVP depende de un brief de Figma/asset/tokens documentado en `docs/post-mvp-ui-redesign-inputs.md`.
+- Distribucion externa todavia requiere CSP estricta y code signing review.
 
 ## Final Run Instructions
 
@@ -205,10 +204,15 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 ## Current Validation Results
 
 - `npm test`: pasa para P5-W2; 11 archivos de test, 45 tests.
-- `npm run tauri build`: pasa para P5-W2 desde Build Tools con delayed expansion, Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
-- `npm run tauri build`: genera `src-tauri/target/release/widget-pomodoro.exe` de 126,469,120 bytes.
-- `npm run tauri build`: genera `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi` de 120,913,920 bytes.
-- `npm run tauri build`: genera `src-tauri/target/release/bundle/nsis/Widget Pomodoro_0.1.0_x64-setup.exe` de 121,023,293 bytes.
+- `npm test`: pasa para P6-W1; 11 archivos de test, 48 tests.
+- `npm run build`: pasa para P6-W1.
+- `cargo check`: pasa para P6-W1 desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+- Smoke Tauri dev P6-W1: `npm run tauri dev` abre `target/debug/widget-pomodoro.exe` desde Build Tools; `CloseMainWindow` retorna true, el proceso sale y no quedan procesos residuales `widget-pomodoro`.
+- `cargo check` desde PowerShell normal: falla antes del codigo de app por el SDK incompleto documentado (`specstrings_strict.h` faltante).
+- `npm run tauri build`: pasa para P6-W1 desde Build Tools con delayed expansion, Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+- `npm run tauri build`: genera `src-tauri/target/release/widget-pomodoro.exe` de 126,461,952 bytes.
+- `npm run tauri build`: genera `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi` de 120,918,016 bytes.
+- `npm run tauri build`: genera `src-tauri/target/release/bundle/nsis/Widget Pomodoro_0.1.0_x64-setup.exe` de 121,025,716 bytes.
 - Smoke release: `widget-pomodoro.exe` abre con titulo `Widget Pomodoro`, responde y queda sin procesos residuales luego del cierre controlado.
 - Smoke Tauri dev P5-W2: `npm run tauri dev` abre `target/debug/widget-pomodoro.exe` desde Build Tools y queda sin procesos residuales luego del cierre controlado.
 - P5-W2 remote-content grep sin `Cargo.lock`: solo encuentra `tauri.conf.json` schema y `devUrl` localhost; no hay runtime UI remoto.
@@ -256,7 +260,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 | PowerShell normal no compila Tauri por MSVC/SDK incompleto | Reparar VS/SDK o usar Build Tools Developer Prompt documentado |
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
-| MVP closeout P6 sigue abierto | Priorizar fade de volumen, limpieza de controles y fix de cierre antes de considerar el MVP cerrado |
 | Handoff visual post-MVP incompleto | No arrancar rediseno UI hasta completar `docs/post-mvp-ui-redesign-inputs.md` |
 | CSP null queda en MVP | Aceptado solo para MVP local; endurecer antes de distribucion externa |
 | Build MSI/NSIS descarga tooling durante build | Mantener registro de fuentes verificadas por hash; cachear tooling si se requiere build offline |
@@ -265,6 +268,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Cerrar P6 antes de declarar el MVP finalizado.
-2. Completar `docs/post-mvp-ui-redesign-inputs.md` para habilitar P7.
-3. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
+1. Completar `docs/post-mvp-ui-redesign-inputs.md` para habilitar P7.
+2. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
+3. Endurecer CSP y revisar code signing antes de distribucion externa.

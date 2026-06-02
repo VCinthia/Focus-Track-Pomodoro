@@ -147,13 +147,13 @@ El MVP no puede considerarse listo salvo que:
 
 Completed: 2026-06-02
 
-- `npm test` pasa con 11 archivos de test y 45 tests.
+- `npm test` pasa con 11 archivos de test y 48 tests.
 - Security baseline test suite pasa contra `src/`, `src-tauri/`, `package.json` e `index.html`.
 - Remote-content grep sin `Cargo.lock` solo reporta `tauri.conf.json` schema y `devUrl` localhost.
 - Grep completo reporta registry sources en `Cargo.lock`; no hay runtime UI remoto.
 - Capability/filesystem grep reporta solo `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
 - Updater automatico no esta configurado.
 - `npm run tauri build` genera `widget-pomodoro.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
-- Los ajustes P6 pendientes son de audio/UI/ventana y no agregan una nueva superficie de seguridad.
+- P6 agrega solo el comando nativo custom `exit_app`, sin input, para cerrar el proceso desde el boton del marco; no agrega filesystem, shell, red, scopes ni permisos nuevos.
 - `security.csp = null` queda aceptado para MVP local y debe endurecerse antes de distribucion externa.
 - Code signing queda fuera del MVP local y debe revisarse antes de distribucion externa.

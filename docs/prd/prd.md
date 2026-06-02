@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
 Date: 2026-06-01
-Status: MVP Core Implemented - P6 Pending
+Status: MVP Finalized - P7 Intake Pending
 
 Source artifacts:
 
@@ -16,18 +16,17 @@ Security source:
 
 ## Implementation Status
 
-Local MVP core is implemented on 2026-06-02, but final closeout remains pending in P6:
+Local MVP core and P6 final closeout are implemented on 2026-06-02:
 
-- Functional scope implemented for `Starting`, selector, focus, break, pause/resume, cancel, minimize, close and local session counting.
+- Functional scope implemented for `Starting`, selector, focus, break, pause/resume, cancel/finalize, close and local session counting.
 - Effective durations derive from local audio metadata with tested fallback behavior.
-- `npm test` passes with 11 test files and 45 tests.
+- Active focus/break audio starts with an approximately 2 second fade-in and ends with an approximately 2 second fade-out.
+- The in-widget minimize button was removed; the native app frame covers minimize.
+- The visible active-session action is `Finalize session` and finalizes only the current session.
+- Native frame close finalizes any active session, fades out audio, and exits the process without residual `widget-pomodoro`.
+- `npm test` passes with 11 test files and 48 tests.
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
-- Pending MVP closeout:
-  - add a ~2 second low-volume fade at session start and end
-  - remove the in-widget minimize button
-  - rename `Session closed` to `Finalize session`
-  - fix the app frame close button so it actually closes the window/process
 - Post-MVP UI redesign requires the asset/tokens handoff documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - External distribution still requires CSP hardening and code signing review.
 

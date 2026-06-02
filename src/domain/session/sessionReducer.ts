@@ -40,7 +40,6 @@ export function sessionReducer(
       return setPlayback(state, "playing");
 
     case "TICK":
-    case "MINIMIZE_WINDOW":
       return state;
 
     case "FOCUS_COMPLETED":

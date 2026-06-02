@@ -2,22 +2,21 @@
 
 ## Estado De Implementacion
 
-MVP core implementado al 2026-06-02, con cierre final pendiente en P6:
+MVP funcional cerrado al 2026-06-02:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
-- Selector de foco `15`, `30`, `45`, temporizador, pausa/reanudacion, cancelacion, cierre y descanso implementados.
+- Selector de foco `15`, `30`, `45`, temporizador, pausa/reanudacion, cancelacion, finalizacion, cierre y descanso implementados.
 - Duracion efectiva derivada de metadata de audio local con fallback verificado.
+- Fade de volumen de aproximadamente 2 segundos al iniciar y finalizar sesiones de foco/descanso.
+- El widget ya no incluye boton interno de minimizar; el marco nativo cubre esa accion.
+- La accion visible `Finalize session` finaliza solo la sesion actual.
+- El cierre desde el marco nativo finaliza la sesion activa, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
-- Tests automatizados pasan: 11 archivos, 45 tests.
+- Tests automatizados pasan: 11 archivos, 48 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
-- Pendiente para cerrar el MVP:
-  - fade de volumen de aproximadamente 2 segundos al iniciar y terminar una sesion
-  - quitar el boton de minimizar dentro del widget
-  - cambiar `Session closed` por `Finalize session`
-  - arreglar el boton de cerrar del marco de la app
 - El rediseno visual post-MVP necesita el brief de assets/tokens de `docs/post-mvp-ui-redesign-inputs.md`.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
@@ -40,7 +39,7 @@ La primera version debe cubrir:
 - Texto contextual de sesion actual y musica activa.
 - Descanso nominal de 5 minutos posterior a sesiones de 15 y 30, con opcion de saltearlo.
 - Conteo visible de sesiones completadas en el dia.
-- Minimizar el widget.
+- Minimizar el widget desde el marco nativo de la app.
 - Finalizar/cancelar la sesion actual sin cerrar toda la app.
 - Cierre/salida del widget cuando la usuaria decide concluir el trabajo.
 - Retorno al selector cuando corresponda.

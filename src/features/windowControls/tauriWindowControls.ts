@@ -1,34 +1,32 @@
-import { getCurrentWindow } from "@tauri-apps/api/window";
+import { invoke } from "@tauri-apps/api/core";
+import {
+  getCurrentWindow,
+  type CloseRequestedEvent,
+} from "@tauri-apps/api/window";
 
 export type WindowControlResult =
   | { readonly status: "handled" }
   | { readonly status: "unavailable" }
   | { readonly status: "failed"; readonly error: unknown };
 
-type CurrentWindow = ReturnType<typeof getCurrentWindow>;
-
 export function isTauriRuntime(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
-export function minimizeCurrentWindow(): Promise<WindowControlResult> {
-  return runWindowAction((currentWindow) => currentWindow.minimize());
-}
-
 export function closeCurrentWindow(): Promise<WindowControlResult> {
-  return runWindowAction((currentWindow) => currentWindow.close());
+  return runTauriAction(() => invoke("exit_app"));
 }
 
 export async function registerCloseRequested(
-  onCloseRequested: () => void,
+  onCloseRequested: (event: CloseRequestedEvent) => void | Promise<void>,
 ): Promise<() => void> {
   if (!isTauriRuntime()) {
     return () => {};
   }
 
   try {
-    return await getCurrentWindow().onCloseRequested(() => {
-      onCloseRequested();
+    return await getCurrentWindow().onCloseRequested((event) => {
+      void onCloseRequested(event);
     });
   } catch (error) {
     console.error("Failed to register Tauri close handler.", error);
@@ -36,15 +34,15 @@ export async function registerCloseRequested(
   }
 }
 
-async function runWindowAction(
-  action: (currentWindow: CurrentWindow) => Promise<void>,
+async function runTauriAction(
+  action: () => Promise<unknown>,
 ): Promise<WindowControlResult> {
   if (!isTauriRuntime()) {
     return { status: "unavailable" };
   }
 
   try {
-    await action(getCurrentWindow());
+    await action();
     return { status: "handled" };
   } catch (error) {
     console.error("Tauri window control failed.", error);
