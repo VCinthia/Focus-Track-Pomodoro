@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P4 Done - P5 Pending
+Status: P5-W1 Done - P5-W2 Pending
 Owner: `CinthiaRV`
 
 Source docs:
@@ -20,6 +20,15 @@ Source docs:
 Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm, experiencia compacta, offline y guiada para sesiones nominales 15/30/45 con audio local, descanso y registro diario. Todo trabajo Tauri queda sujeto a capabilities minimas, permissions explicitas y scopes restringidos.
 
 ## 2. Current Program State
+
+P5-W1 fue cerrado con evidencia:
+
+- La suite automatizada queda consolidada en 11 archivos y 45 tests.
+- Tests de state machine, timer, audio, session log, store local, cierre, planes/assets y controles criticos de UI pasan.
+- Reglas `15`, `30`, `45` y descanso `5` quedan cubiertas, incluyendo descanso real `00:05:50.87`.
+- Play/stop, skip break, cancelar y close quedan cubiertos por tests automatizados o documentados como smoke final en P5-W2 para comportamiento desktop.
+- Checks estaticos security-first agregados verifican ausencia de runtime remoto, servicios no permitidos y filesystem amplio en capabilities.
+- `npm test`, `npm run build` y greps security-first pasan con falsos positivos documentados (`Cargo.lock`, schema/devUrl localhost, `scopeguard`).
 
 P4 fue cerrado con evidencia:
 
@@ -123,7 +132,8 @@ Por lo tanto, P5 puede empezar. Los gaps temporales de scaffold quedan documenta
 
 - [ ] P5. Verificacion y release
   - `docs/plans/pomodoro-p5-verification-release-plan.md`
-  - Cerrar pruebas, smoke checks, build y security review.
+  - P5-W1 completo: pruebas MVP consolidadas y checks estaticos agregados.
+  - P5-W2 pendiente: smoke Tauri final, build release y documentacion final.
 
 ## 7. Exit Criteria
 

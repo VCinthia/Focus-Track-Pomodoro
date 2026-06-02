@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P4 Done - P5 Pending
+Status: P5-W1 Done - P5-W2 Pending
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1` y `P4-W2` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
+La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2` y `P5-W1` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -150,9 +150,9 @@ set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INC
 npm run tauri dev
 ```
 
-## Gates Before P5
+## Gates Before P5-W2
 
-No quedan gates bloqueantes para iniciar P5.
+No quedan gates bloqueantes para iniciar P5-W2.
 
 Condiciones y gaps que siguen vigentes:
 
@@ -173,6 +173,11 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- `npm test`: pasa para P5-W1; 11 archivos de test, 45 tests.
+- `npm run build`: pasa para P5-W1.
+- `npm test -- securityBaseline`: pasa; checks estaticos contra runtime remoto, servicios no permitidos y filesystem amplio en capabilities.
+- P5-W1 remote-content grep: solo encuentra `Cargo.lock` registry sources, `tauri.conf.json` schema y `devUrl` localhost; no hay runtime UI remoto.
+- P5-W1 capability/filesystem grep: solo `scopeguard` como crate en `Cargo.lock` y `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
 - `npm test -- sessionLog`: pasa para P4-W2; 3 archivos de test, 9 tests.
 - `npm test -- close`: pasa para P4-W2; 1 archivo de test, 2 tests.
 - `npm test`: pasa para P4-W2; 7 archivos de test, 33 tests.
@@ -216,6 +221,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Iniciar P5-W1 para ampliar verificacion automatizada y smoke checks finales.
+1. Iniciar P5-W2 para ejecutar smoke Tauri final y build release.
 2. Ejecutar comandos Tauri desde Build Tools con Rust en `PATH`.
-3. Mantener los checks de runtime remoto y capabilities en P5.
+3. Mantener los checks de runtime remoto y capabilities en P5-W2.

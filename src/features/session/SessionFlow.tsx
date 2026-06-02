@@ -6,7 +6,6 @@ import {
   type ReactNode,
 } from "react";
 import {
-  focusNominalLabels,
   initialSessionState,
   interludeAudio,
   sessionReducer,
@@ -23,6 +22,11 @@ import {
   WindowControls,
 } from "../windowControls";
 import { useSessionAudio } from "../player";
+import {
+  canFinalizeSessionFromState,
+  getActiveSessionControlModel,
+  getFocusDurationOptions,
+} from "./sessionControlModel";
 import { createSessionFlowFocusPlan } from "./sessionPlans";
 import { usePersistedSessionLog } from "./usePersistedSessionLog";
 import { useSessionTimer } from "./useSessionTimer";
@@ -103,7 +107,7 @@ export function SessionFlow() {
     }
   }, [dispatchSessionEvent, sessionState.status, timerSnapshot?.isComplete]);
 
-  const canFinalizeSession = isInterruptibleSession(sessionState);
+  const canFinalizeSession = canFinalizeSessionFromState(sessionState);
   const startFocus = (label: FocusNominalLabel) => {
     const requestId = startFocusRequestIdRef.current + 1;
     const requestedAtIso = createTimestampIso();
@@ -168,7 +172,7 @@ export function SessionFlow() {
         <SessionHeader eyebrow="Widget Pomodoro" title="Choose focus" />
         <DailyFocusCounter completedFocusToday={completedFocusToday} />
         <div className="focus-grid" aria-label="Focus duration options">
-          {focusNominalLabels.map((label) => (
+          {getFocusDurationOptions().map((label) => (
             <button
               className="duration-button"
               key={label}
@@ -346,6 +350,7 @@ function ActiveSessionPanel({
   onSkipBreak,
 }: ActiveSessionPanelProps) {
   const isPaused = sessionState.playback === "paused";
+  const controlModel = getActiveSessionControlModel(sessionState);
   const title =
     sessionState.status === "focus"
       ? `${sessionState.plan.nominalLabel} minute focus`
@@ -375,22 +380,22 @@ function ActiveSessionPanel({
           type="button"
           onClick={isPaused ? onPlay : onPause}
         >
-          {isPaused ? "Resume" : "Pause"}
+          {controlModel.primaryPlaybackLabel}
         </button>
         <button className="secondary-button" type="button" onClick={onComplete}>
-          Complete
+          {controlModel.completeLabel}
         </button>
-        {sessionState.status === "break" ? (
+        {controlModel.showSkipBreak ? (
           <button
             className="secondary-button"
             type="button"
             onClick={onSkipBreak}
           >
-            Skip
+            {controlModel.skipBreakLabel}
           </button>
         ) : null}
         <button className="secondary-button" type="button" onClick={onCancel}>
-          Cancel
+          {controlModel.cancelLabel}
         </button>
       </div>
     </SessionPanel>
@@ -453,14 +458,6 @@ function PomodoroMark() {
     >
       <span className="brand-mark-hand" aria-hidden="true" />
     </span>
-  );
-}
-
-function isInterruptibleSession(sessionState: SessionState): boolean {
-  return (
-    sessionState.status === "transition" ||
-    sessionState.status === "focus" ||
-    sessionState.status === "break"
   );
 }
 

@@ -3,8 +3,14 @@ import {
   type FocusNominalLabel,
   type PlannedDuration,
   focusAudioByNominalLabel,
+  type LocalAudioAsset,
 } from "../../domain/session";
 import { resolveAudioDuration } from "../../domain/audio";
+
+type ResolveAudioDuration = (
+  audio: LocalAudioAsset,
+  fallback: PlannedDuration,
+) => Promise<PlannedDuration>;
 
 const focusPlannedDurationByNominalLabel: Record<
   FocusNominalLabel,
@@ -26,9 +32,10 @@ const focusPlannedDurationByNominalLabel: Record<
 
 export async function createSessionFlowFocusPlan(
   nominalLabel: FocusNominalLabel,
+  resolveDuration: ResolveAudioDuration = resolveAudioDuration,
 ) {
   const fallbackDuration = focusPlannedDurationByNominalLabel[nominalLabel];
-  const plannedDuration = await resolveAudioDuration(
+  const plannedDuration = await resolveDuration(
     focusAudioByNominalLabel[nominalLabel],
     fallbackDuration,
   );

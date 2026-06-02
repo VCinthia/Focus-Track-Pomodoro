@@ -1,7 +1,7 @@
 # Phase Plan P5 - Verificacion Y Release
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: P5-W1 Done - P5-W2 Pending
 Phase: `P5`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -38,7 +38,7 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
 
 ## 4. Checklist
 
-- [ ] R5.1 Consolidar tests
+- [x] R5.1 Consolidar tests
   Files:
   - `src/**/*.test.ts`
   - `src/**/*.test.tsx`
@@ -47,7 +47,7 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   - Sesion, timer, audio y session log cubiertos.
   - Duraciones no exactas cubiertas, incluyendo `00:05:50.87`.
   Verification:
-  - `npm test`
+  - `npm test` pasa: 11 archivos de test, 45 tests.
 
 - [ ] R5.2 Smoke checks Tauri
   Files:
@@ -60,6 +60,8 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   - Cerrar no deja proceso activo.
   Verification:
   - `npm run tauri dev`
+  Status:
+  - Pendiente para `P5-W2`. P5-W1 documento los gaps de smoke manual y cubrio play/stop, skip break, cancelar y close mediante tests automatizados de dominio/control model.
 
 - [ ] R5.3 Build release
   Files:
@@ -87,6 +89,9 @@ Cerrar calidad del MVP con pruebas, smoke checks desktop, build Tauri y auditori
   Verification:
   - `rg -n "https://|http://|youtube|iframe|cdn|script src|telemetry|updater" src src-tauri package.json`
   - `rg -n "capabilities|permissions|scope|fs:" src-tauri`
+  P5-W1 Evidence:
+  - Tests estaticos agregados en `src/domain/security/securityBaseline.test.ts`.
+  - Greps reportan solo registry sources de `Cargo.lock`, schema/devUrl localhost de Tauri y `core:default`; `scopeguard` es falso positivo de crate.
 
 - [ ] R5.5 Sincronizar docs finales
   Files:
