@@ -1,17 +1,17 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P3 In Progress - P3-W1 Done
+Status: P3 Done - Ready For P4
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2` y `P3-W1` estan cerradas con evidencia. `npm run build` pasa, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana base usando el entorno Build Tools documentado abajo.
+La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1` y `P3-W2` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
 - El Developer Command Prompt de Build Tools queda aceptado como entorno local requerido hasta reparar la instalacion normal.
 - `C:\Users\cinth\.cargo\bin` debe agregarse a `PATH` o inyectarse explicitamente antes de ejecutar comandos Rust/Tauri.
-- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para P3.
+- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para P4.
 
 ## Current Repository State Observed
 
@@ -38,6 +38,7 @@ El documento de producto fue restaurado en:
 - App: `widget-pomodoro`
 - Scripts: `dev`, `build`, `preview`, `test`, `tauri`
 - Dependencies: `react`, `react-dom`
+- Dependency added by P3-W2: `@tauri-apps/api`, official Tauri frontend API used for window minimize, close, and close-request handling.
 - Dev dependencies: `@tauri-apps/cli`, `@vitejs/plugin-react`, `typescript`, `vite`, `vitest`, React types.
 - `vitest` is dev-only and was added for P2-W1 reducer unit tests because the scaffold did not include a test runner.
 
@@ -47,7 +48,7 @@ El documento de producto fue restaurado en:
 - `identifier`: `com.cinthiarv.widgetpomodoro`
 - `devUrl`: `http://localhost:1420`
 - `frontendDist`: `../dist`
-- Ventana `main` existe pero esta en `800 x 600`, no en el objetivo final `300 x 400`.
+- Ventana `main` esta en `300 x 400`, no redimensionable y no maximizizable.
 - `security.csp` esta en `null`; queda revisado como gap de scaffold y debe endurecerse antes de cerrar hardening/release.
 
 `src-tauri/capabilities/default.json` observado:
@@ -59,6 +60,7 @@ El documento de producto fue restaurado en:
 
 - Layout React/CSS compacto de P3-W1 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
 - Footer visible `CinthiaRV - 2026`.
+- Controles de P3-W2 para minimizar, finalizar sesion y cerrar app.
 
 `src/domain/timer/` observado:
 
@@ -104,7 +106,7 @@ Pendiente de reparar para PowerShell normal:
 - `C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\specstrings_strict.h` no existe.
 - `npm run tauri dev` desde PowerShell normal falla compilando `vswhom-sys` con `windows.h(171): fatal error C1083: Cannot open include file: 'excpt.h'`.
 
-El mismo `npm run tauri dev` abre la ventana base cuando se ejecuta desde Build Tools con el include de ScopeCppSDK:
+El mismo `npm run tauri dev` abre la app cuando se ejecuta desde Build Tools con el include de ScopeCppSDK:
 
 ```bat
 call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
@@ -114,16 +116,16 @@ set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INC
 npm run tauri dev
 ```
 
-## Gates Before P3-W2
+## Gates Before P4
 
-No quedan gates bloqueantes para iniciar P3-W2.
+No quedan gates bloqueantes para iniciar P4.
 
 Condiciones y gaps que siguen vigentes:
 
 1. Para comandos Rust/Tauri, usar el entorno Build Tools documentado o inyectar sus variables equivalentes.
 2. Normalizar `C:\Users\cinth\.cargo\bin` en `PATH` del entorno elegido o inyectarlo explicitamente en los comandos Tauri.
 3. Mantener `security.csp = null` documentado como gap temporal de scaffold; definir CSP antes de hardening/release.
-4. Ajustar ventana final a `300 x 400`, no redimensionable, en P3.
+4. Mantener las capabilities en minimo privilegio al implementar audio local y persistencia.
 
 ## Current Validation Commands
 
@@ -138,6 +140,10 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 ## Current Validation Results
 
 - `npm run build`: pasa para P3-W1.
+- `npm run build`: pasa para P3-W2.
+- `npm test`: pasa para P3-W2; 2 archivos de test, 17 tests.
+- `npm run tauri dev`: pasa para P3-W2 desde Build Tools con Rust en `PATH`; lanza `widget-pomodoro` con ventana final y se cerro durante verificacion.
+- P3-W2 smoke visual en viewport `300 x 400`: selector -> foco activo -> minimizar -> finalizar sesion -> selector -> cerrar -> salida interrumpida, sin pausa accidental ni overflow.
 - `npm test`: pasa para P3-W1; 2 archivos de test, 15 tests.
 - P3-W1 smoke visual en viewport `300 x 400`: selector -> transicion foco -> foco activo -> transicion descanso -> descanso activo -> selector, sin overflow de viewport y con footer visible.
 - `npm test -- sessionReducer`: pasa para P2-W1; 1 archivo de test, 8 tests.
@@ -158,12 +164,11 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
 | CSP null queda en MVP | Hardening obligatorio antes de P5 |
-| Ventana scaffold 800x600 contradice widget final | P3 debe fijar 300x400 y no redimensionable |
 | Permisos Tauri se amplian por comodidad | Revisar capabilities/permissions/scopes en cada wave |
 | Runtime remoto entra por facilidad | Checks `rg` en P3/P4/P5 |
 
 ## Recommended Next Step
 
-1. Iniciar P3-W2 para configurar ventana fija y controles sin ampliar permisos fuera de lo necesario.
+1. Iniciar P4-W1 para integrar audio local sin ampliar permisos fuera de lo necesario.
 2. Ejecutar comandos Tauri desde Build Tools con Rust en `PATH`.
 3. Mantener los checks de runtime remoto y capabilities en cada wave.

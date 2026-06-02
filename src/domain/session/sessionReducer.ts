@@ -176,6 +176,8 @@ function closeApp(state: SessionState): SessionState {
         status: "exit",
         lastResult: state.result,
       };
+    case "exit":
+      return state;
     default:
       return { status: "exit" };
   }

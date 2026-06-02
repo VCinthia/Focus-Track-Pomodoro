@@ -150,6 +150,32 @@ describe("sessionReducer", () => {
     });
   });
 
+  it("keeps active session state unchanged when the window is minimized", () => {
+    const focus = startFocus("15", 923_456);
+
+    const next = sessionReducer(focus, { type: "MINIMIZE_WINDOW" });
+
+    expect(next).toEqual(focus);
+  });
+
+  it("marks active session interrupted when the app closes", () => {
+    const focus = startFocus("30", 1_806_543);
+
+    const next = sessionReducer(focus, { type: "CLOSE_APP" });
+    const repeatedClose = sessionReducer(next, { type: "CLOSE_APP" });
+
+    expect(next).toMatchObject({
+      status: "exit",
+      lastResult: {
+        kind: "focus",
+        nominalLabel: "30",
+        outcome: "interrupted",
+        countsAsCompleted: false,
+      },
+    });
+    expect(repeatedClose).toEqual(next);
+  });
+
   it("skips break without counting the break as completed", () => {
     const focus = startFocus("15", 904_321);
     const transition = sessionReducer(focus, { type: "FOCUS_COMPLETED" });

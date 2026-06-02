@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P3 In Progress - P3-W1 Done
+Status: P3 Done - Ready For P4
 Owner: `CinthiaRV`
 
 Source docs:
@@ -21,13 +21,17 @@ Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm,
 
 ## 2. Current Program State
 
-P3-W1 fue cerrado con evidencia:
+P3 fue cerrado con evidencia:
 
 - Layout React/CSS compacto orientado a `300 x 400` implementado para pantallas MVP existentes.
 - Footer visible `CinthiaRV - 2026`.
 - Asset visual local organizado bajo `src/assets/`.
 - Smoke visual cubrio selector, transicion a foco, foco activo, transicion a descanso, descanso activo y vuelta al selector.
-- `npm run build`, `npm test` y checks de contenido remoto/capabilities pasan sin agregar dependencias ni permisos Tauri.
+- Ventana Tauri final configurada en `300 x 400`, no redimensionable y no maximizizable.
+- Controles compactos de minimizar, finalizar sesion y cerrar app conectados desde React.
+- Minimizar no pausa la sesion; finalizar sesion vuelve al selector; cerrar app marca interrupcion y entra en salida.
+- `@tauri-apps/api` agregado como API oficial de Tauri para controles de ventana; no se agregaron plugins, comandos nativos ni capabilities extra.
+- `npm run build`, `npm test`, `npm run tauri dev` y checks de contenido remoto/capabilities pasan.
 
 P2 fue cerrado con evidencia:
 
@@ -51,7 +55,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, P3-W2 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null`, ventana `800 x 600`, y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, P4 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null` y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 
@@ -92,7 +96,7 @@ Por lo tanto, P3-W2 puede empezar. Los gaps temporales de scaffold quedan docume
   - `docs/plans/pomodoro-p2-session-flow-plan.md`
   - Implementar state machine, timer derivado desde audio local y reglas 15/30/45/break.
 
-- [ ] P3. UI, ventana y assets visuales
+- [x] P3. UI, ventana y assets visuales
   - `docs/plans/pomodoro-p3-ui-window-assets-plan.md`
   - Construir experiencia visual compacta, ventana final fija y assets locales.
 

@@ -14,8 +14,14 @@
       {
         "label": "main",
         "title": "Widget Pomodoro",
-        "width": 800,
-        "height": 600
+        "width": 300,
+        "height": 400,
+        "minWidth": 300,
+        "minHeight": 400,
+        "maxWidth": 300,
+        "maxHeight": 400,
+        "resizable": false,
+        "maximizable": false
       }
     ],
     "security": {

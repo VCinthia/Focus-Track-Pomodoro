@@ -7,6 +7,12 @@ import {
   type SessionState,
 } from "../../domain/session";
 import { pomodoroMarkAsset } from "../../assets/visualAssets";
+import {
+  closeCurrentWindow,
+  minimizeCurrentWindow,
+  registerCloseRequested,
+  WindowControls,
+} from "../windowControls";
 import { createSessionFlowFocusPlan } from "./sessionPlans";
 import { useSessionTimer } from "./useSessionTimer";
 
@@ -19,6 +25,27 @@ export function SessionFlow() {
 
   useEffect(() => {
     dispatch({ type: "APP_STARTED" });
+  }, []);
+
+  useEffect(() => {
+    let didUnmount = false;
+    let unlisten = () => {};
+
+    void registerCloseRequested(() => {
+      dispatch({ type: "CLOSE_APP" });
+    }).then((registeredUnlisten) => {
+      if (didUnmount) {
+        registeredUnlisten();
+        return;
+      }
+
+      unlisten = registeredUnlisten;
+    });
+
+    return () => {
+      didUnmount = true;
+      unlisten();
+    };
   }, []);
 
   useEffect(() => {
@@ -35,9 +62,25 @@ export function SessionFlow() {
     }
   }, [sessionState.status, timerSnapshot?.isComplete]);
 
+  const canFinalizeSession = isInterruptibleSession(sessionState);
+  const controls = (
+    <WindowControls
+      canFinalizeSession={canFinalizeSession}
+      onMinimize={() => {
+        dispatch({ type: "MINIMIZE_WINDOW" });
+        void minimizeCurrentWindow();
+      }}
+      onFinalizeSession={() => dispatch({ type: "CANCEL_SESSION" })}
+      onClose={() => {
+        dispatch({ type: "CLOSE_APP" });
+        void closeCurrentWindow();
+      }}
+    />
+  );
+
   if (sessionState.status === "starting") {
     return (
-      <SessionPanel ariaLabel="Loading session flow">
+      <SessionPanel ariaLabel="Loading session flow" controls={controls}>
         <div className="status-card">
           <PomodoroMark />
           <p>Starting...</p>
@@ -48,7 +91,7 @@ export function SessionFlow() {
 
   if (sessionState.status === "select") {
     return (
-      <SessionPanel ariaLabel="Session selector">
+      <SessionPanel ariaLabel="Session selector" controls={controls}>
         <SessionHeader eyebrow="Widget Pomodoro" title="Choose focus" />
         <div className="focus-grid" aria-label="Focus duration options">
           {focusNominalLabels.map((label) => (
@@ -82,7 +125,7 @@ export function SessionFlow() {
         : `${sessionState.next.nominalLabel} minute break`;
 
     return (
-      <SessionPanel ariaLabel="Session transition">
+      <SessionPanel ariaLabel="Session transition" controls={controls}>
         <SessionHeader eyebrow="Up next" title={nextLabel} />
         <AudioLabel displayName={sessionState.next.audio.displayName} />
         <div className="button-row">
@@ -110,6 +153,7 @@ export function SessionFlow() {
       <ActiveSessionPanel
         sessionState={sessionState}
         timerSnapshot={timerSnapshot}
+        controls={controls}
         onPause={() => dispatch({ type: "PAUSE" })}
         onPlay={() => dispatch({ type: "PLAY" })}
         onCancel={() => dispatch({ type: "CANCEL_SESSION" })}
@@ -128,7 +172,7 @@ export function SessionFlow() {
 
   if (sessionState.status === "exit") {
     return (
-      <SessionPanel ariaLabel="Session exit">
+      <SessionPanel ariaLabel="Session exit" controls={controls}>
         <SessionHeader eyebrow="Session closed" title="Done" />
         {sessionState.lastResult ? (
           <SessionResultSummary result={sessionState.lastResult} />
@@ -138,7 +182,7 @@ export function SessionFlow() {
   }
 
   return (
-    <SessionPanel ariaLabel="Session completed">
+    <SessionPanel ariaLabel="Session completed" controls={controls}>
       <SessionResultSummary result={sessionState.result} />
     </SessionPanel>
   );
@@ -150,6 +194,7 @@ interface ActiveSessionPanelProps {
     { status: "focus" | "break" }
   >;
   readonly timerSnapshot: ReturnType<typeof useSessionTimer>;
+  readonly controls: ReactNode;
   readonly onPause: () => void;
   readonly onPlay: () => void;
   readonly onCancel: () => void;
@@ -160,6 +205,7 @@ interface ActiveSessionPanelProps {
 function ActiveSessionPanel({
   sessionState,
   timerSnapshot,
+  controls,
   onPause,
   onPlay,
   onCancel,
@@ -173,7 +219,10 @@ function ActiveSessionPanel({
       : `${sessionState.plan.nominalLabel} minute break`;
 
   return (
-    <SessionPanel ariaLabel={`${sessionState.status} session`}>
+    <SessionPanel
+      ariaLabel={`${sessionState.status} session`}
+      controls={controls}
+    >
       <SessionHeader eyebrow={sessionState.status} title={title} />
       <AudioLabel displayName={sessionState.plan.audio.displayName} />
       <div className="timer-readout" aria-live="polite">
@@ -225,14 +274,17 @@ function SessionResultSummary({ result }: { readonly result: SessionResult }) {
 
 function SessionPanel({
   ariaLabel,
+  controls,
   children,
 }: {
   readonly ariaLabel: string;
+  readonly controls: ReactNode;
   readonly children: ReactNode;
 }) {
   return (
     <section className="panel" aria-label={ariaLabel}>
-      {children}
+      {controls}
+      <div className="panel-content">{children}</div>
     </section>
   );
 }
@@ -266,7 +318,15 @@ function PomodoroMark() {
       role="img"
       aria-label={pomodoroMarkAsset.title}
     >
-      <span className="brand-mark-hand" />
+      <span className="brand-mark-hand" aria-hidden="true" />
     </span>
+  );
+}
+
+function isInterruptibleSession(sessionState: SessionState): boolean {
+  return (
+    sessionState.status === "transition" ||
+    sessionState.status === "focus" ||
+    sessionState.status === "break"
   );
 }

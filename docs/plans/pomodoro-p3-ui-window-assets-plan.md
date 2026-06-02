@@ -1,7 +1,7 @@
 # Phase Plan P3 - UI, Ventana Y Assets Visuales
 
 Date: 2026-06-01
-Status: P3-W1 Done - P3-W2 Pending
+Status: Done
 Phase: `P3`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -57,7 +57,7 @@ Construir la experiencia visual compacta del widget, configurar ventana Tauri fi
   Verification:
   - `npm run build`
 
-- [ ] R3.3 Configurar ventana Tauri fija
+- [x] R3.3 Configurar ventana Tauri fija
   Files:
   - `src-tauri/tauri.conf.json`
   Acceptance:
@@ -67,7 +67,7 @@ Construir la experiencia visual compacta del widget, configurar ventana Tauri fi
   Verification:
   - `rg -n "width|height|resizable|capabilities|permissions|scope" src-tauri`
 
-- [ ] R3.4 Conectar controles de ventana
+- [x] R3.4 Conectar controles de ventana
   Files:
   - `src/features/windowControls/`
   - `src-tauri/`
@@ -79,6 +79,11 @@ Construir la experiencia visual compacta del widget, configurar ventana Tauri fi
   Verification:
   - `npm run build`
   - `rg -n "shell|dialog|updater|fs:" src-tauri`
+
+  Evidence:
+  - `@tauri-apps/api` is used for official window minimize, close, and close-request APIs.
+  - No shell/open, dialog, updater, broad filesystem, custom native command, or extra capability was added.
+  - Browser smoke at `300 x 400` verified minimize, end session, close path, footer visibility, and no viewport overflow.
 
 ## 5. Exit Criteria
 
