@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Complete
+Status: P5 Done - P6 Pending - P7 Intake Pending
 Owner: `CinthiaRV`
 
 Source docs:
@@ -10,6 +10,7 @@ Source docs:
 - `docs/prd/prd.md`
 - `docs/security-baseline.md`
 - `docs/engineering-readiness.md`
+- `docs/post-mvp-ui-redesign-inputs.md`
 - `docs/adr/0001-tauri-react-typescript-npm.md`
 - `docs/adr/0002-local-first-session-storage.md`
 - `docs/adr/0003-session-timer-audio-state-machine.md`
@@ -34,6 +35,19 @@ P5 fue cerrado con evidencia:
 - Security-first grep sin `Cargo.lock` solo reporta schema Tauri y `devUrl` localhost; no hay runtime remoto, telemetria ni updater automatico.
 - Capabilities siguen en minimo privilegio con `permissions: ["core:default"]`; no hay filesystem amplio ni scopes home/downloads/desktop/documents.
 - Code signing y CSP estricta quedan como hardening previo a distribucion externa, no como blocker para MVP local.
+
+P6 queda abierto para cerrar los ultimos ajustes del MVP:
+
+- La sesion debe arrancar y terminar con un fade de volumen de aproximadamente 2 segundos.
+- El boton interno de minimizar ya no es necesario y debe retirarse del widget.
+- `Session closed` debe pasar a `Finalize session` para dejar claro que solo cierra la sesion actual.
+- El boton de cerrar del marco de la app debe funcionar y cerrar la ventana/proceso correctamente.
+
+P7 queda abierto como intake del rediseño UI post-MVP:
+
+- Hace falta un brief de handoff con Figma final, tokens visuales, assets y estados.
+- El trabajo de implementacion visual no deberia arrancar sin ese paquete documentado.
+- El contrato de entrada queda centralizado en `docs/post-mvp-ui-redesign-inputs.md`.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -94,7 +108,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, el MVP local queda completo. Los gaps que siguen vivos para distribucion externa quedan documentados: `security.csp = null`, code signing pendiente y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, el MVP funcional esta casi cerrado, pero P6 aun tiene trabajo pendiente. P7 queda como el punto de entrada para el post-MVP visual. Los gaps que siguen vivos para distribucion externa quedan documentados: `security.csp = null`, code signing pendiente y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 
@@ -124,6 +138,8 @@ Por lo tanto, el MVP local queda completo. Los gaps que siguen vivos para distri
 3. P3 - UI, ventana y assets visuales.
 4. P4 - Audio local y persistencia.
 5. P5 - Verificacion y release.
+6. P6 - Finalizacion del MVP.
+7. P7 - Intake de rediseno UI post-MVP.
 
 ## 6. Sub-Plans
 
@@ -149,6 +165,14 @@ Por lo tanto, el MVP local queda completo. Los gaps que siguen vivos para distri
   - P5-W1 completo: pruebas MVP consolidadas y checks estaticos agregados.
   - P5-W2 completo: smoke Tauri final, build release, artefactos localizados y documentacion final.
 
+- [ ] P6. Finalizacion del MVP
+  - `docs/plans/pomodoro-p6-mvp-finalization-plan.md`
+  - P6-W1 pendiente: fade de volumen, simplificacion de controles y fix de cierre desde el marco.
+
+- [ ] P7. Intake de rediseno UI post-MVP
+  - `docs/plans/pomodoro-p7-post-mvp-ui-redesign-plan.md`
+  - P7-W1 pendiente: documentar Figma final, assets, tokens, copy y reglas de entrega.
+
 ## 7. Exit Criteria
 
 El programa termina solo cuando:
@@ -166,8 +190,10 @@ El programa termina solo cuando:
 - Filesystem no concede home/downloads/desktop/documents/full access.
 - Tests y smoke checks de P5 pasan.
 - Build Tauri genera artefacto verificable.
+- P6 cierra el ultimo tramo funcional del MVP.
+- P7 deja documentado el handoff visual post-MVP.
 
-Estado final: todos los exit criteria del MVP local estan cumplidos al 2026-06-02.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional y P7 documenta el handoff visual post-MVP.
 
 ## 8. Canonical Validation
 

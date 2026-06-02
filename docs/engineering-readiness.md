@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Complete Local MVP Release
+Status: P5 Done - P6 Pending - P7 Intake Pending
 
 ## Verdict
 
-La implementacion del MVP local esta completa con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1` y `P5-W2` estan cerradas con evidencia. `npm test`, `npm run build`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1` y `P5-W2` estan cerradas con evidencia. `npm test`, `npm run build`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. P6 sigue abierto para cerrar el MVP funcional y P7 espera el brief de handoff visual.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -150,6 +150,14 @@ set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INC
 npm run tauri dev
 ```
 
+## Open Gaps
+
+- La sesion debe arrancar y terminar con un fade de volumen de aproximadamente 2 segundos.
+- El boton interno de minimizar debe desaparecer del widget; el marco de la ventana ya cubre esa necesidad.
+- `Session closed` debe renombrarse a `Finalize session`.
+- El boton de cerrar del marco de la app debe cerrar realmente la ventana/proceso.
+- El rediseno UI post-MVP depende de un brief de Figma/asset/tokens documentado en `docs/post-mvp-ui-redesign-inputs.md`.
+
 ## Final Run Instructions
 
 Desde `E:\02.FreelanceProjects\Pomodoro`:
@@ -248,6 +256,8 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 | PowerShell normal no compila Tauri por MSVC/SDK incompleto | Reparar VS/SDK o usar Build Tools Developer Prompt documentado |
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
+| MVP closeout P6 sigue abierto | Priorizar fade de volumen, limpieza de controles y fix de cierre antes de considerar el MVP cerrado |
+| Handoff visual post-MVP incompleto | No arrancar rediseno UI hasta completar `docs/post-mvp-ui-redesign-inputs.md` |
 | CSP null queda en MVP | Aceptado solo para MVP local; endurecer antes de distribucion externa |
 | Build MSI/NSIS descarga tooling durante build | Mantener registro de fuentes verificadas por hash; cachear tooling si se requiere build offline |
 | Permisos Tauri se amplian por comodidad | Revisar capabilities/permissions/scopes en cada wave |
@@ -255,6 +265,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Usar los artefactos generados para validacion local.
-2. Antes de distribucion externa, definir CSP estricta y code signing.
+1. Cerrar P6 antes de declarar el MVP finalizado.
+2. Completar `docs/post-mvp-ui-redesign-inputs.md` para habilitar P7.
 3. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.

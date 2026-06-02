@@ -1,7 +1,7 @@
 # Security Baseline - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Verified For Local MVP Release
+Status: Verified For Current MVP Core
 
 Source docs:
 
@@ -154,5 +154,6 @@ Completed: 2026-06-02
 - Capability/filesystem grep reporta solo `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
 - Updater automatico no esta configurado.
 - `npm run tauri build` genera `widget-pomodoro.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
+- Los ajustes P6 pendientes son de audio/UI/ventana y no agregan una nueva superficie de seguridad.
 - `security.csp = null` queda aceptado para MVP local y debe endurecerse antes de distribucion externa.
 - Code signing queda fuera del MVP local y debe revisarse antes de distribucion externa.

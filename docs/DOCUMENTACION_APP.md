@@ -2,10 +2,10 @@
 
 ## Estado De Implementacion
 
-MVP local completo al 2026-06-02:
+MVP core implementado al 2026-06-02, con cierre final pendiente en P6:
 
 - App Tauri + React + TypeScript + npm implementada.
-- Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable.
+- Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
 - Selector de foco `15`, `30`, `45`, temporizador, pausa/reanudacion, cancelacion, cierre y descanso implementados.
 - Duracion efectiva derivada de metadata de audio local con fallback verificado.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
@@ -13,6 +13,12 @@ MVP local completo al 2026-06-02:
 - Tests automatizados pasan: 11 archivos, 45 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
+- Pendiente para cerrar el MVP:
+  - fade de volumen de aproximadamente 2 segundos al iniciar y terminar una sesion
+  - quitar el boton de minimizar dentro del widget
+  - cambiar `Session closed` por `Finalize session`
+  - arreglar el boton de cerrar del marco de la app
+- El rediseno visual post-MVP necesita el brief de assets/tokens de `docs/post-mvp-ui-redesign-inputs.md`.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
