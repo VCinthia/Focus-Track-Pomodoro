@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P4 In Progress - P4-W1 Done
+Status: P4 Done - P5 Pending
 Owner: `CinthiaRV`
 
 Source docs:
@@ -21,7 +21,7 @@ Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm,
 
 ## 2. Current Program State
 
-P4-W1 fue cerrado con evidencia:
+P4 fue cerrado con evidencia:
 
 - Los cinco MP3 locales estan verificados en `resources/pomodoro-session-audios/`.
 - `vite.config.ts` sirve `resources/` como assets locales para evitar duplicar audios grandes y no ampliar filesystem scopes.
@@ -29,7 +29,12 @@ P4-W1 fue cerrado con evidencia:
 - Controlador de audio testeable agregado en `src/domain/audio/`.
 - Integracion de player agregada en `src/features/player/`, con play, pause y stop sincronizados desde handlers de usuario y estado de sesion.
 - El timer de foco usa metadata real del audio cuando esta disponible y conserva fallback verificado cuando el runtime no expone metadata.
+- Registro local versionado agregado en `src/domain/sessionLog/` con tipo de sesion, etiqueta nominal, audio local, duracion planificada real, outcome, timestamps y `countsAsCompleted`.
+- Store app-owned agregado en `src/infrastructure/store/` usando `localStorage` del WebView bajo `widget-pomodoro.session-log.v1`.
+- El contador compacto `Focus today: N` deriva de sesiones de foco completadas persistidas para el dia local.
+- Cancelar, cerrar con sesion activa/transicion y saltear descanso producen resultados persistibles; descanso salteado queda `skipped`.
 - `npm test -- audio`, `npm test`, `npm run build` y `npm run tauri dev` pasan para P4-W1.
+- `npm test -- sessionLog`, `npm test -- close`, `npm test`, `npm run build` y smoke visual local pasan para P4-W2.
 - No se agregaron permisos Tauri ni scopes filesystem; la capability sigue en `core:default`.
 
 P3 fue cerrado con evidencia:
@@ -66,7 +71,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, P4 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null` y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, P5 puede empezar. Los gaps temporales de scaffold quedan documentados: `security.csp = null` y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 
@@ -111,10 +116,10 @@ Por lo tanto, P4 puede empezar. Los gaps temporales de scaffold quedan documenta
   - `docs/plans/pomodoro-p3-ui-window-assets-plan.md`
   - Construir experiencia visual compacta, ventana final fija y assets locales.
 
-- [ ] P4. Audio local y persistencia
+- [x] P4. Audio local y persistencia
   - `docs/plans/pomodoro-p4-audio-persistence-plan.md`
   - P4-W1 completo: audios locales y controlador sincronizado con timer.
-  - Pendiente P4-W2: persistencia local, contador diario y cierre con sesion activa persistido.
+  - P4-W2 completo: persistencia local, contador diario y cierre con sesion activa persistido.
 
 - [ ] P5. Verificacion y release
   - `docs/plans/pomodoro-p5-verification-release-plan.md`

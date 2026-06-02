@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P4 In Progress - P4-W1 Done
+Status: P4 Done - P5 Pending
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2` y `P4-W1` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
+La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1` y `P4-W2` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -59,6 +59,7 @@ El documento de producto fue restaurado en:
 `src/App.tsx` observado:
 
 - Layout React/CSS compacto de P3-W1 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
+- Contador visible `Focus today: N` derivado del registro local persistido.
 - Footer visible `CinthiaRV - 2026`.
 - Controles de P3-W2 para minimizar, finalizar sesion y cerrar app.
 
@@ -77,6 +78,18 @@ El documento de producto fue restaurado en:
 
 - Hook de integracion de audio con el flujo de sesion.
 - Play, pausa, stop y cambios de pista conectados desde handlers de usuario y estado de sesion.
+
+`src/domain/sessionLog/` observado:
+
+- Formato local versionado para registros con tipo de sesion, etiqueta nominal, audio local, duracion planificada real, duracion efectiva por timestamps, outcome, timestamps y `countsAsCompleted`.
+- Contador diario derivado de sesiones de foco completadas del dia local.
+- Pruebas cubren foco completado, foco interrumpido, descanso salteado, parsing y conteo diario.
+
+`src/infrastructure/store/` observado:
+
+- Store local app-owned usando `localStorage` del WebView bajo `widget-pomodoro.session-log.v1`.
+- Deduplicacion por `SessionResult.id`.
+- Sin plugin Tauri store en MVP porque no se requiere filesystem ni permisos adicionales para este volumen de datos.
 
 `vite.config.ts` observado:
 
@@ -137,16 +150,16 @@ set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INC
 npm run tauri dev
 ```
 
-## Gates Before P4
+## Gates Before P5
 
-No quedan gates bloqueantes para iniciar P4.
+No quedan gates bloqueantes para iniciar P5.
 
 Condiciones y gaps que siguen vigentes:
 
 1. Para comandos Rust/Tauri, usar el entorno Build Tools documentado o inyectar sus variables equivalentes.
 2. Normalizar `C:\Users\cinth\.cargo\bin` en `PATH` del entorno elegido o inyectarlo explicitamente en los comandos Tauri.
 3. Mantener `security.csp = null` documentado como gap temporal de scaffold; definir CSP antes de hardening/release.
-4. Mantener las capabilities en minimo privilegio al implementar audio local y persistencia.
+4. Mantener las capabilities en minimo privilegio durante hardening y release.
 
 ## Current Validation Commands
 
@@ -160,6 +173,13 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- `npm test -- sessionLog`: pasa para P4-W2; 3 archivos de test, 9 tests.
+- `npm test -- close`: pasa para P4-W2; 1 archivo de test, 2 tests.
+- `npm test`: pasa para P4-W2; 7 archivos de test, 33 tests.
+- `npm run build`: pasa para P4-W2.
+- `npm run tauri dev`: pasa para P4-W2 desde Build Tools con Rust en `PATH`; lanza `widget-pomodoro` y se cerro durante verificacion.
+- P4-W2 smoke visual local: completar foco de 45 vuelve al selector e incrementa `Focus today`; shell observado `300 x 400`.
+- P4-W2 capability/filesystem grep: solo `core:default`, schema path, Cargo description y `scopeguard` crate false positives; no `fs:` ni home/download/desktop/document scopes.
 - `npm test -- audio`: pasa para P4-W1; 2 archivos de test, 7 tests.
 - `npm test`: pasa para P4-W1; 4 archivos de test, 24 tests.
 - `npm run build`: pasa para P4-W1.
@@ -196,6 +216,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Iniciar P4-W1 para integrar audio local sin ampliar permisos fuera de lo necesario.
+1. Iniciar P5-W1 para ampliar verificacion automatizada y smoke checks finales.
 2. Ejecutar comandos Tauri desde Build Tools con Rust en `PATH`.
-3. Mantener los checks de runtime remoto y capabilities en cada wave.
+3. Mantener los checks de runtime remoto y capabilities en P5.

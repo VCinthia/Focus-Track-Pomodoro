@@ -1,7 +1,7 @@
 # Phase Plan P4 - Audio Local Y Persistencia
 
 Date: 2026-06-01
-Status: P4-W1 Done - P4-W2 Pending
+Status: Done
 Phase: `P4`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -74,7 +74,7 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
   Verification:
   - `npm test -- audio`
 
-- [ ] R4.3 Implementar registro local
+- [x] R4.3 Implementar registro local
   Files:
   - `src/domain/sessionLog/`
   - `src/infrastructure/store/`
@@ -87,8 +87,14 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
   Verification:
   - `npm test -- sessionLog`
   - `rg -n "fs:|scope|permissions|capabilities" src-tauri`
+  Result:
+  - Registro local versionado agregado con etiqueta nominal, audio local, duracion planificada real, duracion efectiva por timestamps, outcome y `countsAsCompleted`.
+  - Store local app-owned implementado sobre `localStorage` del WebView bajo `widget-pomodoro.session-log.v1`.
+  - Se evito agregar `@tauri-apps/plugin-store` en el MVP porque `localStorage` cubre persistencia local sin permisos filesystem ni scopes nuevos.
+  - Contador diario deriva de entradas persistidas de foco completado del dia local.
+  - Verification passed: `npm test -- sessionLog`, `npm test`, `npm run build`, capability/filesystem grep.
 
-- [ ] R4.4 Manejar cierre con sesion activa
+- [x] R4.4 Manejar cierre con sesion activa
   Files:
   - `src/features/windowControls/`
   - `src/domain/sessionLog/`
@@ -98,6 +104,11 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
   Verification:
   - `npm test -- close`
   - `npm run tauri dev`
+  Result:
+  - El reducer produce resultados interrumpidos con timestamps para foco, descanso y transicion al cancelar o cerrar.
+  - `SessionFlow` persiste defensivamente el proximo resultado antes de cerrar la ventana y tambien observa estados finales como respaldo.
+  - Descanso salteado se registra como `skipped` y no incrementa el contador diario de foco.
+  - Verification passed: `npm test -- close`, `npm run tauri dev`; smoke local completo una sesion de 45 e incremento `Focus today`.
 
 ## 5. Exit Criteria
 
@@ -107,6 +118,7 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
 - Registro local persiste resultados.
 - Contador diario deriva del registro.
 - Sin audio remoto ni filesystem amplio.
+- P4-W1 y P4-W2 cerradas con tests, build y revision de capabilities.
 
 ## 6. Wave Split
 

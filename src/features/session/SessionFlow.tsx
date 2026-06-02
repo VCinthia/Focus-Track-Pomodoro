@@ -1,10 +1,17 @@
-import { useEffect, useReducer, useRef, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  type ReactNode,
+} from "react";
 import {
   focusNominalLabels,
   initialSessionState,
   interludeAudio,
   sessionReducer,
   type FocusNominalLabel,
+  type SessionEvent,
   type SessionResult,
   type SessionState,
 } from "../../domain/session";
@@ -17,6 +24,7 @@ import {
 } from "../windowControls";
 import { useSessionAudio } from "../player";
 import { createSessionFlowFocusPlan } from "./sessionPlans";
+import { usePersistedSessionLog } from "./usePersistedSessionLog";
 import { useSessionTimer } from "./useSessionTimer";
 
 export function SessionFlow() {
@@ -25,19 +33,41 @@ export function SessionFlow() {
     initialSessionState,
   );
   const startFocusRequestIdRef = useRef(0);
+  const sessionStateRef = useRef(sessionState);
   const timerSnapshot = useSessionTimer(sessionState);
   const sessionAudio = useSessionAudio(sessionState);
+  const { completedFocusToday, persistResultFromState } =
+    usePersistedSessionLog(sessionState);
+  const dispatchSessionEvent = useCallback(
+    (event: SessionEvent) => {
+      const nextState = sessionReducer(sessionStateRef.current, event);
+      persistResultFromState(nextState);
+      sessionStateRef.current = nextState;
+      dispatch(event);
+
+      return nextState;
+    },
+    [persistResultFromState],
+  );
 
   useEffect(() => {
-    dispatch({ type: "APP_STARTED" });
-  }, []);
+    sessionStateRef.current = sessionState;
+  }, [sessionState]);
+
+  useEffect(() => {
+    dispatchSessionEvent({ type: "APP_STARTED" });
+  }, [dispatchSessionEvent]);
 
   useEffect(() => {
     let didUnmount = false;
     let unlisten = () => {};
 
     void registerCloseRequested(() => {
-      dispatch({ type: "CLOSE_APP" });
+      sessionAudio.stop();
+      dispatchSessionEvent({
+        type: "CLOSE_APP",
+        timestampIso: createTimestampIso(),
+      });
     }).then((registeredUnlisten) => {
       if (didUnmount) {
         registeredUnlisten();
@@ -51,7 +81,7 @@ export function SessionFlow() {
       didUnmount = true;
       unlisten();
     };
-  }, []);
+  }, [dispatchSessionEvent, sessionAudio.stop]);
 
   useEffect(() => {
     if (!timerSnapshot?.isComplete) {
@@ -59,17 +89,24 @@ export function SessionFlow() {
     }
 
     if (sessionState.status === "focus") {
-      dispatch({ type: "FOCUS_COMPLETED" });
+      dispatchSessionEvent({
+        type: "FOCUS_COMPLETED",
+        timestampIso: createTimestampIso(),
+      });
     }
 
     if (sessionState.status === "break") {
-      dispatch({ type: "BREAK_COMPLETED" });
+      dispatchSessionEvent({
+        type: "BREAK_COMPLETED",
+        timestampIso: createTimestampIso(),
+      });
     }
-  }, [sessionState.status, timerSnapshot?.isComplete]);
+  }, [dispatchSessionEvent, sessionState.status, timerSnapshot?.isComplete]);
 
   const canFinalizeSession = isInterruptibleSession(sessionState);
   const startFocus = (label: FocusNominalLabel) => {
     const requestId = startFocusRequestIdRef.current + 1;
+    const requestedAtIso = createTimestampIso();
     startFocusRequestIdRef.current = requestId;
     sessionAudio.play(interludeAudio, "Failed to play transition audio.");
 
@@ -79,9 +116,10 @@ export function SessionFlow() {
           return;
         }
 
-        dispatch({
+        dispatchSessionEvent({
           type: "START_FOCUS",
           plan,
+          timestampIso: requestedAtIso,
         });
       })
       .catch((error) => {
@@ -92,16 +130,22 @@ export function SessionFlow() {
     <WindowControls
       canFinalizeSession={canFinalizeSession}
       onMinimize={() => {
-        dispatch({ type: "MINIMIZE_WINDOW" });
+        dispatchSessionEvent({ type: "MINIMIZE_WINDOW" });
         void minimizeCurrentWindow();
       }}
       onFinalizeSession={() => {
         sessionAudio.stop();
-        dispatch({ type: "CANCEL_SESSION" });
+        dispatchSessionEvent({
+          type: "CANCEL_SESSION",
+          timestampIso: createTimestampIso(),
+        });
       }}
       onClose={() => {
         sessionAudio.stop();
-        dispatch({ type: "CLOSE_APP" });
+        dispatchSessionEvent({
+          type: "CLOSE_APP",
+          timestampIso: createTimestampIso(),
+        });
         void closeCurrentWindow();
       }}
     />
@@ -122,6 +166,7 @@ export function SessionFlow() {
     return (
       <SessionPanel ariaLabel="Session selector" controls={controls}>
         <SessionHeader eyebrow="Widget Pomodoro" title="Choose focus" />
+        <DailyFocusCounter completedFocusToday={completedFocusToday} />
         <div className="focus-grid" aria-label="Focus duration options">
           {focusNominalLabels.map((label) => (
             <button
@@ -161,7 +206,10 @@ export function SessionFlow() {
                 sessionState.next.audio,
                 "Failed to play active session audio.",
               );
-              dispatch({ type: "TRANSITION_DONE" });
+              dispatchSessionEvent({
+                type: "TRANSITION_DONE",
+                timestampIso: createTimestampIso(),
+              });
             }}
           >
             Start
@@ -169,7 +217,13 @@ export function SessionFlow() {
           <button
             className="secondary-button"
             type="button"
-            onClick={() => dispatch({ type: "CANCEL_SESSION" })}
+            onClick={() => {
+              sessionAudio.stop();
+              dispatchSessionEvent({
+                type: "CANCEL_SESSION",
+                timestampIso: createTimestampIso(),
+              });
+            }}
           >
             Cancel
           </button>
@@ -186,18 +240,27 @@ export function SessionFlow() {
         controls={controls}
         onPause={() => {
           sessionAudio.pause();
-          dispatch({ type: "PAUSE" });
+          dispatchSessionEvent({
+            type: "PAUSE",
+            timestampIso: createTimestampIso(),
+          });
         }}
         onPlay={() => {
           sessionAudio.play(
             sessionState.plan.audio,
             "Failed to play active session audio.",
           );
-          dispatch({ type: "PLAY" });
+          dispatchSessionEvent({
+            type: "PLAY",
+            timestampIso: createTimestampIso(),
+          });
         }}
         onCancel={() => {
           sessionAudio.stop();
-          dispatch({ type: "CANCEL_SESSION" });
+          dispatchSessionEvent({
+            type: "CANCEL_SESSION",
+            timestampIso: createTimestampIso(),
+          });
         }}
         onComplete={() => {
           if (shouldPlayInterludeAfterComplete(sessionState)) {
@@ -209,16 +272,20 @@ export function SessionFlow() {
             sessionAudio.stop();
           }
 
-          dispatch({
+          dispatchSessionEvent({
             type:
               sessionState.status === "focus"
                 ? "FOCUS_COMPLETED"
                 : "BREAK_COMPLETED",
+            timestampIso: createTimestampIso(),
           });
         }}
         onSkipBreak={() => {
           sessionAudio.stop();
-          dispatch({ type: "SKIP_BREAK" });
+          dispatchSessionEvent({
+            type: "SKIP_BREAK",
+            timestampIso: createTimestampIso(),
+          });
         }}
       />
     );
@@ -239,6 +306,18 @@ export function SessionFlow() {
     <SessionPanel ariaLabel="Session completed" controls={controls}>
       <SessionResultSummary result={sessionState.result} />
     </SessionPanel>
+  );
+}
+
+function DailyFocusCounter({
+  completedFocusToday,
+}: {
+  readonly completedFocusToday: number;
+}) {
+  return (
+    <p className="daily-counter" aria-live="polite">
+      Focus today: {completedFocusToday}
+    </p>
   );
 }
 
@@ -393,4 +472,8 @@ function shouldPlayInterludeAfterComplete(
     (sessionState.plan.nominalLabel === "15" ||
       sessionState.plan.nominalLabel === "30")
   );
+}
+
+function createTimestampIso(): string {
+  return new Date().toISOString();
 }

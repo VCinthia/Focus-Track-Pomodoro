@@ -74,15 +74,9 @@ export function useSessionAudio(
     if (sessionState.status === "focus" || sessionState.status === "break") {
       if (sessionState.playback === "paused") {
         pause();
-        return;
       }
-
-      play(track, "Failed to play active session audio.");
-      return;
     }
-
-    play(track, "Failed to play transition audio.");
-  }, [pause, play, sessionState, stop]);
+  }, [pause, sessionState, stop]);
 
   return { play, pause, stop };
 }

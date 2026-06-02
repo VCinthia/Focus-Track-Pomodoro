@@ -52,11 +52,14 @@ export interface BreakSessionPlan {
 export type SessionPlan = FocusSessionPlan | BreakSessionPlan;
 
 export interface SessionResult {
+  readonly id: string;
   readonly kind: SessionKind;
   readonly nominalLabel: SessionNominalLabel;
   readonly audio: LocalAudioAsset;
   readonly plannedDuration: PlannedDuration;
   readonly outcome: SessionOutcome;
+  readonly startedAtIso: string;
+  readonly endedAtIso: string;
   readonly countsAsCompleted: boolean;
 }
 
@@ -72,6 +75,7 @@ export interface SelectSessionState {
 export interface TransitionSessionState {
   readonly status: "transition";
   readonly next: SessionPlan;
+  readonly startedAtIso: string;
   readonly previousFocusResult?: SessionResult;
 }
 
@@ -79,12 +83,14 @@ export interface ActiveFocusSessionState {
   readonly status: "focus";
   readonly plan: FocusSessionPlan;
   readonly playback: PlaybackStatus;
+  readonly startedAtIso: string;
 }
 
 export interface ActiveBreakSessionState {
   readonly status: "break";
   readonly plan: BreakSessionPlan;
   readonly playback: PlaybackStatus;
+  readonly startedAtIso: string;
   readonly focusResult: SessionResult;
 }
 
@@ -112,17 +118,18 @@ export type SessionEvent =
   | {
       readonly type: "START_FOCUS";
       readonly plan: FocusSessionPlan;
+      readonly timestampIso?: string;
     }
-  | { readonly type: "TRANSITION_DONE" }
-  | { readonly type: "PLAY" }
-  | { readonly type: "PAUSE" }
+  | { readonly type: "TRANSITION_DONE"; readonly timestampIso?: string }
+  | { readonly type: "PLAY"; readonly timestampIso?: string }
+  | { readonly type: "PAUSE"; readonly timestampIso?: string }
   | { readonly type: "TICK" }
-  | { readonly type: "FOCUS_COMPLETED" }
-  | { readonly type: "BREAK_COMPLETED" }
-  | { readonly type: "SKIP_BREAK" }
-  | { readonly type: "CANCEL_SESSION" }
+  | { readonly type: "FOCUS_COMPLETED"; readonly timestampIso?: string }
+  | { readonly type: "BREAK_COMPLETED"; readonly timestampIso?: string }
+  | { readonly type: "SKIP_BREAK"; readonly timestampIso?: string }
+  | { readonly type: "CANCEL_SESSION"; readonly timestampIso?: string }
   | { readonly type: "MINIMIZE_WINDOW" }
-  | { readonly type: "CLOSE_APP" };
+  | { readonly type: "CLOSE_APP"; readonly timestampIso?: string };
 
 export const focusAudioByNominalLabel: Record<
   FocusNominalLabel,

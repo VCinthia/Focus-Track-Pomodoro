@@ -27,10 +27,11 @@ export function sessionReducer(
       return {
         status: "transition",
         next: event.plan,
+        startedAtIso: getEventTimestampIso(event.timestampIso),
       };
 
     case "TRANSITION_DONE":
-      return completeTransition(state);
+      return completeTransition(state, event.timestampIso);
 
     case "PAUSE":
       return setPlayback(state, "paused");
@@ -43,32 +44,38 @@ export function sessionReducer(
       return state;
 
     case "FOCUS_COMPLETED":
-      return completeFocus(state);
+      return completeFocus(state, event.timestampIso);
 
     case "BREAK_COMPLETED":
-      return completeBreak(state);
+      return completeBreak(state, event.timestampIso);
 
     case "SKIP_BREAK":
-      return skipBreak(state);
+      return skipBreak(state, event.timestampIso);
 
     case "CANCEL_SESSION":
-      return cancelSession(state);
+      return cancelSession(state, event.timestampIso);
 
     case "CLOSE_APP":
-      return closeApp(state);
+      return closeApp(state, event.timestampIso);
   }
 }
 
-function completeTransition(state: SessionState): SessionState {
+function completeTransition(
+  state: SessionState,
+  timestampIso?: string,
+): SessionState {
   if (state.status !== "transition") {
     return state;
   }
+
+  const startedAtIso = getEventTimestampIso(timestampIso);
 
   if (state.next.kind === "focus") {
     return {
       status: "focus",
       plan: state.next,
       playback: "playing",
+      startedAtIso,
     };
   }
 
@@ -80,21 +87,32 @@ function completeTransition(state: SessionState): SessionState {
     status: "break",
     plan: state.next,
     playback: "playing",
+    startedAtIso,
     focusResult: state.previousFocusResult,
   };
 }
 
-function completeFocus(state: SessionState): SessionState {
+function completeFocus(
+  state: SessionState,
+  timestampIso?: string,
+): SessionState {
   if (state.status !== "focus") {
     return state;
   }
 
-  const result = createResult(state.plan, "completed");
+  const endedAtIso = getEventTimestampIso(timestampIso);
+  const result = createResult(
+    state.plan,
+    "completed",
+    state.startedAtIso,
+    endedAtIso,
+  );
 
   if (shouldPrepareBreak(state.plan.nominalLabel)) {
     return {
       status: "transition",
       next: breakSessionPlan,
+      startedAtIso: endedAtIso,
       previousFocusResult: result,
     };
   }
@@ -105,66 +123,122 @@ function completeFocus(state: SessionState): SessionState {
   };
 }
 
-function completeBreak(state: SessionState): SessionState {
+function completeBreak(
+  state: SessionState,
+  timestampIso?: string,
+): SessionState {
   if (state.status !== "break") {
     return state;
   }
 
   return {
     status: "select",
-    lastResult: createResult(state.plan, "completed"),
+    lastResult: createResult(
+      state.plan,
+      "completed",
+      state.startedAtIso,
+      getEventTimestampIso(timestampIso),
+    ),
   };
 }
 
-function skipBreak(state: SessionState): SessionState {
+function skipBreak(
+  state: SessionState,
+  timestampIso?: string,
+): SessionState {
   if (state.status !== "break") {
     return state;
   }
 
   return {
     status: "select",
-    lastResult: createResult(state.plan, "skipped"),
+    lastResult: createResult(
+      state.plan,
+      "skipped",
+      state.startedAtIso,
+      getEventTimestampIso(timestampIso),
+    ),
   };
 }
 
-function cancelSession(state: SessionState): SessionState {
+function cancelSession(
+  state: SessionState,
+  timestampIso?: string,
+): SessionState {
+  const endedAtIso = getEventTimestampIso(timestampIso);
+
   switch (state.status) {
     case "transition":
       return {
         status: "select",
-        lastResult: createResult(state.next, "interrupted"),
+        lastResult: createResult(
+          state.next,
+          "interrupted",
+          state.startedAtIso,
+          endedAtIso,
+        ),
       };
     case "focus":
       return {
         status: "select",
-        lastResult: createResult(state.plan, "interrupted"),
+        lastResult: createResult(
+          state.plan,
+          "interrupted",
+          state.startedAtIso,
+          endedAtIso,
+        ),
       };
     case "break":
       return {
         status: "select",
-        lastResult: createResult(state.plan, "interrupted"),
+        lastResult: createResult(
+          state.plan,
+          "interrupted",
+          state.startedAtIso,
+          endedAtIso,
+        ),
       };
     default:
       return state;
   }
 }
 
-function closeApp(state: SessionState): SessionState {
+function closeApp(
+  state: SessionState,
+  timestampIso?: string,
+): SessionState {
+  const endedAtIso = getEventTimestampIso(timestampIso);
+
   switch (state.status) {
     case "transition":
       return {
         status: "exit",
-        lastResult: createResult(state.next, "interrupted"),
+        lastResult: createResult(
+          state.next,
+          "interrupted",
+          state.startedAtIso,
+          endedAtIso,
+        ),
       };
     case "focus":
       return {
         status: "exit",
-        lastResult: createResult(state.plan, "interrupted"),
+        lastResult: createResult(
+          state.plan,
+          "interrupted",
+          state.startedAtIso,
+          endedAtIso,
+        ),
       };
     case "break":
       return {
         status: "exit",
-        lastResult: createResult(state.plan, "interrupted"),
+        lastResult: createResult(
+          state.plan,
+          "interrupted",
+          state.startedAtIso,
+          endedAtIso,
+        ),
       };
     case "select":
       return {
@@ -200,14 +274,19 @@ function setPlayback(
 function createResult(
   plan: SessionPlan,
   outcome: SessionResult["outcome"],
+  startedAtIso: string,
+  endedAtIso: string,
 ): SessionResult {
   return {
+    id: createResultId(plan, outcome, startedAtIso, endedAtIso),
     kind: plan.kind,
     nominalLabel: plan.nominalLabel,
     audio: plan.audio,
     plannedDuration: plan.plannedDuration,
     outcome,
-    countsAsCompleted: outcome === "completed",
+    startedAtIso,
+    endedAtIso,
+    countsAsCompleted: plan.kind === "focus" && outcome === "completed",
   };
 }
 
@@ -223,4 +302,26 @@ function ensurePositiveDuration(plannedDuration: PlannedDuration): void {
   if (plannedDuration.milliseconds <= 0) {
     throw new Error("Session planned duration must be greater than zero.");
   }
+}
+
+function getEventTimestampIso(timestampIso?: string): string {
+  return timestampIso ?? new Date().toISOString();
+}
+
+function createResultId(
+  plan: SessionPlan,
+  outcome: SessionResult["outcome"],
+  startedAtIso: string,
+  endedAtIso: string,
+): string {
+  return [
+    plan.kind,
+    plan.nominalLabel,
+    plan.audio.key,
+    outcome,
+    startedAtIso,
+    endedAtIso,
+  ]
+    .map(encodeURIComponent)
+    .join(":");
 }

@@ -210,6 +210,15 @@ p {
   overflow-wrap: anywhere;
 }
 
+.daily-counter {
+  margin: -4px 0 10px;
+  color: #2f6550;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .focus-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
