@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P3 Done - Ready For P4
+Status: P4 In Progress - P4-W1 Done
 
 ## Verdict
 
-La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1` y `P3-W2` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
+La implementacion ya inicio con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2` y `P4-W1` estan cerradas con evidencia. `npm run build` pasa, los tests pasan, el scaffold respeta el baseline inicial y `npm run tauri dev` abre la ventana final usando el entorno Build Tools documentado abajo.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -68,6 +68,20 @@ El documento de producto fue restaurado en:
 - Formato `MM:SS` y `-MM:SS`.
 - Pausa/reanudacion con progreso acumulado.
 
+`src/domain/audio/` observado:
+
+- Controlador de audio local testeable para cargar, reproducir, pausar y detener un unico elemento `Audio`.
+- Resolucion de duracion desde metadata real del audio con fallback verificado.
+
+`src/features/player/` observado:
+
+- Hook de integracion de audio con el flujo de sesion.
+- Play, pausa, stop y cambios de pista conectados desde handlers de usuario y estado de sesion.
+
+`vite.config.ts` observado:
+
+- `publicDir: "resources"` expone los MP3 locales bajo `/pomodoro-session-audios/...` sin duplicarlos ni requerir filesystem scopes.
+
 ## Current Audio Inventory
 
 Los audios estan presentes en `resources/pomodoro-session-audios/`:
@@ -82,6 +96,13 @@ Descanso confirmado por planificacion:
 
 - `5 minutes rest session.mp3`
 - Duracion esperada: `00:05:50.87`
+
+Mapeo P4-W1:
+
+- `15`, `30` y `45` usan sus audios de foco correspondientes.
+- Descanso usa `5 minutes rest session.mp3`.
+- Transicion usa `interlude session.mp3`.
+- Foco usa metadata real del audio cuando el runtime la expone; si no, mantiene fallback verificado.
 
 ## Tooling Status
 
@@ -139,6 +160,12 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- `npm test -- audio`: pasa para P4-W1; 2 archivos de test, 7 tests.
+- `npm test`: pasa para P4-W1; 4 archivos de test, 24 tests.
+- `npm run build`: pasa para P4-W1.
+- `npm run tauri dev`: pasa para P4-W1 desde Build Tools con Rust en `PATH`; lanza `widget-pomodoro` y se cerro durante verificacion.
+- P4-W1 smoke visual en viewport `300 x 400`: selector -> interludio -> foco activo -> pausa -> reanudacion, sin overflow horizontal. El in-app browser automatizado bloquea `audio.play()` por user activation; la reproduccion real queda cubierta por handlers de usuario, tests del controlador y smoke Tauri.
+- Inventario local de P4-W1 contiene los cinco MP3 esperados.
 - `npm run build`: pasa para P3-W1.
 - `npm run build`: pasa para P3-W2.
 - `npm test`: pasa para P3-W2; 2 archivos de test, 17 tests.

@@ -2,7 +2,9 @@ import {
   createFocusSessionPlan,
   type FocusNominalLabel,
   type PlannedDuration,
+  focusAudioByNominalLabel,
 } from "../../domain/session";
+import { resolveAudioDuration } from "../../domain/audio";
 
 const focusPlannedDurationByNominalLabel: Record<
   FocusNominalLabel,
@@ -22,9 +24,17 @@ const focusPlannedDurationByNominalLabel: Record<
   },
 };
 
-export function createSessionFlowFocusPlan(nominalLabel: FocusNominalLabel) {
+export async function createSessionFlowFocusPlan(
+  nominalLabel: FocusNominalLabel,
+) {
+  const fallbackDuration = focusPlannedDurationByNominalLabel[nominalLabel];
+  const plannedDuration = await resolveAudioDuration(
+    focusAudioByNominalLabel[nominalLabel],
+    fallbackDuration,
+  );
+
   return createFocusSessionPlan(
     nominalLabel,
-    focusPlannedDurationByNominalLabel[nominalLabel],
+    plannedDuration,
   );
 }

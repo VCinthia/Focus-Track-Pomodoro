@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-01
-Status: P3 Done - Ready For P4
+Status: P4 In Progress - P4-W1 Done
 Owner: `CinthiaRV`
 
 Source docs:
@@ -20,6 +20,17 @@ Source docs:
 Implementar un widget Pomodoro local-first con Tauri + React + TypeScript + npm, experiencia compacta, offline y guiada para sesiones nominales 15/30/45 con audio local, descanso y registro diario. Todo trabajo Tauri queda sujeto a capabilities minimas, permissions explicitas y scopes restringidos.
 
 ## 2. Current Program State
+
+P4-W1 fue cerrado con evidencia:
+
+- Los cinco MP3 locales estan verificados en `resources/pomodoro-session-audios/`.
+- `vite.config.ts` sirve `resources/` como assets locales para evitar duplicar audios grandes y no ampliar filesystem scopes.
+- 15/30/45 estan mapeados a audios de foco, `5 minutes rest session.mp3` a descanso y `interlude session.mp3` a transicion.
+- Controlador de audio testeable agregado en `src/domain/audio/`.
+- Integracion de player agregada en `src/features/player/`, con play, pause y stop sincronizados desde handlers de usuario y estado de sesion.
+- El timer de foco usa metadata real del audio cuando esta disponible y conserva fallback verificado cuando el runtime no expone metadata.
+- `npm test -- audio`, `npm test`, `npm run build` y `npm run tauri dev` pasan para P4-W1.
+- No se agregaron permisos Tauri ni scopes filesystem; la capability sigue en `core:default`.
 
 P3 fue cerrado con evidencia:
 
@@ -102,7 +113,8 @@ Por lo tanto, P4 puede empezar. Los gaps temporales de scaffold quedan documenta
 
 - [ ] P4. Audio local y persistencia
   - `docs/plans/pomodoro-p4-audio-persistence-plan.md`
-  - Verificar/montar audios locales, sincronizar audio con timer y guardar sesiones.
+  - P4-W1 completo: audios locales y controlador sincronizado con timer.
+  - Pendiente P4-W2: persistencia local, contador diario y cierre con sesion activa persistido.
 
 - [ ] P5. Verificacion y release
   - `docs/plans/pomodoro-p5-verification-release-plan.md`

@@ -1,8 +1,10 @@
-import { useEffect, useReducer, type ReactNode } from "react";
+import { useEffect, useReducer, useRef, type ReactNode } from "react";
 import {
   focusNominalLabels,
   initialSessionState,
+  interludeAudio,
   sessionReducer,
+  type FocusNominalLabel,
   type SessionResult,
   type SessionState,
 } from "../../domain/session";
@@ -13,6 +15,7 @@ import {
   registerCloseRequested,
   WindowControls,
 } from "../windowControls";
+import { useSessionAudio } from "../player";
 import { createSessionFlowFocusPlan } from "./sessionPlans";
 import { useSessionTimer } from "./useSessionTimer";
 
@@ -21,7 +24,9 @@ export function SessionFlow() {
     sessionReducer,
     initialSessionState,
   );
+  const startFocusRequestIdRef = useRef(0);
   const timerSnapshot = useSessionTimer(sessionState);
+  const sessionAudio = useSessionAudio(sessionState);
 
   useEffect(() => {
     dispatch({ type: "APP_STARTED" });
@@ -63,6 +68,26 @@ export function SessionFlow() {
   }, [sessionState.status, timerSnapshot?.isComplete]);
 
   const canFinalizeSession = isInterruptibleSession(sessionState);
+  const startFocus = (label: FocusNominalLabel) => {
+    const requestId = startFocusRequestIdRef.current + 1;
+    startFocusRequestIdRef.current = requestId;
+    sessionAudio.play(interludeAudio, "Failed to play transition audio.");
+
+    void createSessionFlowFocusPlan(label)
+      .then((plan) => {
+        if (startFocusRequestIdRef.current !== requestId) {
+          return;
+        }
+
+        dispatch({
+          type: "START_FOCUS",
+          plan,
+        });
+      })
+      .catch((error) => {
+        console.error("Failed to create focus session plan.", error);
+      });
+  };
   const controls = (
     <WindowControls
       canFinalizeSession={canFinalizeSession}
@@ -70,8 +95,12 @@ export function SessionFlow() {
         dispatch({ type: "MINIMIZE_WINDOW" });
         void minimizeCurrentWindow();
       }}
-      onFinalizeSession={() => dispatch({ type: "CANCEL_SESSION" })}
+      onFinalizeSession={() => {
+        sessionAudio.stop();
+        dispatch({ type: "CANCEL_SESSION" });
+      }}
       onClose={() => {
+        sessionAudio.stop();
         dispatch({ type: "CLOSE_APP" });
         void closeCurrentWindow();
       }}
@@ -99,12 +128,7 @@ export function SessionFlow() {
               className="duration-button"
               key={label}
               type="button"
-              onClick={() =>
-                dispatch({
-                  type: "START_FOCUS",
-                  plan: createSessionFlowFocusPlan(label),
-                })
-              }
+              onClick={() => startFocus(label)}
             >
               <span>{label}</span>
               <small>min</small>
@@ -127,12 +151,18 @@ export function SessionFlow() {
     return (
       <SessionPanel ariaLabel="Session transition" controls={controls}>
         <SessionHeader eyebrow="Up next" title={nextLabel} />
-        <AudioLabel displayName={sessionState.next.audio.displayName} />
+        <AudioLabel displayName={interludeAudio.displayName} />
         <div className="button-row">
           <button
             className="primary-button"
             type="button"
-            onClick={() => dispatch({ type: "TRANSITION_DONE" })}
+            onClick={() => {
+              sessionAudio.play(
+                sessionState.next.audio,
+                "Failed to play active session audio.",
+              );
+              dispatch({ type: "TRANSITION_DONE" });
+            }}
           >
             Start
           </button>
@@ -154,18 +184,42 @@ export function SessionFlow() {
         sessionState={sessionState}
         timerSnapshot={timerSnapshot}
         controls={controls}
-        onPause={() => dispatch({ type: "PAUSE" })}
-        onPlay={() => dispatch({ type: "PLAY" })}
-        onCancel={() => dispatch({ type: "CANCEL_SESSION" })}
-        onComplete={() =>
+        onPause={() => {
+          sessionAudio.pause();
+          dispatch({ type: "PAUSE" });
+        }}
+        onPlay={() => {
+          sessionAudio.play(
+            sessionState.plan.audio,
+            "Failed to play active session audio.",
+          );
+          dispatch({ type: "PLAY" });
+        }}
+        onCancel={() => {
+          sessionAudio.stop();
+          dispatch({ type: "CANCEL_SESSION" });
+        }}
+        onComplete={() => {
+          if (shouldPlayInterludeAfterComplete(sessionState)) {
+            sessionAudio.play(
+              interludeAudio,
+              "Failed to play transition audio.",
+            );
+          } else {
+            sessionAudio.stop();
+          }
+
           dispatch({
             type:
               sessionState.status === "focus"
                 ? "FOCUS_COMPLETED"
                 : "BREAK_COMPLETED",
-          })
-        }
-        onSkipBreak={() => dispatch({ type: "SKIP_BREAK" })}
+          });
+        }}
+        onSkipBreak={() => {
+          sessionAudio.stop();
+          dispatch({ type: "SKIP_BREAK" });
+        }}
       />
     );
   }
@@ -328,5 +382,15 @@ function isInterruptibleSession(sessionState: SessionState): boolean {
     sessionState.status === "transition" ||
     sessionState.status === "focus" ||
     sessionState.status === "break"
+  );
+}
+
+function shouldPlayInterludeAfterComplete(
+  sessionState: SessionState,
+): sessionState is Extract<SessionState, { status: "focus" }> {
+  return (
+    sessionState.status === "focus" &&
+    (sessionState.plan.nominalLabel === "15" ||
+      sessionState.plan.nominalLabel === "30")
   );
 }

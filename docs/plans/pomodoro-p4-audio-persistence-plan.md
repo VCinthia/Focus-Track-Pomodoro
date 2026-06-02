@@ -1,7 +1,7 @@
 # Phase Plan P4 - Audio Local Y Persistencia
 
 Date: 2026-06-01
-Status: Draft Restored
+Status: P4-W1 Done - P4-W2 Pending
 Phase: `P4`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 
@@ -40,7 +40,7 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
 
 ## 4. Checklist
 
-- [ ] R4.1 Verificar/incorporar audios locales
+- [x] R4.1 Verificar/incorporar audios locales
   Files:
   - `resources/pomodoro-session-audios/`
   - `src/assets/audio/`
@@ -49,11 +49,15 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
   - `5 minutes rest session.mp3` esta mapeado a descanso.
   - `interlude session.mp3` esta mapeado a interludio/transicion.
   - No hay audio remoto.
+  Result:
+  - Los cinco audios canonicos permanecen en `resources/pomodoro-session-audios/`.
+  - `vite.config.ts` publica `resources/` como assets locales, evitando duplicacion de MP3s y permisos filesystem.
+  - Foco, descanso e interludio tienen `sourceUrl` local bajo `/pomodoro-session-audios/...`.
   Verification:
   - `Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File`
   - `rg -n "youtube|https://|http://|iframe|cdn|stream" src src-tauri`
 
-- [ ] R4.2 Implementar controlador de audio
+- [x] R4.2 Implementar controlador de audio
   Files:
   - `src/domain/audio/`
   - `src/features/player/`
@@ -62,6 +66,11 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
   - Stop pausa timer y audio.
   - Cambiar a descanso cambia pista.
   - Completado se alinea con duracion real del audio.
+  Result:
+  - `src/domain/audio/` contiene controlador testeable y resolucion de metadata de duracion.
+  - `src/features/player/` conecta audio con el flujo de sesion y acciones de usuario.
+  - Pausa, reanudacion, cancelacion y cierre sincronizan timer y audio.
+  - El timer de foco usa metadata real cuando el browser la expone y conserva fallback verificado si no esta disponible.
   Verification:
   - `npm test -- audio`
 

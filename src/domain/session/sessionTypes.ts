@@ -25,6 +25,7 @@ export type PlannedDurationSource =
 export interface LocalAudioAsset {
   readonly key: string;
   readonly path: string;
+  readonly sourceUrl: string;
   readonly displayName: string;
   readonly role: AudioRole;
 }
@@ -130,18 +131,21 @@ export const focusAudioByNominalLabel: Record<
   "15": {
     key: "focus-15",
     path: "resources/pomodoro-session-audios/15 minutes session.mp3",
+    sourceUrl: "/pomodoro-session-audios/15 minutes session.mp3",
     displayName: "15 minutes session.mp3",
     role: "focus",
   },
   "30": {
     key: "focus-30",
     path: "resources/pomodoro-session-audios/30 minutes session.mp3",
+    sourceUrl: "/pomodoro-session-audios/30 minutes session.mp3",
     displayName: "30 minutes session.mp3",
     role: "focus",
   },
   "45": {
     key: "focus-45",
     path: "resources/pomodoro-session-audios/45 minutes session.mp3",
+    sourceUrl: "/pomodoro-session-audios/45 minutes session.mp3",
     displayName: "45 minutes session.mp3",
     role: "focus",
   },
@@ -150,6 +154,7 @@ export const focusAudioByNominalLabel: Record<
 export const breakAudio: LocalAudioAsset = {
   key: "break-5",
   path: "resources/pomodoro-session-audios/5 minutes rest session.mp3",
+  sourceUrl: "/pomodoro-session-audios/5 minutes rest session.mp3",
   displayName: "5 minutes rest session.mp3",
   role: "break",
 };
@@ -157,6 +162,7 @@ export const breakAudio: LocalAudioAsset = {
 export const interludeAudio: LocalAudioAsset = {
   key: "interlude",
   path: "resources/pomodoro-session-audios/interlude session.mp3",
+  sourceUrl: "/pomodoro-session-audios/interlude session.mp3",
   displayName: "interlude session.mp3",
   role: "transition",
 };
