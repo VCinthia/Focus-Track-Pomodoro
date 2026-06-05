@@ -33,9 +33,11 @@ The app will distinguish these controls:
 - The existing `300 x 400` fixed Tauri window remains valid because the PDF exports match that size.
 - No remote runtime content is introduced. The PDFs are local design references; runtime assets must remain local and app-owned.
 
-## Open Product Clarifications
+## Confirmed Product Details
 
-- Whether `Finalize session` increments `Focus today` when the elapsed time is shorter than the nominal duration.
-- Whether rest timer display should follow the Figma nominal `05:00` or the existing verified audio duration.
+- `Finalize session` completes the current session, increments the completed focus count when applicable, and navigates to the goodbye frame.
+- The goodbye frame is frame 11. The final process close happens through the `x` in the native app frame.
+- The rest heading remains nominal as `Relax: 5 minutes`.
+- The rest timer follows the existing verified audio duration and displays elapsed time from `00:00` to `05:51`.
 
-These clarifications must be resolved in P8-W1 before implementation is considered complete.
+These details are fixed inputs for P8-W1.

@@ -31,7 +31,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
 ## 3. Dependencies And Gates
 
 - Depends on: P7 cerrado con Figma PDFs documentados.
-- Gate to open P8-W1: resolver o congelar las decisiones abiertas de `docs/figma-redesign-flow.md`.
+- Gate to open P8-W1: usar las decisiones confirmadas de `docs/figma-redesign-flow.md`.
 - Gate to close P8: tests, build web, Tauri dev smoke y Tauri release build pasan con el flujo Figma implementado.
 
 ## 4. Checklist
@@ -101,6 +101,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
 - El flujo Figma documentado esta implementado.
 - El usuario puede iniciar en `15`, `30` o `45` y avanzar hacia `45`.
 - `Finalize session`, `Stop`, back arrow y next cumplen la semantica documentada.
+- El descanso mantiene copy nominal y timer efectivo de `00:00` a `05:51`.
 - La UI respeta los frames locales de Figma y la ventana fija.
 - Las transiciones visuales son suaves y accesibles.
 - Tests, build y smokes Tauri pasan.

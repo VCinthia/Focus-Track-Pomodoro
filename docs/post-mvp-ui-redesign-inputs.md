@@ -38,8 +38,15 @@ Fase de implementacion:
 - Si existen exports vectoriales o raster separados para elementos reutilizables.
 - Si los iconos/botones deben reconstruirse con CSS/lucide o exportarse desde Figma.
 - Si la tipografia exacta del PDF tiene licencia local y debe empaquetarse.
-- Si el timer de descanso debe mostrar `05:00` nominal o la duracion efectiva del audio actual.
-- Si `Finalize session` incrementa `Focus today` cuando se usa antes de completar la duracion nominal.
+- Si hay assets exportados separados para los controles de `Stop`, back arrow, next y close.
+
+## Decisiones Confirmadas El 2026-06-04
+
+- Frame 11 es la pantalla de salida/goodbye de `Finalize session`.
+- La app se cierra desde la `x` del marco nativo despues de llegar al frame 11.
+- `Finalize session` completa y cuenta la sesion actual.
+- El texto de descanso `Relax: 5 minutes` es correcto.
+- El timer de descanso debe mostrar la duracion efectiva del audio, de `00:00` a `05:51`.
 
 ## Lo Que P8 Debe Extraer O Reconstruir
 
@@ -86,9 +93,6 @@ Fase de implementacion:
 
 ## Que Confirmar Antes De Implementar P8-W1
 
-- Si frame 11 es definitivamente la pantalla de salida de `Finalize session`.
-- Si `Finalize session` cuenta como sesion completada para persistencia y `Focus today`.
-- Si el descanso debe ser nominal `05:00` en UI o efectivo segun metadata de audio.
 - Que elementos visuales deben permanecer sin cambios respecto del MVP actual.
 - Si el diseno usa light mode, dark mode o ambos.
 - Si los controles de la titlebar deben conservarse o redisenarse.
@@ -112,7 +116,7 @@ En lo ideal, enviar todo junto:
 P8 puede comenzar cuando se cumpla todo lo siguiente:
 
 - Los PDFs actuales quedan aceptados como fuente de verdad o se reemplazan por una version final.
-- Las decisiones abiertas de `docs/figma-redesign-flow.md` quedan resueltas en P8-W1.
+- Las decisiones confirmadas de `docs/figma-redesign-flow.md` quedan implementadas en P8-W1.
 - Los assets que no puedan reconstruirse con CSS/componentes locales quedan exportados.
 - Tipografia y colores quedan congelados.
 - El copy queda congelado.

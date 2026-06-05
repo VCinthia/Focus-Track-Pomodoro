@@ -41,6 +41,7 @@ Frame 1 precedes frame 2 during app startup. Frame 11 is reached only by `Finali
 - Back arrow: discards the current in-progress session and returns to frame 2 without counting minutes and without persisting the discarded elapsed time.
 - Next button: advances to the next focus duration in the sequence and avoids leaving the user parked in the 5 minute rest frame.
 - Frame 2 time buttons remain fully selectable. Selecting `15`, `30`, or `45` starts the sequence at that selected focus duration.
+- The rest heading text remains `Relax: 5 minutes`. The timer still uses the effective rest audio duration and should count from `00:00` to `05:51`.
 
 ## 4. Motion Strategy
 
@@ -62,11 +63,12 @@ The implementation should use a restrained route transition between frames:
 - The back arrow is not equivalent to `Stop`. It discards the current in-progress session and should not create a completed or interrupted log entry.
 - Frame 10 is the final completion frame for the focus rail after `45`, not the completion target for every individual `15` or `30` focus.
 
-### Product Decisions To Confirm Before P8-W1 Merge
+### Confirmed Product Decisions
 
-- Frame 11 file name and content indicate an exit/goodbye screen. If `Finalize session` should instead return to frame 2, the flow table must be changed before implementation.
-- `Finalize session` is currently interpreted as a completed session for persistence/counting because the requested wording says "completar". If it should exit without incrementing `Focus today`, P8-W1 must encode a separate outcome.
-- The rest audio currently has a verified effective duration of approximately `00:05:50.87`, while the Figma frame displays `05:00`. P8-W1 must decide whether the timer display follows nominal Figma copy or effective audio duration.
+- Frame 11 is the confirmed exit/goodbye screen for `Finalize session`.
+- After reaching frame 11, the app closes through the `x` in the native app frame.
+- `Finalize session` completes the current session and counts it for persistence and `Focus today`.
+- Rest copy remains nominal (`Relax: 5 minutes`), but the timer follows the effective audio duration and displays `00:00` through `05:51`.
 
 ## 6. Implementation Boundary
 

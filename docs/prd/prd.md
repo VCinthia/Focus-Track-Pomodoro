@@ -40,9 +40,11 @@ The Figma redesign introduces a guided sequence:
 - Selecting `30` starts at `30` and then moves through `rest -> 45 -> completed`.
 - Selecting `45` starts at `45` and then moves directly to `completed`.
 - `Finalize session` exits through the goodbye frame.
+- `Finalize session` completes and counts the current session.
 - `Stop` completes the current session and returns to the time selector.
 - Back arrow discards the active session and returns to the selector without counting elapsed time.
 - Next advances toward the next focus duration and avoids staying in rest.
+- Rest keeps the `Relax: 5 minutes` copy while its timer runs from `00:00` to `05:51`.
 
 The detailed frame map and open product clarifications live in `docs/figma-redesign-flow.md`.
 

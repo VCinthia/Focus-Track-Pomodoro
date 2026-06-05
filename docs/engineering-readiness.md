@@ -184,8 +184,8 @@ npm run tauri dev
 ## Open Gaps
 
 - P8 debe implementar el rail Figma post-MVP y reemplazar el flujo visual actual.
-- P8-W1 debe resolver si `Finalize session` incrementa `Focus today` cuando se usa antes de completar la duracion nominal.
-- P8-W1 debe resolver si el descanso muestra `05:00` nominal o la duracion efectiva del audio.
+- P8-W1 debe implementar `Finalize session` como completar, contar y navegar al goodbye frame.
+- P8-W1 debe mantener `Relax: 5 minutes` como copy y mostrar el timer efectivo del descanso de `00:00` a `05:51`.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
 
 ## Final Run Instructions
@@ -293,7 +293,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 | PowerShell normal no compila Tauri por MSVC/SDK incompleto | Reparar VS/SDK o usar Build Tools Developer Prompt documentado |
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
-| Decisiones abiertas del flujo Figma | Resolver en P8-W1 antes de mergear implementacion de estado |
+| Semantica Figma confirmada se implementa distinto al MVP | Codificar en P8-W1 con tests de reducer/state machine |
 | CSP null queda en MVP | Aceptado solo para MVP local; endurecer antes de distribucion externa |
 | Build MSI/NSIS descarga tooling durante build | Mantener registro de fuentes verificadas por hash; cachear tooling si se requiere build offline |
 | Permisos Tauri se amplian por comodidad | Revisar capabilities/permissions/scopes en cada wave |

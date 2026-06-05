@@ -23,7 +23,7 @@ Actualizar el modelo de sesion para soportar el rail secuencial definido por Fig
 
 ## Checklist
 
-- [ ] W8.1 Resolver las decisiones abiertas de conteo de `Finalize session` y duracion visual del descanso.
+- [ ] W8.1 Implementar las decisiones confirmadas de `Finalize session` y duracion efectiva del descanso.
 - [ ] W8.2 Agregar estado de secuencia para iniciar en `15`, `30` o `45`.
 - [ ] W8.3 Implementar ruta normal `15 -> rest -> 30 -> rest -> 45 -> completed`.
 - [ ] W8.4 Implementar `Finalize session`, `Stop`, back arrow y next con eventos separados.
@@ -35,6 +35,8 @@ Actualizar el modelo de sesion para soportar el rail secuencial definido por Fig
 - Frame 4 y frame 7 comparten visual pero conservan contexto de secuencia distinto.
 - Back arrow descarta sin contar ni persistir el elapsed descartado.
 - Next avanza al siguiente foco y no deja al usuario detenido en descanso.
+- `Finalize session` completa y cuenta la sesion antes de navegar al goodbye frame.
+- El descanso conserva copy nominal y timer efectivo de `00:00` a `05:51`.
 - Tests cubren rutas desde `15`, `30` y `45`.
 
 ## Verification
