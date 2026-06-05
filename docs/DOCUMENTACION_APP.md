@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP planificado al 2026-06-04:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
@@ -18,6 +18,8 @@ MVP funcional cerrado al 2026-06-02:
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El rediseno visual post-MVP necesita el brief de assets/tokens de `docs/post-mvp-ui-redesign-inputs.md`.
+- Los PDFs de Figma del redisenio post-MVP estan en `resources/figma/` y se documentan en `docs/figma-redesign-flow.md`.
+- La implementacion del nuevo flujo secuencial queda planificada en P8.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
@@ -43,6 +45,20 @@ La primera version debe cubrir:
 - Finalizar/cancelar la sesion actual sin cerrar toda la app.
 - Cierre/salida del widget cuando la usuaria decide concluir el trabajo.
 - Retorno al selector cuando corresponda.
+
+## Redisenio Figma Post-MVP
+
+El nuevo diseno propone un rail secuencial:
+
+- Si se selecciona `15`, el flujo avanza por `15`, descanso, `30`, descanso, `45` y completado.
+- Si se selecciona `30`, el flujo avanza por `30`, descanso, `45` y completado.
+- Si se selecciona `45`, el flujo avanza por `45` y completado.
+- `Finalize session` completa la sesion actual y sale por el frame 11.
+- `Stop` completa la sesion actual y vuelve al selector frame 2.
+- La flecha atras descarta la sesion en curso y vuelve al selector sin contar minutos.
+- `Next` avanza hacia el siguiente foco y evita permanecer en descanso.
+
+Fuente de frames: `docs/figma-redesign-flow.md`.
 - Registro local de sesiones para derivar el contador diario.
 
 Fuera del alcance inicial:
@@ -202,6 +218,8 @@ Comportamiento:
 
 ## 6. Flujo Principal
 
+Flujo MVP actual antes de P8:
+
 ```mermaid
 flowchart TD
     Start["Starting"] -->|timeout| Inicio["Inicio: elegir duracion"]
@@ -223,6 +241,8 @@ flowchart TD
     Inicio -->|cerrar| Exit["Exit"]
 ```
 
+El redisenio P8 reemplaza este flujo por el rail secuencial definido en `docs/figma-redesign-flow.md`.
+
 ## 7. Temporizador
 
 Los estados visuales del Figma (`start`, `Medium`, `complete`) no deben implementarse como saltos fijos. La implementacion debe derivar estado, restante y progreso desde timestamps y duracion real del audio:
@@ -240,11 +260,11 @@ Formato visible:
 
 ## 8. Controles
 
-### Play/Stop
+### Play/Pause MVP
 
 - `play` inicia o reanuda temporizador y audio.
-- `stop` pausa temporizador y audio.
-- Stop no cancela ni completa la sesion.
+- `pause` pausa temporizador y audio.
+- El redisenio P8 introduce `Stop` como accion distinta: completar la sesion actual y volver al selector frame 2.
 
 ### Saltear Descanso
 
@@ -252,6 +272,7 @@ Formato visible:
 - Finaliza el descanso y vuelve a `Inicio`.
 - No cuenta como foco completado.
 - Se registra como descanso salteado.
+- En P8, `Next` reemplaza esta intencion cuando el usuario quiere avanzar al siguiente foco sin permanecer en descanso.
 
 ### Finalizar Sesion Actual
 
@@ -262,7 +283,7 @@ Formato visible:
 
 ### Minimizar
 
-- Minimiza a la barra de tareas normal.
+- Minimiza desde el marco nativo de la app.
 - No pausa sesion ni audio.
 - Al restaurar, mantiene temporizador, progreso, pista y estado.
 - La ventana no debe ser redimensionable.
@@ -321,7 +342,7 @@ Reglas:
 - Al abrir, muestra `Starting` y luego `Inicio`.
 - Desde `Inicio`, permite iniciar opciones nominales 15, 30 o 45.
 - Temporizador muestra transcurrido, restante y progreso.
-- Play/stop pausa y reanuda.
+- Play/pause pausa y reanuda.
 - Minimizar no pausa.
 - Cancelar/finalizar sesion activa no cierra toda la app.
 - 15 y 30 completadas llevan a descanso nominal.

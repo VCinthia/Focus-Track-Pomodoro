@@ -1,7 +1,9 @@
 # Planning Coherence Report - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Pass - Restored
+Status: Historical - Superseded By P7/P8 Planning
+
+Note: este reporte conserva la coherencia restaurada del MVP inicial. El flujo post-MVP basado en Figma fue documentado despues en `docs/figma-redesign-flow.md`, `docs/adr/0005-figma-guided-sequential-focus-flow.md` y `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`.
 
 ## Scope Verified
 
@@ -39,7 +41,7 @@ Cobertura confirmada:
 - `Starting` e `Inicio`: PRD, P3, P5.
 - Selector nominal `15`, `30`, `45`: PRD, P2.
 - Timer con transcurrido, restante y progreso desde duracion real del audio: PRD, ADR 0003, P2.
-- Play/stop reversible: PRD, ADR 0003, P4.
+- Play/pause reversible: PRD, ADR 0003, P4.
 - Cancelar sesion sin cerrar app: PRD, ADR 0004, P3/P4.
 - 15 y 30 completados por audio local llevan a descanso: PRD, ADR 0003, P2/P4.
 - 45 completado vuelve al selector: PRD, ADR 0003, P2.

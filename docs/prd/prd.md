@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
-Date: 2026-06-01
-Status: MVP Finalized - P7 Intake Pending
+Date: 2026-06-04
+Status: MVP Finalized - Figma Redesign Planned
 
 Source artifacts:
 
@@ -28,7 +28,23 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - Post-MVP UI redesign requires the asset/tokens handoff documented in `docs/post-mvp-ui-redesign-inputs.md`.
+- Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
+- Post-MVP implementation is planned in P8 and changes the user journey into a sequential focus rail.
 - External distribution still requires CSP hardening and code signing review.
+
+## Post-MVP Figma Flow
+
+The Figma redesign introduces a guided sequence:
+
+- Selecting `15` moves through `15 -> rest -> 30 -> rest -> 45 -> completed`.
+- Selecting `30` starts at `30` and then moves through `rest -> 45 -> completed`.
+- Selecting `45` starts at `45` and then moves directly to `completed`.
+- `Finalize session` exits through the goodbye frame.
+- `Stop` completes the current session and returns to the time selector.
+- Back arrow discards the active session and returns to the selector without counting elapsed time.
+- Next advances toward the next focus duration and avoids staying in rest.
+
+The detailed frame map and open product clarifications live in `docs/figma-redesign-flow.md`.
 
 ## Vision
 
@@ -72,7 +88,7 @@ Las herramientas de productividad suelen exigir configuracion, cuentas o metrica
 - Selector nominal `15`, `30`, `45`.
 - Transiciones breves.
 - Temporizador con transcurrido, restante y barra de progreso.
-- Play/stop reversible.
+- Play/pause reversible.
 - Descanso nominal despues de 15/30.
 - Saltear descanso.
 - Finalizar/cancelar sesion activa.
@@ -104,7 +120,7 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 4. Elegir `30` inicia foco nominal de 30.
 5. Elegir `45` inicia foco nominal de 45.
 6. Durante foco, la app muestra elapsed, remaining, progreso, pista actual y sesiones completadas hoy.
-7. Play/stop pausa y reanuda temporizador y audio.
+7. Play/pause pausa y reanuda temporizador y audio.
 8. Finalizar/cancelar vuelve a `Inicio` y registra interrupcion si no se completo.
 9. Completar foco nominal 15 o 30 incrementa contador y navega a descanso.
 10. Completar foco nominal 45 incrementa contador y vuelve al selector.

@@ -39,7 +39,7 @@ Consolidar pruebas automatizadas del MVP y checks security-first.
 - `npm test` pasa.
 - Reglas 15/30/45/break cubiertas.
 - Timer cubre descanso `00:05:50.87`.
-- Play/stop, skip break, cancelar y close cubiertos o con smoke documentado.
+- Play/pause, skip break, cancelar y close cubiertos o con smoke documentado.
 - Checks detectan CDNs, YouTube, iframes, scripts remotos, updater y filesystem amplio.
 
 ## Verification
@@ -63,7 +63,7 @@ rg -n "capabilities|permissions|scope|fs:" src-tauri
 
 ## Smoke Gaps
 
-- Play/stop, skip break, cancel y close quedan cubiertos por tests de reducer, audio controller, session log y modelo de controles.
+- Play/pause, skip break, cancel y close quedan cubiertos por tests de reducer, audio controller, session log y modelo de controles.
 - Smokes Tauri finales de ventana no redimensionable, minimizar sin pausa, cierre sin proceso activo y build release quedan para `P5-W2`.
 
 ## Parent Plan Sync

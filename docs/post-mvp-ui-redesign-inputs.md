@@ -2,17 +2,47 @@
 
 ## Decision
 
-La mejor ruta es actualizar Figma primero y despues entregar el paquete final de frames y assets exportados. Figma debe ser la fuente de verdad canonica antes de arrancar cualquier implementacion.
+Los PDFs exportados desde Figma ya estan disponibles localmente y pasan a ser la fuente de verdad canonica para el redisenio post-MVP.
 
-Si el archivo de Figma ya esta final, envialo junto con el paquete de exportaciones. Si todavia no esta final, actualiza Figma primero y recien despues comparte los assets.
+Ubicacion canonica:
 
-## Lo Que Necesito De Figma
+- `resources/figma/`
 
-- Frames finales para cada estado de la app que se quiera implementar.
-- Estrategia exacta de viewport:
-  - mantener el tamaño actual `300 x 400`
-  - cambiar el tamaño del widget
-  - soportar breakpoints responsive
+Documento de flujo:
+
+- `docs/figma-redesign-flow.md`
+
+Fase de implementacion:
+
+- `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
+
+## Inputs Recibidos
+
+| Frame | PDF local |
+| --- | --- |
+| 1 | `resources/figma/1- Start.pdf` |
+| 2 | `resources/figma/2- Inicio.pdf` |
+| 3 | `resources/figma/3- 15 minutes.pdf` |
+| 4 | `resources/figma/4 and 7- 5 minutes reset.pdf` |
+| 5 | `resources/figma/5- Transition 1.pdf` |
+| 6 | `resources/figma/6- 30 minutes.pdf` |
+| 7 | `resources/figma/4 and 7- 5 minutes reset.pdf` |
+| 8 | `resources/figma/8- Transition 2.pdf` |
+| 9 | `resources/figma/9- 45 minutes.pdf` |
+| 10 | `resources/figma/10- Session completed.pdf` |
+| 11 | `resources/figma/11- Exit when finalize session.pdf` |
+
+## Lo Que Aun Hay Que Confirmar De Figma
+
+- Si los PDFs son aprobacion final o snapshot de trabajo.
+- Si existen exports vectoriales o raster separados para elementos reutilizables.
+- Si los iconos/botones deben reconstruirse con CSS/lucide o exportarse desde Figma.
+- Si la tipografia exacta del PDF tiene licencia local y debe empaquetarse.
+- Si el timer de descanso debe mostrar `05:00` nominal o la duracion efectiva del audio actual.
+- Si `Finalize session` incrementa `Focus today` cuando se usa antes de completar la duracion nominal.
+
+## Lo Que P8 Debe Extraer O Reconstruir
+
 - Inventario completo de componentes:
   - botones
   - estados de botones
@@ -38,8 +68,8 @@ Si el archivo de Figma ya esta final, envialo junto con el paquete de exportacio
   - duraciones
   - curvas de easing
   - cuando empieza y termina cada animacion
-- Copy exacto para cada label visible.
-- Reglas estado por estado para starting, selector, focus, break, transition, completion y exit.
+- Copy exacto para cada label visible, tomando los PDFs como base.
+- Reglas estado por estado para starting, selector, focus, break, transition, completion y exit, tomando `docs/figma-redesign-flow.md` como contrato.
 - Restricciones de accesibilidad y comportamiento de teclado/foco.
 
 ## Assets Necesarios
@@ -54,12 +84,13 @@ Si el archivo de Figma ya esta final, envialo junto con el paquete de exportacio
 - Convencion de nombres para los exports.
 - Notas de licencia o ownership para cualquier asset que no sea completamente original.
 
-## Que Confirmar Antes De Implementar
+## Que Confirmar Antes De Implementar P8-W1
 
-- Cuales son los frames finales aprobados.
+- Si frame 11 es definitivamente la pantalla de salida de `Finalize session`.
+- Si `Finalize session` cuenta como sesion completada para persistencia y `Focus today`.
+- Si el descanso debe ser nominal `05:00` en UI o efectivo segun metadata de audio.
 - Que elementos visuales deben permanecer sin cambios respecto del MVP actual.
 - Si el diseno usa light mode, dark mode o ambos.
-- Si el tamano actual `300 x 400` debe quedarse fijo.
 - Si los controles de la titlebar deben conservarse o redisenarse.
 - Si los controles de audio deben seguir compactos o reestructurarse.
 - Si el copy actual debe preservarse o reescribirse.
@@ -76,13 +107,13 @@ En lo ideal, enviar todo junto:
 - Notas de motion e interaccion.
 - Cualquier restriccion de marca o licencia.
 
-## Estado Minimo Para Arrancar
+## Estado Minimo Para Arrancar Implementacion
 
-El redisenio puede comenzar cuando se cumpla todo lo siguiente:
+P8 puede comenzar cuando se cumpla todo lo siguiente:
 
-- El archivo de Figma esta final o explicitamente marcado como fuente de verdad.
-- Los assets requeridos estan exportados.
-- Tipografia y colores quedaron congelados.
-- El copy quedo congelado.
-- El viewport esperado esta confirmado.
-- La licencia de los assets esta clara.
+- Los PDFs actuales quedan aceptados como fuente de verdad o se reemplazan por una version final.
+- Las decisiones abiertas de `docs/figma-redesign-flow.md` quedan resueltas en P8-W1.
+- Los assets que no puedan reconstruirse con CSS/componentes locales quedan exportados.
+- Tipografia y colores quedan congelados.
+- El copy queda congelado.
+- La licencia de los assets queda clara.

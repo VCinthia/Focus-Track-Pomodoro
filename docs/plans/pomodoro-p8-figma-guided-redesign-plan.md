@@ -1,0 +1,112 @@
+# Phase Plan P8 - Figma Guided Redesign Implementation
+
+Date: 2026-06-04
+Status: Pending
+Phase: `P8`
+Source master plan: `docs/plans/pomodoro-master-plan.md`
+Source flow: `docs/figma-redesign-flow.md`
+
+## 1. Goal
+
+Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo flujo secuencial de foco, manteniendo la app local-first, offline y fija en `300 x 400`.
+
+## 2. Scope
+
+### Included
+
+- Actualizar el modelo de sesion para soportar el rail secuencial `15 -> 30 -> 45`.
+- Implementar la semantica diferenciada de `Finalize session`, `Stop`, back arrow y next.
+- Implementar la UI segun los frames de `resources/figma/`.
+- Agregar transiciones visuales armoniosas entre frames.
+- Mantener fade de audio, persistencia local, contador diario y cierre Tauri.
+- Actualizar tests, smoke checks y documentacion.
+
+### Excluded
+
+- Backend, cloud sync, telemetria, autenticacion o updater.
+- Cambiar el tamano fijo `300 x 400` salvo nueva decision explicita.
+- Cargar assets remotos o dependencias visuales desde CDN.
+- Code signing y CSP estricta para distribucion externa.
+
+## 3. Dependencies And Gates
+
+- Depends on: P7 cerrado con Figma PDFs documentados.
+- Gate to open P8-W1: resolver o congelar las decisiones abiertas de `docs/figma-redesign-flow.md`.
+- Gate to close P8: tests, build web, Tauri dev smoke y Tauri release build pasan con el flujo Figma implementado.
+
+## 4. Checklist
+
+- [ ] R8.1 Modelar el rail secuencial de sesiones.
+  Files:
+  - `src/domain/session/`
+  - `src/features/session/`
+  - `src/domain/session/*.test.ts`
+  Acceptance:
+  - Seleccionar `15`, `30` o `45` inicia la secuencia desde el frame correspondiente.
+  - La ruta normal siempre termina en frame 10 despues de `45`.
+  Verification:
+  - `npm test -- session`
+  - `npm test`
+
+- [ ] R8.2 Implementar controles nuevos.
+  Files:
+  - `src/domain/session/`
+  - `src/features/session/`
+  - `src/features/windowControls/`
+  Acceptance:
+  - `Finalize session`, `Stop`, back arrow y next tienen efectos distintos y testeados.
+  Verification:
+  - `npm test -- session`
+  - `npm test -- close`
+
+- [ ] R8.3 Implementar UI basada en frames Figma.
+  Files:
+  - `src/features/session/`
+  - `src/App.css`
+  - `src/assets/`
+  Acceptance:
+  - Las pantallas implementadas corresponden a los 11 frames documentados.
+  - El layout no desborda en `300 x 400`.
+  Verification:
+  - `npm run build`
+  - Smoke visual desktop.
+
+- [ ] R8.4 Implementar transiciones visuales.
+  Files:
+  - `src/features/session/`
+  - `src/App.css`
+  Acceptance:
+  - Las transiciones son armoniosas, cortas y respetan `prefers-reduced-motion`.
+  - No interfieren con el fade de audio existente.
+  Verification:
+  - `npm run build`
+  - Smoke visual desktop.
+
+- [ ] R8.5 Validacion final y docs.
+  Files:
+  - `docs/`
+  - `src-tauri/`
+  Acceptance:
+  - Documentacion, PRD, readiness y master plan reflejan la realidad implementada.
+  - No hay procesos residuales tras cierre.
+  Verification:
+  - `npm test`
+  - `npm run build`
+  - `cargo check`
+  - `npm run tauri dev`
+  - `npm run tauri build`
+
+## 5. Exit Criteria
+
+- El flujo Figma documentado esta implementado.
+- El usuario puede iniciar en `15`, `30` o `45` y avanzar hacia `45`.
+- `Finalize session`, `Stop`, back arrow y next cumplen la semantica documentada.
+- La UI respeta los frames locales de Figma y la ventana fija.
+- Las transiciones visuales son suaves y accesibles.
+- Tests, build y smokes Tauri pasan.
+
+## 6. Wave Split
+
+- `docs/plans/waves/pomodoro-p8-w1-sequential-flow-state-wave.md`
+- `docs/plans/waves/pomodoro-p8-w2-figma-frame-ui-wave.md`
+- `docs/plans/waves/pomodoro-p8-w3-motion-release-smoke-wave.md`

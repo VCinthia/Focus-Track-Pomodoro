@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
-Date: 2026-06-01
-Status: P6 Done - P7 Intake Pending
+Date: 2026-06-04
+Status: P7 Done - P8 Pending
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2` y `P6-W1` estan cerradas con evidencia. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. P7 espera el brief de handoff visual.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1` y `P7-W1` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. P8 queda pendiente para implementar el redisenio Figma.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -30,6 +30,13 @@ Existen:
 El documento de producto fue restaurado en:
 
 - `docs/DOCUMENTACION_APP.md`
+
+El redisenio post-MVP queda documentado en:
+
+- `docs/figma-redesign-flow.md`
+- `docs/post-mvp-ui-redesign-inputs.md`
+- `docs/adr/0005-figma-guided-sequential-focus-flow.md`
+- `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
 
 ## Current Scaffold Evidence
 
@@ -63,6 +70,7 @@ El documento de producto fue restaurado en:
 - Footer visible `CinthiaRV - 2026`.
 - Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
 - El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
+- P8 debe reemplazar este layout por los frames Figma y el rail secuencial documentado.
 
 `src/domain/timer/` observado:
 
@@ -119,6 +127,27 @@ Mapeo P4-W1:
 - Transicion usa `interlude session.mp3`.
 - Foco usa metadata real del audio cuando el runtime la expone; si no, mantiene fallback verificado.
 
+## Current Figma Inventory
+
+Los PDFs post-MVP estan presentes en `resources/figma/`:
+
+- `1- Start.pdf`
+- `2- Inicio.pdf`
+- `3- 15 minutes.pdf`
+- `4 and 7- 5 minutes reset.pdf`
+- `5- Transition 1.pdf`
+- `6- 30 minutes.pdf`
+- `8- Transition 2.pdf`
+- `9- 45 minutes.pdf`
+- `10- Session completed.pdf`
+- `11- Exit when finalize session.pdf`
+
+Todos los PDFs son de una pagina y `300 x 400`.
+
+Mapa canonico:
+
+- `docs/figma-redesign-flow.md`
+
 ## Tooling Status
 
 Validado con evidencia fresca:
@@ -154,7 +183,9 @@ npm run tauri dev
 
 ## Open Gaps
 
-- El rediseno UI post-MVP depende de un brief de Figma/asset/tokens documentado en `docs/post-mvp-ui-redesign-inputs.md`.
+- P8 debe implementar el rail Figma post-MVP y reemplazar el flujo visual actual.
+- P8-W1 debe resolver si `Finalize session` incrementa `Focus today` cuando se usa antes de completar la duracion nominal.
+- P8-W1 debe resolver si el descanso muestra `05:00` nominal o la duracion efectiva del audio.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
 
 ## Final Run Instructions
@@ -203,6 +234,8 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- P7-W1: PDFs Figma inventariados en `resources/figma/`; todos son de una pagina y `300 x 400`.
+- P7-W1: `docs/figma-redesign-flow.md`, ADR 0005 y P8 quedan creados para implementar el redisenio.
 - `npm test`: pasa para P5-W2; 11 archivos de test, 45 tests.
 - `npm test`: pasa para P6-W1; 11 archivos de test, 48 tests.
 - `npm run build`: pasa para P6-W1.
@@ -260,7 +293,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 | PowerShell normal no compila Tauri por MSVC/SDK incompleto | Reparar VS/SDK o usar Build Tools Developer Prompt documentado |
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
-| Handoff visual post-MVP incompleto | No arrancar rediseno UI hasta completar `docs/post-mvp-ui-redesign-inputs.md` |
+| Decisiones abiertas del flujo Figma | Resolver en P8-W1 antes de mergear implementacion de estado |
 | CSP null queda en MVP | Aceptado solo para MVP local; endurecer antes de distribucion externa |
 | Build MSI/NSIS descarga tooling durante build | Mantener registro de fuentes verificadas por hash; cachear tooling si se requiere build offline |
 | Permisos Tauri se amplian por comodidad | Revisar capabilities/permissions/scopes en cada wave |
@@ -268,6 +301,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Completar `docs/post-mvp-ui-redesign-inputs.md` para habilitar P7.
+1. Ejecutar P8-W1 para ajustar el modelo de estado al rail secuencial de Figma.
 2. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
 3. Endurecer CSP y revisar code signing antes de distribucion externa.
