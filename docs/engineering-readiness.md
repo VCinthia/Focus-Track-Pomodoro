@@ -5,7 +5,7 @@ Status: P8 In Progress
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1` y `P8-W1` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo para el MVP. P8 queda en curso para implementar la UI Figma y motion restantes.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1` y `P8-W2` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo para el MVP. P8 queda en curso para motion, smoke desktop y release final restantes.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -65,12 +65,12 @@ El redisenio post-MVP queda documentado en:
 
 `src/App.tsx` observado:
 
-- Layout React/CSS compacto de P3-W1 para seleccionar foco, transicionar, pausar, reanudar, completar, cancelar y saltear descanso.
+- Layout React/CSS compacto por frames Figma para seleccionar foco, transicionar, pausar, reanudar, completar, avanzar, detener, descartar y finalizar.
 - Contador visible `Focus today: N` derivado del registro local persistido.
 - Footer visible `CinthiaRV - 2026`.
 - Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
 - El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
-- P8 debe reemplazar este layout por los frames Figma y el rail secuencial documentado.
+- P8-W2 implementa los frames como UI React/CSS nativa; los PDFs locales siguen como referencia canonica, no como runtime UI embebido.
 
 `src/domain/timer/` observado:
 
@@ -186,7 +186,8 @@ npm run tauri dev
 - P8-W1 implemento el rail Figma post-MVP a nivel state/control, incluyendo rutas desde `15`, `30` y `45`.
 - P8-W1 implemento `Finalize session` como completar, contar y navegar al goodbye frame.
 - P8-W1 mantiene `Relax: 5 minutes` como copy y muestra el timer efectivo del descanso de `00:00` a `05:51`.
-- P8-W2/P8-W3 deben reemplazar el flujo visual actual por los frames Figma, motion y smoke/release final.
+- P8-W2 reemplazo el layout visual por frames React/CSS basados en el mapa Figma, con smoke visual `300 x 400`.
+- P8-W3 debe cerrar motion final, smoke desktop Tauri y release build.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
 
 ## Final Run Instructions
@@ -235,6 +236,10 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- P8-W2: UI por frames React/CSS implementada para selector, foco 15/30/45, descanso reutilizable, transiciones, completed y goodbye.
+- P8-W2: `npm run build` pasa.
+- P8-W2: Playwright/Chrome smoke visual en viewport `300 x 400` cubre selector, foco 15, descanso, transition 1 y goodbye; no detecta overflow de `document`, `body` ni elementos.
+- P8-W2: PDFs Figma se mantienen como referencia canonica local; la UI runtime no embebe PDFs ni agrega assets remotos.
 - P7-W1: PDFs Figma inventariados en `resources/figma/`; todos son de una pagina y `300 x 400`.
 - P7-W1: `docs/figma-redesign-flow.md`, ADR 0005 y P8 quedan creados para implementar el redisenio.
 - `npm test`: pasa para P5-W2; 11 archivos de test, 45 tests.
@@ -302,7 +307,6 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Ejecutar P8-W2 para implementar la UI por frames Figma.
-2. Ejecutar P8-W3 para motion, smoke desktop y build release final.
-3. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
-4. Endurecer CSP y revisar code signing antes de distribucion externa.
+1. Ejecutar P8-W3 para motion, smoke desktop y build release final.
+2. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
+3. Endurecer CSP y revisar code signing antes de distribucion externa.

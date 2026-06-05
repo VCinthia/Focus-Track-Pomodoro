@@ -63,7 +63,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   Evidence:
   - P8-W1 verified separate reducer/control events for `Finalize session`, `Stop`, back discard and `Next` with `npm test -- session`.
 
-- [ ] R8.3 Implementar UI basada en frames Figma.
+- [x] R8.3 Implementar UI basada en frames Figma.
   Files:
   - `src/features/session/`
   - `src/App.css`
@@ -74,6 +74,9 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   Verification:
   - `npm run build`
   - Smoke visual desktop.
+  Evidence:
+  - P8-W2 verified on 2026-06-05 with `npm run build` and Playwright/Chrome smoke at `300 x 400`.
+  - The runtime UI uses CSS-native React frames based on the documented Figma frame map; PDFs remain source references, not runtime UI assets.
 
 - [ ] R8.4 Implementar transiciones visuales.
   Files:

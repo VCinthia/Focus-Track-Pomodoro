@@ -62,7 +62,7 @@ P7 fue cerrado como intake del redisenio UI post-MVP:
 P8 queda en curso para implementar el redisenio Figma:
 
 - P8-W1 completo: modelo de sesion, controles nuevos y persistencia del rail `15 -> 30 -> 45`.
-- P8-W2 debe implementar la UI de frames Figma.
+- P8-W2 completo: UI React/CSS por frames Figma, descanso reutilizable y smoke visual `300 x 400`.
 - P8-W3 debe cerrar motion, smoke desktop y build release.
 
 P5-W1 fue cerrado con evidencia:
@@ -194,7 +194,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
 - [ ] P8. Implementacion de redisenio Figma
   - `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
   - P8-W1 completo: modelo de estado secuencial, controles nuevos, timer efectivo de descanso y persistencia.
-  - P8-W2 pendiente: UI de frames Figma.
+  - P8-W2 completo: UI de frames Figma implementada como CSS nativo local con smoke visual `300 x 400`.
   - P8-W3 pendiente: motion, smoke desktop y build release.
 
 ## 7. Exit Criteria
@@ -218,7 +218,7 @@ El programa termina solo cuando:
 - P7 deja documentado el handoff visual post-MVP.
 - P8 implementa el flujo Figma post-MVP y sus transiciones.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 esta en curso con P8-W1 cerrado y P8-W2/P8-W3 pendientes.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 esta en curso con P8-W1 y P8-W2 cerrados, y P8-W3 pendiente.
 
 ## 8. Canonical Validation
 

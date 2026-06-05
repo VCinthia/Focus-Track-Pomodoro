@@ -38,6 +38,7 @@ export function SessionFlow() {
   const startFocusRequestIdRef = useRef(0);
   const sessionStateRef = useRef(sessionState);
   const closeInProgressRef = useRef(false);
+  const autoTransitionKeyRef = useRef<string | null>(null);
   const timerSnapshot = useSessionTimer(sessionState);
   const sessionAudio = useSessionAudio(sessionState);
   const { completedFocusToday, persistResultFromState } =
@@ -170,6 +171,31 @@ export function SessionFlow() {
     timerSnapshot?.isComplete,
   ]);
 
+  useEffect(() => {
+    if (
+      sessionState.status !== "transition" ||
+      !shouldAutoStartTransition(sessionState)
+    ) {
+      return;
+    }
+
+    const autoTransitionKey = createAutoTransitionKey(sessionState);
+    if (autoTransitionKeyRef.current === autoTransitionKey) {
+      return;
+    }
+
+    autoTransitionKeyRef.current = autoTransitionKey;
+    sessionAudio.play(
+      sessionState.next.audio,
+      "Failed to play active session audio.",
+      { fadeIn: true },
+    );
+    dispatchSessionEvent({
+      type: "TRANSITION_DONE",
+      timestampIso: createTimestampIso(),
+    });
+  }, [dispatchSessionEvent, sessionAudio.play, sessionState]);
+
   const canFinalizeSession = canFinalizeSessionFromState(sessionState);
   const startFocus = (label: FocusNominalLabel) => {
     const requestId = startFocusRequestIdRef.current + 1;
@@ -204,10 +230,16 @@ export function SessionFlow() {
 
   if (sessionState.status === "starting") {
     return (
-      <SessionPanel ariaLabel="Loading session flow" controls={controls}>
+      <SessionPanel
+        ariaLabel="Loading session flow"
+        controls={controls}
+        frameKind="frame-start"
+      >
         <div className="status-card">
           <PomodoroMark />
-          <p>Starting...</p>
+          <p className="frame-kicker">Frame 1</p>
+          <h1>Start</h1>
+          <p>Preparing your focus rail.</p>
         </div>
       </SessionPanel>
     );
@@ -215,9 +247,14 @@ export function SessionFlow() {
 
   if (sessionState.status === "select") {
     return (
-      <SessionPanel ariaLabel="Session selector" controls={controls}>
-        <SessionHeader eyebrow="Widget Pomodoro" title="Choose focus" />
+      <SessionPanel
+        ariaLabel="Session selector"
+        controls={controls}
+        frameKind="frame-select"
+      >
+        <SessionHeader eyebrow="Widget Pomodoro" title="Inicio" />
         <DailyFocusCounter completedFocusToday={completedFocusToday} />
+        <p className="selector-copy">Select a focus session</p>
         <div className="focus-grid" aria-label="Focus duration options">
           {getFocusDurationOptions().map((label) => (
             <button
@@ -239,14 +276,19 @@ export function SessionFlow() {
   }
 
   if (sessionState.status === "transition") {
-    const nextLabel =
-      sessionState.next.kind === "focus"
-        ? `${sessionState.next.nominalLabel} minute focus`
-        : `${sessionState.next.nominalLabel} minute break`;
+    const transitionCopy = getTransitionCopy(sessionState);
 
     return (
-      <SessionPanel ariaLabel="Session transition" controls={controls}>
-        <SessionHeader eyebrow="Up next" title={nextLabel} />
+      <SessionPanel
+        ariaLabel="Session transition"
+        controls={controls}
+        frameKind={transitionCopy.frameKind}
+      >
+        <SessionHeader
+          eyebrow={transitionCopy.eyebrow}
+          title={transitionCopy.title}
+        />
+        <p className="transition-copy">{transitionCopy.body}</p>
         <AudioLabel displayName={interludeAudio.displayName} />
         <div className="button-row">
           <button
@@ -334,8 +376,13 @@ export function SessionFlow() {
 
   if (sessionState.status === "exit") {
     return (
-      <SessionPanel ariaLabel="Session exit" controls={controls}>
-        <SessionHeader eyebrow="Finalize session" title="Done" />
+      <SessionPanel
+        ariaLabel="Session exit"
+        controls={controls}
+        frameKind="frame-goodbye"
+      >
+        <SessionHeader eyebrow="Finalize session" title="Goodbye" />
+        <p className="completion-copy">Your session was saved.</p>
         {sessionState.lastResult ? (
           <SessionResultSummary result={sessionState.lastResult} />
         ) : null}
@@ -344,7 +391,13 @@ export function SessionFlow() {
   }
 
   return (
-    <SessionPanel ariaLabel="Session completed" controls={controls}>
+    <SessionPanel
+      ariaLabel="Session completed"
+      controls={controls}
+      frameKind="frame-completed"
+    >
+      <SessionHeader eyebrow="Frame 10" title="Session completed" />
+      <p className="completion-copy">The focus rail is complete.</p>
       <SessionResultSummary result={sessionState.result} />
     </SessionPanel>
   );
@@ -394,13 +447,19 @@ function ActiveSessionPanel({
     sessionState.status === "focus"
       ? `Focus: ${sessionState.plan.nominalLabel} minutes`
       : "Relax: 5 minutes";
+  const frameKind = getActiveFrameKind(sessionState);
+  const eyebrow =
+    sessionState.status === "focus"
+      ? `Frame ${focusFrameNumberByLabel[sessionState.plan.nominalLabel]}`
+      : `Frame ${sessionState.railPosition === "15" ? "4" : "7"}`;
 
   return (
     <SessionPanel
       ariaLabel={`${sessionState.status} session`}
       controls={controls}
+      frameKind={frameKind}
     >
-      <SessionHeader eyebrow={sessionState.status} title={title} />
+      <SessionHeader eyebrow={eyebrow} title={title} />
       <AudioLabel displayName={sessionState.plan.audio.displayName} />
       <div className="timer-readout" aria-live="polite">
         {timerSnapshot?.elapsedText ?? "00:00"}
@@ -455,14 +514,16 @@ function SessionResultSummary({ result }: { readonly result: SessionResult }) {
 function SessionPanel({
   ariaLabel,
   controls,
+  frameKind,
   children,
 }: {
   readonly ariaLabel: string;
   readonly controls: ReactNode;
+  readonly frameKind: string;
   readonly children: ReactNode;
 }) {
   return (
-    <section className="panel" aria-label={ariaLabel}>
+    <section className={`panel ${frameKind}`} aria-label={ariaLabel}>
       {controls}
       <div className="panel-content">{children}</div>
     </section>
@@ -505,12 +566,97 @@ function PomodoroMark() {
 
 function shouldPlayInterludeAfterComplete(
   sessionState: SessionState,
-): sessionState is Extract<SessionState, { status: "focus" }> {
+): sessionState is Extract<SessionState, { status: "break" }> {
+  return sessionState.status === "break";
+}
+
+const focusFrameNumberByLabel: Record<FocusNominalLabel, string> = {
+  "15": "3",
+  "30": "6",
+  "45": "9",
+};
+
+function getActiveFrameKind(
+  sessionState: Extract<SessionState, { status: "focus" | "break" }>,
+): string {
+  if (sessionState.status === "break") {
+    return sessionState.railPosition === "15" ? "frame-rest-a" : "frame-rest-b";
+  }
+
+  return `frame-focus-${sessionState.plan.nominalLabel}`;
+}
+
+function getTransitionCopy(
+  sessionState: Extract<SessionState, { status: "transition" }>,
+): {
+  readonly frameKind: string;
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly body: string;
+} {
+  if (sessionState.next.kind === "break") {
+    return {
+      frameKind: "frame-rest-pending",
+      eyebrow: "Reset",
+      title: "Relax: 5 minutes",
+      body: "Begin the reset frame when you are ready.",
+    };
+  }
+
+  if (sessionState.next.nominalLabel === "30") {
+    return {
+      frameKind: "frame-transition-one",
+      eyebrow: "Frame 5",
+      title: "Transition 1",
+      body: "Move from reset into a 30 minute focus.",
+    };
+  }
+
+  if (sessionState.next.nominalLabel === "45") {
+    return {
+      frameKind: "frame-transition-two",
+      eyebrow: "Frame 8",
+      title: "Transition 2",
+      body: "Move from reset into the final 45 minute focus.",
+    };
+  }
+
+  return {
+    frameKind: "frame-start-focus",
+    eyebrow: "Start focus",
+    title: `Focus: ${sessionState.next.nominalLabel} minutes`,
+    body: "Start the selected focus frame.",
+  };
+}
+
+function shouldAutoStartTransition(
+  sessionState: Extract<SessionState, { status: "transition" }>,
+): boolean {
+  if (sessionState.next.kind === "break") {
+    return true;
+  }
+
+  if (!sessionState.latestResult) {
+    return true;
+  }
+
   return (
-    sessionState.status === "focus" &&
-    (sessionState.plan.nominalLabel === "15" ||
-      sessionState.plan.nominalLabel === "30")
+    sessionState.latestResult.kind === "break" &&
+    sessionState.latestResult.outcome === "skipped"
   );
+}
+
+function createAutoTransitionKey(
+  sessionState: Extract<SessionState, { status: "transition" }>,
+): string {
+  const resultKey = sessionState.latestResult?.id ?? "initial";
+
+  return [
+    sessionState.startedAtIso,
+    sessionState.next.kind,
+    sessionState.next.nominalLabel,
+    resultKey,
+  ].join(":");
 }
 
 function createTimestampIso(): string {

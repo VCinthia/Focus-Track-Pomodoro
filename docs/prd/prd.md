@@ -29,7 +29,7 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
-- Post-MVP implementation is in progress in P8. P8-W1 implements the sequential focus rail state and control semantics; P8-W2/P8-W3 cover the final Figma UI and motion.
+- Post-MVP implementation is in progress in P8. P8-W1 implements the sequential focus rail state and control semantics; P8-W2 implements the local React/CSS Figma frame UI; P8-W3 covers final motion, smoke and release validation.
 - External distribution still requires CSP hardening and code signing review.
 
 ## Post-MVP Figma Flow

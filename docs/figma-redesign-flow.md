@@ -1,7 +1,7 @@
 # Figma Redesign Flow - Widget Pomodoro
 
 Date: 2026-06-04
-Status: Source Documented - Implementation Pending
+Status: Source Documented - Frame UI Implemented
 
 ## 1. Source Frames
 
@@ -92,4 +92,10 @@ The implementation should use a restrained route transition between frames:
 
 ## 6. Implementation Boundary
 
-This document is not an implementation artifact. It defines the accepted source frames, navigation contract, control semantics, and motion rules for the next implementation phase.
+This document is not an implementation artifact. It defines the accepted source frames, navigation contract, control semantics, and motion rules for implementation.
+
+Implementation status as of P8-W2:
+
+- The runtime UI maps the documented frames to React/CSS frame counterparts in `src/features/session/SessionFlow.tsx` and `src/App.css`.
+- The PDFs remain canonical local references in `resources/figma/`; they are not embedded as runtime UI assets.
+- P8-W3 remains responsible for final motion/release smoke and desktop build validation.

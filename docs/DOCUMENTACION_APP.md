@@ -19,7 +19,8 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP en curso desde el 
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
 - Los PDFs de Figma del redisenio post-MVP estan en `resources/figma/` y se documentan en `docs/figma-redesign-flow.md`.
-- P8-W1 implementa el modelo secuencial y la semantica de controles; la UI final por frames queda para P8-W2/P8-W3.
+- P8-W1 implementa el modelo secuencial y la semantica de controles.
+- P8-W2 implementa la UI runtime como frames React/CSS locales basados en el mapa Figma; P8-W3 queda para motion/release final.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
@@ -60,6 +61,11 @@ El nuevo diseno propone un rail secuencial:
 - `Next` avanza hacia el siguiente foco y evita permanecer en descanso.
 
 Fuente de frames: `docs/figma-redesign-flow.md`.
+
+Estado actual P8:
+
+- La app renderiza selector, foco 15/30/45, descanso reutilizable, transiciones, completado y goodbye como frames CSS nativos en `300 x 400`.
+- Los PDFs locales permanecen como referencia canonica de diseno; no se cargan como UI runtime.
 
 Fuera del alcance inicial:
 
