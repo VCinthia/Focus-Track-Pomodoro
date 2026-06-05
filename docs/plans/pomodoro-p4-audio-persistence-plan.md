@@ -17,7 +17,7 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
 - Foco: `15 minutes session.mp3`, `30 minutes session.mp3`, `45 minutes session.mp3`.
 - Descanso: `5 minutes rest session.mp3`, duracion `00:05:50.87`.
 - Interludio/transicion: `interlude session.mp3`.
-- Control play/stop conectado a timer y audio.
+- Control play/pause conectado a timer y audio.
 - Persistencia local de sesiones.
 - Registro de completadas, interrumpidas y descansos salteados.
 - Contador diario derivado.
@@ -63,7 +63,7 @@ Agregar reproduccion de audio local y registro persistente de sesiones, sin cont
   - `src/features/player/`
   Acceptance:
   - Play inicia/reanuda timer y audio.
-  - Stop pausa timer y audio.
+  - Pause pausa timer y audio.
   - Cambiar a descanso cambia pista.
   - Completado se alinea con duracion real del audio.
   Result:

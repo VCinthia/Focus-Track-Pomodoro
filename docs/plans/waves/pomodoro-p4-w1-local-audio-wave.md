@@ -16,7 +16,7 @@ Suggested PR Title: `[P4-W1] Add local audio playback`
 
 ## Goal
 
-Verificar/incorporar pistas locales y sincronizar audio con play/stop, foco y descanso.
+Verificar/incorporar pistas locales y sincronizar audio con play/pause, foco y descanso.
 
 ## File Scope
 
@@ -30,7 +30,7 @@ Verificar/incorporar pistas locales y sincronizar audio con play/stop, foco y de
 
 - [x] W1.1 Verificar archivos locales de foco y descanso en la ruta canonica.
 - [x] W1.2 Implementar controlador de audio testeable.
-- [x] W1.3 Conectar play/stop a timer y audio.
+- [x] W1.3 Conectar play/pause a timer y audio.
 - [x] W1.4 Cambiar pista al entrar en descanso.
 - [x] W1.5 Confirmar origen de audios.
 - [x] W1.6 Mapear 15/30/45 a foco.
@@ -52,7 +52,7 @@ Verificar/incorporar pistas locales y sincronizar audio con play/stop, foco y de
 - Descanso reproduce `5 minutes rest session.mp3`.
 - `interlude session.mp3` se reserva para transicion.
 - Timer usa duracion real del audio.
-- Stop pausa audio y timer.
+- Pause pausa audio y timer.
 - Play reanuda audio y timer.
 - No se usa YouTube, CDN, iframe, stream remoto o enlace externo.
 
