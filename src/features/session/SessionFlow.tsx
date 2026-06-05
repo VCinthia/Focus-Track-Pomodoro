@@ -525,7 +525,9 @@ function SessionPanel({
   return (
     <section className={`panel ${frameKind}`} aria-label={ariaLabel}>
       {controls}
-      <div className="panel-content">{children}</div>
+      <div className="panel-content" key={frameKind}>
+        {children}
+      </div>
     </section>
   );
 }

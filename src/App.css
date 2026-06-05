@@ -96,6 +96,8 @@ p {
   --frame-surface: rgba(255, 253, 248, 0.76);
   --frame-line: rgba(31, 45, 39, 0.16);
   --frame-rail: rgba(47, 101, 80, 0.16);
+  --frame-transition-duration: 260ms;
+  --frame-enter-easing: ease-out;
   width: 100%;
   min-width: 0;
   min-height: 0;
@@ -401,18 +403,22 @@ p {
 
 @media (prefers-reduced-motion: no-preference) {
   .panel-content {
-    animation: frame-enter 240ms ease-out both;
+    transition:
+      opacity var(--frame-transition-duration) var(--frame-enter-easing),
+      transform var(--frame-transition-duration) var(--frame-enter-easing);
+  }
+
+  @starting-style {
+    .panel-content {
+      opacity: 0;
+      transform: translateY(6px);
+    }
   }
 }
 
-@keyframes frame-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  .panel-content {
+    transition: none;
+    transform: none;
   }
 }

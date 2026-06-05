@@ -1,7 +1,7 @@
 # Figma Redesign Flow - Widget Pomodoro
 
-Date: 2026-06-04
-Status: Source Documented - Frame UI Implemented
+Date: 2026-06-05
+Status: Implemented And Verified
 
 ## 1. Source Frames
 
@@ -94,8 +94,10 @@ The implementation should use a restrained route transition between frames:
 
 This document is not an implementation artifact. It defines the accepted source frames, navigation contract, control semantics, and motion rules for implementation.
 
-Implementation status as of P8-W2:
+Implementation status as of P8-W3:
 
 - The runtime UI maps the documented frames to React/CSS frame counterparts in `src/features/session/SessionFlow.tsx` and `src/App.css`.
 - The PDFs remain canonical local references in `resources/figma/`; they are not embedded as runtime UI assets.
-- P8-W3 remains responsible for final motion/release smoke and desktop build validation.
+- Frame transitions use local CSS motion in the documented `220ms` to `320ms` range and respect `prefers-reduced-motion`.
+- Chrome CDP smoke on 2026-06-05 covered selector, focus 15, rest after 15, focus 30, rest after 30, focus 45 and goodbye at `300 x 400` without overflow.
+- Tauri dev smoke, release build and release smoke passed on 2026-06-05 from the documented Build Tools environment.

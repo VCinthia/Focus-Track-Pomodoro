@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP en curso desde el 2026-06-04:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado al 2026-06-05:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
@@ -20,7 +20,8 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP en curso desde el 
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
 - Los PDFs de Figma del redisenio post-MVP estan en `resources/figma/` y se documentan en `docs/figma-redesign-flow.md`.
 - P8-W1 implementa el modelo secuencial y la semantica de controles.
-- P8-W2 implementa la UI runtime como frames React/CSS locales basados en el mapa Figma; P8-W3 queda para motion/release final.
+- P8-W2 implementa la UI runtime como frames React/CSS locales basados en el mapa Figma.
+- P8-W3 implementa motion accesible, smoke desktop y release final del redisenio.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
@@ -66,6 +67,8 @@ Estado actual P8:
 
 - La app renderiza selector, foco 15/30/45, descanso reutilizable, transiciones, completado y goodbye como frames CSS nativos en `300 x 400`.
 - Los PDFs locales permanecen como referencia canonica de diseno; no se cargan como UI runtime.
+- Las transiciones entre frames usan motion CSS local de `260ms` y se desactivan bajo `prefers-reduced-motion: reduce`.
+- El smoke final P8-W3 valido el rail `15 -> 30 -> 45`, Tauri dev, build release y cierre sin procesos residuales.
 
 Fuera del alcance inicial:
 

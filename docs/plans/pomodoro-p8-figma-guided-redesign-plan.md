@@ -1,7 +1,7 @@
 # Phase Plan P8 - Figma Guided Redesign Implementation
 
-Date: 2026-06-04
-Status: In Progress
+Date: 2026-06-05
+Status: Done
 Phase: `P8`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source flow: `docs/figma-redesign-flow.md`
@@ -78,7 +78,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   - P8-W2 verified on 2026-06-05 with `npm run build` and Playwright/Chrome smoke at `300 x 400`.
   - The runtime UI uses CSS-native React frames based on the documented Figma frame map; PDFs remain source references, not runtime UI assets.
 
-- [ ] R8.4 Implementar transiciones visuales.
+- [x] R8.4 Implementar transiciones visuales.
   Files:
   - `src/features/session/`
   - `src/App.css`
@@ -88,8 +88,13 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   Verification:
   - `npm run build`
   - Smoke visual desktop.
+  Evidence:
+  - P8-W3 verified on 2026-06-05 with `npm run build` and Chrome CDP smoke at `300 x 400`.
+  - Frame content remounts per visual frame key and uses a `260ms` opacity/vertical-offset CSS transition under `prefers-reduced-motion: no-preference`.
+  - `prefers-reduced-motion: reduce` disables transition timing and movement.
+  - Audio fade remains in the existing audio controller path and is not tied to visual route motion.
 
-- [ ] R8.5 Validacion final y docs.
+- [x] R8.5 Validacion final y docs.
   Files:
   - `docs/`
   - `src-tauri/`
@@ -102,6 +107,12 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   - `cargo check`
   - `npm run tauri dev`
   - `npm run tauri build`
+  Evidence:
+  - `npm test`: passed, 12 test files and 53 tests.
+  - `cargo check --manifest-path src-tauri/Cargo.toml`: passed from Build Tools with Rust in `PATH` and ScopeCppSDK in `INCLUDE`.
+  - Tauri dev smoke opened `widget-pomodoro.exe`, closed via `CloseMainWindow` and left no residual process.
+  - `npm run tauri build`: passed and generated release exe, MSI and NSIS.
+  - Release smoke opened and closed `src-tauri/target/release/widget-pomodoro.exe` with no residual process.
 
 ## 5. Exit Criteria
 

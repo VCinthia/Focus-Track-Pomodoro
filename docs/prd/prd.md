@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
-Date: 2026-06-04
-Status: MVP Finalized - Figma Redesign Planned
+Date: 2026-06-05
+Status: MVP Finalized - Figma Redesign Implemented
 
 Source artifacts:
 
@@ -24,12 +24,12 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - The in-widget minimize button was removed; the native app frame covers minimize.
 - The visible active-session action is `Finalize session` and finalizes only the current session.
 - Native frame close finalizes any active session, fades out audio, and exits the process without residual `widget-pomodoro`.
-- `npm test` passes with 11 test files and 48 tests.
+- `npm test` passes with 12 test files and 53 tests.
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
-- Post-MVP implementation is in progress in P8. P8-W1 implements the sequential focus rail state and control semantics; P8-W2 implements the local React/CSS Figma frame UI; P8-W3 covers final motion, smoke and release validation.
+- Post-MVP implementation is complete in P8. P8-W1 implements the sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, and P8-W3 verifies accessible motion, desktop smoke and release build.
 - External distribution still requires CSP hardening and code signing review.
 
 ## Post-MVP Figma Flow

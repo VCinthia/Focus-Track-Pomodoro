@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
-Date: 2026-06-04
-Status: P8 In Progress
+Date: 2026-06-05
+Status: Done
 Owner: `CinthiaRV`
 
 Source docs:
@@ -59,11 +59,11 @@ P7 fue cerrado como intake del redisenio UI post-MVP:
 - `docs/post-mvp-ui-redesign-inputs.md` documenta los inputs recibidos y decisiones confirmadas.
 - `docs/adr/0005-figma-guided-sequential-focus-flow.md` acepta el rail secuencial como estrategia post-MVP.
 
-P8 queda en curso para implementar el redisenio Figma:
+P8 queda cerrado con el redisenio Figma implementado:
 
 - P8-W1 completo: modelo de sesion, controles nuevos y persistencia del rail `15 -> 30 -> 45`.
 - P8-W2 completo: UI React/CSS por frames Figma, descanso reutilizable y smoke visual `300 x 400`.
-- P8-W3 debe cerrar motion, smoke desktop y build release.
+- P8-W3 completo: motion accesible, smoke desktop, build release y smoke release.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -191,11 +191,11 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - `docs/plans/pomodoro-p7-post-mvp-ui-redesign-plan.md`
   - P7-W1 completo: documentar PDFs de Figma, assets, tokens, copy, flujo y reglas de entrega.
 
-- [ ] P8. Implementacion de redisenio Figma
+- [x] P8. Implementacion de redisenio Figma
   - `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
   - P8-W1 completo: modelo de estado secuencial, controles nuevos, timer efectivo de descanso y persistencia.
   - P8-W2 completo: UI de frames Figma implementada como CSS nativo local con smoke visual `300 x 400`.
-  - P8-W3 pendiente: motion, smoke desktop y build release.
+  - P8-W3 completo: motion, smoke desktop, build release y smoke release.
 
 ## 7. Exit Criteria
 
@@ -218,7 +218,7 @@ El programa termina solo cuando:
 - P7 deja documentado el handoff visual post-MVP.
 - P8 implementa el flujo Figma post-MVP y sus transiciones.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 esta en curso con P8-W1 y P8-W2 cerrados, y P8-W3 pendiente.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop y release build.
 
 ## 8. Canonical Validation
 

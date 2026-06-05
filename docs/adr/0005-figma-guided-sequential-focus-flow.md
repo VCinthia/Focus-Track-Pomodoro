@@ -1,7 +1,7 @@
 # ADR 0005 - Figma Guided Sequential Focus Flow
 
-Date: 2026-06-04
-Status: Accepted For Planning
+Date: 2026-06-05
+Status: Accepted And Implemented
 
 ## Context
 
@@ -40,4 +40,4 @@ The app will distinguish these controls:
 - The rest heading remains nominal as `Relax: 5 minutes`.
 - The rest timer follows the existing verified audio duration and displays elapsed time from `00:00` to `05:51`.
 
-These details are fixed inputs for P8-W1.
+These details were implemented across P8-W1, P8-W2 and P8-W3.

@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
-Date: 2026-06-04
-Status: P8 In Progress
+Date: 2026-06-05
+Status: P8 Done
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1` y `P8-W2` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo para el MVP. P8 queda en curso para motion, smoke desktop y release final restantes.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2` y `P8-W3` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. El redisenio Figma post-MVP queda implementado y verificado.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -71,6 +71,7 @@ El redisenio post-MVP queda documentado en:
 - Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
 - El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
 - P8-W2 implementa los frames como UI React/CSS nativa; los PDFs locales siguen como referencia canonica, no como runtime UI embebido.
+- P8-W3 implementa transiciones CSS locales de `260ms` entre frames y desactiva movimiento bajo `prefers-reduced-motion: reduce`.
 
 `src/domain/timer/` observado:
 
@@ -187,7 +188,8 @@ npm run tauri dev
 - P8-W1 implemento `Finalize session` como completar, contar y navegar al goodbye frame.
 - P8-W1 mantiene `Relax: 5 minutes` como copy y muestra el timer efectivo del descanso de `00:00` a `05:51`.
 - P8-W2 reemplazo el layout visual por frames React/CSS basados en el mapa Figma, con smoke visual `300 x 400`.
-- P8-W3 debe cerrar motion final, smoke desktop Tauri y release build.
+- P8-W3 cerro motion final, smoke desktop Tauri, build release y smoke release.
+- PowerShell normal todavia requiere reparar PATH/SDK para compilar Tauri sin el entorno Build Tools documentado.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
 
 ## Final Run Instructions
@@ -236,6 +238,19 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- P8-W3: frame motion implementada con remount visual por `frameKind` y transicion CSS de `260ms` para opacity/transform.
+- P8-W3: `prefers-reduced-motion: reduce` desactiva la transicion y el movimiento.
+- P8-W3: `npm test` pasa; 12 archivos de test, 53 tests.
+- P8-W3: `npm run build` pasa.
+- P8-W3: `git diff --check` pasa con solo warnings esperados LF/CRLF de working copy.
+- P8-W3: Chrome CDP smoke en viewport `300 x 400` cubre selector, foco 15, descanso, foco 30, descanso, foco 45 y goodbye; no detecta overflow de document, body ni elementos.
+- P8-W3: Chrome CDP reduced-motion smoke reporta `0s` y `transform: none`.
+- P8-W3: `cargo check --manifest-path src-tauri/Cargo.toml` pasa desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+- P8-W3: smoke Tauri dev abre `widget-pomodoro.exe`, `CloseMainWindow` retorna true y no quedan procesos residuales.
+- P8-W3: `npm run tauri build` pasa y genera release exe, MSI y NSIS.
+- P8-W3: smoke release abre `src-tauri/target/release/widget-pomodoro.exe`, cierra via `CloseMainWindow` y no deja procesos residuales.
+- P8-W3: remote-content grep sin `Cargo.lock` solo encuentra schema Tauri y `devUrl` localhost; no hay runtime remoto.
+- P8-W3: capability/filesystem grep solo mantiene `permissions: ["core:default"]`; no hay `fs:` ni scopes amplios.
 - P8-W2: UI por frames React/CSS implementada para selector, foco 15/30/45, descanso reutilizable, transiciones, completed y goodbye.
 - P8-W2: `npm run build` pasa.
 - P8-W2: Playwright/Chrome smoke visual en viewport `300 x 400` cubre selector, foco 15, descanso, transition 1 y goodbye; no detecta overflow de `document`, `body` ni elementos.
@@ -307,6 +322,5 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Ejecutar P8-W3 para motion, smoke desktop y build release final.
-2. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
-3. Endurecer CSP y revisar code signing antes de distribucion externa.
+1. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
+2. Endurecer CSP y revisar code signing antes de distribucion externa.
