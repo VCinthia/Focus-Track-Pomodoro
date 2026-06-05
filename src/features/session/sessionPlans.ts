@@ -1,6 +1,8 @@
 import {
   createFocusSessionPlan,
   type FocusNominalLabel,
+  type FocusRailPlans,
+  focusNominalLabels,
   type PlannedDuration,
   focusAudioByNominalLabel,
   type LocalAudioAsset,
@@ -44,4 +46,20 @@ export async function createSessionFlowFocusPlan(
     nominalLabel,
     plannedDuration,
   );
+}
+
+export async function createSessionFlowRailPlans(
+  resolveDuration: ResolveAudioDuration = resolveAudioDuration,
+): Promise<FocusRailPlans> {
+  const plans = await Promise.all(
+    focusNominalLabels.map((nominalLabel) =>
+      createSessionFlowFocusPlan(nominalLabel, resolveDuration),
+    ),
+  );
+
+  return {
+    "15": plans.find((plan) => plan.nominalLabel === "15")!,
+    "30": plans.find((plan) => plan.nominalLabel === "30")!,
+    "45": plans.find((plan) => plan.nominalLabel === "45")!,
+  };
 }

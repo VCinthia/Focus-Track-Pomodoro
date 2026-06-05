@@ -50,7 +50,7 @@ Estados conceptuales:
 - `completed`
 - `exit`
 
-Eventos conceptuales:
+Eventos conceptuales MVP:
 
 - `APP_STARTED`
 - `START_FOCUS(nominalDuration, audioFile)`
@@ -63,6 +63,8 @@ Eventos conceptuales:
 - `SKIP_BREAK`
 - `CANCEL_SESSION`
 - `CLOSE_APP`
+
+P8-W1 reemplaza las intenciones de navegacion `SKIP_BREAK` y `CANCEL_SESSION` por eventos separados: `NEXT`, `STOP_SESSION`, `DISCARD_SESSION` y `FINALIZE_SESSION`, segun ADR 0005.
 
 Audio:
 

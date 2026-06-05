@@ -9,9 +9,10 @@ type ActiveSessionState = Extract<SessionState, { status: "focus" | "break" }>;
 export interface ActiveSessionControlModel {
   readonly primaryPlaybackLabel: "Pause" | "Resume";
   readonly completeLabel: "Complete";
-  readonly cancelLabel: "Cancel";
-  readonly showSkipBreak: boolean;
-  readonly skipBreakLabel: "Skip";
+  readonly stopLabel: "Stop";
+  readonly backLabel: "Back";
+  readonly showNext: boolean;
+  readonly nextLabel: "Next";
 }
 
 export function getFocusDurationOptions(): readonly FocusNominalLabel[] {
@@ -35,8 +36,9 @@ export function getActiveSessionControlModel(
     primaryPlaybackLabel:
       sessionState.playback === "paused" ? "Resume" : "Pause",
     completeLabel: "Complete",
-    cancelLabel: "Cancel",
-    showSkipBreak: sessionState.status === "break",
-    skipBreakLabel: "Skip",
+    stopLabel: "Stop",
+    backLabel: "Back",
+    showNext: sessionState.status === "break",
+    nextLabel: "Next",
   };
 }

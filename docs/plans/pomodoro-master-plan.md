@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-04
-Status: P7 Done - P8 Pending
+Status: P8 In Progress
 Owner: `CinthiaRV`
 
 Source docs:
@@ -59,9 +59,9 @@ P7 fue cerrado como intake del redisenio UI post-MVP:
 - `docs/post-mvp-ui-redesign-inputs.md` documenta los inputs recibidos y decisiones confirmadas.
 - `docs/adr/0005-figma-guided-sequential-focus-flow.md` acepta el rail secuencial como estrategia post-MVP.
 
-P8 queda abierto para implementar el redisenio Figma:
+P8 queda en curso para implementar el redisenio Figma:
 
-- P8-W1 debe ajustar el modelo de sesion al rail `15 -> 30 -> 45`.
+- P8-W1 completo: modelo de sesion, controles nuevos y persistencia del rail `15 -> 30 -> 45`.
 - P8-W2 debe implementar la UI de frames Figma.
 - P8-W3 debe cerrar motion, smoke desktop y build release.
 
@@ -193,7 +193,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
 
 - [ ] P8. Implementacion de redisenio Figma
   - `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
-  - P8-W1 pendiente: modelo de estado secuencial y controles nuevos.
+  - P8-W1 completo: modelo de estado secuencial, controles nuevos, timer efectivo de descanso y persistencia.
   - P8-W2 pendiente: UI de frames Figma.
   - P8-W3 pendiente: motion, smoke desktop y build release.
 
@@ -218,7 +218,7 @@ El programa termina solo cuando:
 - P7 deja documentado el handoff visual post-MVP.
 - P8 implementa el flujo Figma post-MVP y sus transiciones.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 queda pendiente para implementacion.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 esta en curso con P8-W1 cerrado y P8-W2/P8-W3 pendientes.
 
 ## 8. Canonical Validation
 

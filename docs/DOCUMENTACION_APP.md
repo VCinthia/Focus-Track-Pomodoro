@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP planificado al 2026-06-04:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP en curso desde el 2026-06-04:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
@@ -14,12 +14,12 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP planificado al 202
 - El cierre desde el marco nativo finaliza la sesion activa, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
-- Tests automatizados pasan: 11 archivos, 48 tests.
+- Tests automatizados actuales pasan: 12 archivos, 53 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
 - Los PDFs de Figma del redisenio post-MVP estan en `resources/figma/` y se documentan en `docs/figma-redesign-flow.md`.
-- La implementacion del nuevo flujo secuencial queda planificada en P8.
+- P8-W1 implementa el modelo secuencial y la semantica de controles; la UI final por frames queda para P8-W2/P8-W3.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito

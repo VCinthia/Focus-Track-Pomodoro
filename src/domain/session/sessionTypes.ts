@@ -21,6 +21,8 @@ export type PlannedDurationSource =
   | "audio-metadata"
   | "verified-plan"
   | "test-fixture";
+export type FocusRailPosition = FocusNominalLabel;
+export type FocusRailPlans = Record<FocusNominalLabel, FocusSessionPlan>;
 
 export interface LocalAudioAsset {
   readonly key: string;
@@ -77,6 +79,9 @@ export interface TransitionSessionState {
   readonly next: SessionPlan;
   readonly startedAtIso: string;
   readonly previousFocusResult?: SessionResult;
+  readonly latestResult?: SessionResult;
+  readonly railPosition: FocusRailPosition;
+  readonly railPlans: FocusRailPlans;
 }
 
 export interface ActiveFocusSessionState {
@@ -84,6 +89,8 @@ export interface ActiveFocusSessionState {
   readonly plan: FocusSessionPlan;
   readonly playback: PlaybackStatus;
   readonly startedAtIso: string;
+  readonly railPosition: FocusRailPosition;
+  readonly railPlans: FocusRailPlans;
 }
 
 export interface ActiveBreakSessionState {
@@ -92,11 +99,15 @@ export interface ActiveBreakSessionState {
   readonly playback: PlaybackStatus;
   readonly startedAtIso: string;
   readonly focusResult: SessionResult;
+  readonly railPosition: Exclude<FocusRailPosition, "45">;
+  readonly railPlans: FocusRailPlans;
 }
 
 export interface CompletedSessionState {
   readonly status: "completed";
   readonly result: SessionResult;
+  readonly railPosition: "45";
+  readonly railPlans: FocusRailPlans;
 }
 
 export interface ExitSessionState {
@@ -118,6 +129,7 @@ export type SessionEvent =
   | {
       readonly type: "START_FOCUS";
       readonly plan: FocusSessionPlan;
+      readonly railPlans?: FocusRailPlans;
       readonly timestampIso?: string;
     }
   | { readonly type: "TRANSITION_DONE"; readonly timestampIso?: string }
@@ -126,8 +138,10 @@ export type SessionEvent =
   | { readonly type: "TICK" }
   | { readonly type: "FOCUS_COMPLETED"; readonly timestampIso?: string }
   | { readonly type: "BREAK_COMPLETED"; readonly timestampIso?: string }
-  | { readonly type: "SKIP_BREAK"; readonly timestampIso?: string }
-  | { readonly type: "CANCEL_SESSION"; readonly timestampIso?: string }
+  | { readonly type: "NEXT"; readonly timestampIso?: string }
+  | { readonly type: "STOP_SESSION"; readonly timestampIso?: string }
+  | { readonly type: "DISCARD_SESSION"; readonly timestampIso?: string }
+  | { readonly type: "FINALIZE_SESSION"; readonly timestampIso?: string }
   | { readonly type: "CLOSE_APP"; readonly timestampIso?: string };
 
 export const focusAudioByNominalLabel: Record<

@@ -78,5 +78,9 @@ export function getPersistableSessionResult(
     return sessionState.result;
   }
 
+  if (sessionState.status === "transition") {
+    return sessionState.latestResult ?? null;
+  }
+
   return null;
 }

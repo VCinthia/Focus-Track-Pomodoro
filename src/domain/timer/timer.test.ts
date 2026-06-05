@@ -36,7 +36,8 @@ describe("timer", () => {
     expect(snapshot.remainingMs).toBe(50_870);
     expect(snapshot.progress).toBeCloseTo(300_000 / 350_870);
     expect(snapshot.elapsedText).toBe("05:00");
-    expect(snapshot.remainingText).toBe("00:50");
+    expect(snapshot.remainingText).toBe("00:51");
+    expect(formatTimerTime(350_870)).toBe("05:51");
   });
 
   it("formats overruns as negative MM:SS", () => {
@@ -74,8 +75,8 @@ describe("timer", () => {
 
   it.each([
     [0, "00:00"],
-    [65_999, "01:05"],
-    [-65_999, "-01:05"],
+    [65_999, "01:06"],
+    [-65_999, "-01:06"],
   ])("formats %i milliseconds as %s", (milliseconds, expected) => {
     expect(formatTimerTime(milliseconds)).toBe(expected);
   });

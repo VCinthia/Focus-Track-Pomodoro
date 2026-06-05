@@ -1,7 +1,7 @@
 # Wave P8-W1 - Sequential Flow State
 
 Date: 2026-06-04
-Status: Draft
+Status: Verified
 Wave ID: `P8-W1`
 Source Phase: `P8`
 Source Phase Plan: `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
@@ -23,11 +23,11 @@ Actualizar el modelo de sesion para soportar el rail secuencial definido por Fig
 
 ## Checklist
 
-- [ ] W8.1 Implementar las decisiones confirmadas de `Finalize session` y duracion efectiva del descanso.
-- [ ] W8.2 Agregar estado de secuencia para iniciar en `15`, `30` o `45`.
-- [ ] W8.3 Implementar ruta normal `15 -> rest -> 30 -> rest -> 45 -> completed`.
-- [ ] W8.4 Implementar `Finalize session`, `Stop`, back arrow y next con eventos separados.
-- [ ] W8.5 Cubrir persistencia/conteo para completed, discarded, skipped y forced completion segun decision final.
+- [x] W8.1 Implementar las decisiones confirmadas de `Finalize session` y duracion efectiva del descanso.
+- [x] W8.2 Agregar estado de secuencia para iniciar en `15`, `30` o `45`.
+- [x] W8.3 Implementar ruta normal `15 -> rest -> 30 -> rest -> 45 -> completed`.
+- [x] W8.4 Implementar `Finalize session`, `Stop`, back arrow y next con eventos separados.
+- [x] W8.5 Cubrir persistencia/conteo para completed, discarded, skipped y forced completion segun decision final.
 
 ## Acceptance Criteria
 
@@ -47,7 +47,13 @@ npm test
 npm run build
 ```
 
+Verified on 2026-06-04:
+
+- `npm test -- session` passed: 8 test files, 33 tests.
+- `npm test` passed: 12 test files, 53 tests.
+- `npm run build` passed: `tsc && vite build`.
+
 ## Parent Plan Sync
 
-- [ ] Actualizar `R8.1` y `R8.2`.
-- [ ] Mantener `docs/figma-redesign-flow.md` como contrato vigente.
+- [x] Actualizar `R8.1` y `R8.2`.
+- [x] Mantener `docs/figma-redesign-flow.md` como contrato vigente.

@@ -58,7 +58,7 @@ describe("sessionLog", () => {
   });
 
   it("marks interrupted focus and skipped break entries as not completed", () => {
-    const interruptedFocus = cancelFocus("30");
+    const interruptedFocus = closeFocus("30");
     const skippedBreak = skipBreakAfterFocus();
 
     expect(createSessionLogEntry(interruptedFocus)).toMatchObject({
@@ -90,7 +90,7 @@ describe("sessionLog", () => {
           durationMs: 900_000,
         }),
       ),
-      createSessionLogEntry(cancelFocus("30")),
+      createSessionLogEntry(closeFocus("30")),
       createSessionLogEntry(skipBreakAfterFocus()),
       createSessionLogEntry(
         completeFocus("45", {
@@ -151,7 +151,7 @@ function completeFocus(
   return extractResult(next);
 }
 
-function cancelFocus(label: FocusNominalLabel): SessionResult {
+function closeFocus(label: FocusNominalLabel): SessionResult {
   const plan = createFocusSessionPlan(label, testDuration(1_800_000));
   const transition = sessionReducer(
     { status: "select" },
@@ -166,7 +166,7 @@ function cancelFocus(label: FocusNominalLabel): SessionResult {
     timestampIso: "2026-06-01T09:00:00.000Z",
   });
   const next = sessionReducer(focus, {
-    type: "CANCEL_SESSION",
+    type: "CLOSE_APP",
     timestampIso: "2026-06-01T09:05:00.000Z",
   });
 
@@ -174,23 +174,20 @@ function cancelFocus(label: FocusNominalLabel): SessionResult {
 }
 
 function skipBreakAfterFocus(): SessionResult {
-  const focusResult = completeFocus("15", {
+  const focus = startFocus("15", {
     startedAtIso: "2026-06-01T08:00:00.000Z",
-    endedAtIso: "2026-06-01T08:15:00.000Z",
     durationMs: 900_000,
   });
-  const transition: SessionState = {
-    status: "transition",
-    next: breakSessionPlan,
-    startedAtIso: focusResult.endedAtIso,
-    previousFocusResult: focusResult,
-  };
-  const breakState = sessionReducer(transition, {
+  const restTransition = sessionReducer(focus, {
+    type: "FOCUS_COMPLETED",
+    timestampIso: "2026-06-01T08:15:00.000Z",
+  });
+  const breakState = sessionReducer(restTransition, {
     type: "TRANSITION_DONE",
     timestampIso: "2026-06-01T08:15:10.000Z",
   });
   const next = sessionReducer(breakState, {
-    type: "SKIP_BREAK",
+    type: "NEXT",
     timestampIso: "2026-06-01T08:16:00.000Z",
   });
 
@@ -210,5 +207,36 @@ function extractResult(state: SessionState): SessionResult {
     return state.previousFocusResult;
   }
 
+  if (state.status === "transition" && state.latestResult) {
+    return state.latestResult;
+  }
+
+  if (state.status === "completed") {
+    return state.result;
+  }
+
   throw new Error(`Expected a result state, received ${state.status}.`);
+}
+
+function startFocus(
+  label: FocusNominalLabel,
+  input: {
+    readonly startedAtIso: string;
+    readonly durationMs: number;
+  },
+): SessionState {
+  const plan = createFocusSessionPlan(label, testDuration(input.durationMs));
+  const transition = sessionReducer(
+    { status: "select" },
+    {
+      type: "START_FOCUS",
+      plan,
+      timestampIso: input.startedAtIso,
+    },
+  );
+
+  return sessionReducer(transition, {
+    type: "TRANSITION_DONE",
+    timestampIso: input.startedAtIso,
+  });
 }

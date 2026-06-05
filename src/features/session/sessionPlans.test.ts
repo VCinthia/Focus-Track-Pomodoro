@@ -6,7 +6,10 @@ import {
   type LocalAudioAsset,
   type PlannedDuration,
 } from "../../domain/session";
-import { createSessionFlowFocusPlan } from "./sessionPlans";
+import {
+  createSessionFlowFocusPlan,
+  createSessionFlowRailPlans,
+} from "./sessionPlans";
 
 const expectedFallbackDurationByLabel: Record<FocusNominalLabel, number> = {
   "15": 900_000,
@@ -58,5 +61,47 @@ describe("createSessionFlowFocusPlan", () => {
     const plan = await createSessionFlowFocusPlan("15", async () => audioDuration);
 
     expect(plan.plannedDuration).toBe(audioDuration);
+  });
+
+  it("creates resolved plans for the complete P8 focus rail", async () => {
+    const railPlans = await createSessionFlowRailPlans(async (audio) => ({
+      milliseconds:
+        audio.key === "focus-15"
+          ? 901_234
+          : audio.key === "focus-30"
+            ? 1_801_234
+            : 2_701_234,
+      source: "audio-metadata",
+    }));
+
+    expect(railPlans).toEqual({
+      "15": {
+        kind: "focus",
+        nominalLabel: "15",
+        audio: focusAudioByNominalLabel["15"],
+        plannedDuration: {
+          milliseconds: 901_234,
+          source: "audio-metadata",
+        },
+      },
+      "30": {
+        kind: "focus",
+        nominalLabel: "30",
+        audio: focusAudioByNominalLabel["30"],
+        plannedDuration: {
+          milliseconds: 1_801_234,
+          source: "audio-metadata",
+        },
+      },
+      "45": {
+        kind: "focus",
+        nominalLabel: "45",
+        audio: focusAudioByNominalLabel["45"],
+        plannedDuration: {
+          milliseconds: 2_701_234,
+          source: "audio-metadata",
+        },
+      },
+    });
   });
 });

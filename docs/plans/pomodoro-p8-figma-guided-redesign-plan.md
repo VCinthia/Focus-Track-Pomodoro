@@ -1,7 +1,7 @@
 # Phase Plan P8 - Figma Guided Redesign Implementation
 
 Date: 2026-06-04
-Status: Pending
+Status: In Progress
 Phase: `P8`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source flow: `docs/figma-redesign-flow.md`
@@ -36,7 +36,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
 
 ## 4. Checklist
 
-- [ ] R8.1 Modelar el rail secuencial de sesiones.
+- [x] R8.1 Modelar el rail secuencial de sesiones.
   Files:
   - `src/domain/session/`
   - `src/features/session/`
@@ -47,8 +47,10 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   Verification:
   - `npm test -- session`
   - `npm test`
+  Evidence:
+  - P8-W1 verified on 2026-06-04 with `npm test -- session` and `npm test`.
 
-- [ ] R8.2 Implementar controles nuevos.
+- [x] R8.2 Implementar controles nuevos.
   Files:
   - `src/domain/session/`
   - `src/features/session/`
@@ -58,6 +60,8 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   Verification:
   - `npm test -- session`
   - `npm test -- close`
+  Evidence:
+  - P8-W1 verified separate reducer/control events for `Finalize session`, `Stop`, back discard and `Next` with `npm test -- session`.
 
 - [ ] R8.3 Implementar UI basada en frames Figma.
   Files:

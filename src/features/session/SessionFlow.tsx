@@ -26,7 +26,7 @@ import {
   getActiveSessionControlModel,
   getFocusDurationOptions,
 } from "./sessionControlModel";
-import { createSessionFlowFocusPlan } from "./sessionPlans";
+import { createSessionFlowRailPlans } from "./sessionPlans";
 import { usePersistedSessionLog } from "./usePersistedSessionLog";
 import { useSessionTimer } from "./useSessionTimer";
 
@@ -83,7 +83,21 @@ export function SessionFlow() {
   const finalizeCurrentSession = useCallback(() => {
     void sessionAudio.stopWithFadeOut();
     dispatchSessionEvent({
-      type: "CANCEL_SESSION",
+      type: "FINALIZE_SESSION",
+      timestampIso: createTimestampIso(),
+    });
+  }, [dispatchSessionEvent, sessionAudio.stopWithFadeOut]);
+  const stopCurrentSession = useCallback(() => {
+    void sessionAudio.stopWithFadeOut();
+    dispatchSessionEvent({
+      type: "STOP_SESSION",
+      timestampIso: createTimestampIso(),
+    });
+  }, [dispatchSessionEvent, sessionAudio.stopWithFadeOut]);
+  const discardCurrentSession = useCallback(() => {
+    void sessionAudio.stopWithFadeOut();
+    dispatchSessionEvent({
+      type: "DISCARD_SESSION",
       timestampIso: createTimestampIso(),
     });
   }, [dispatchSessionEvent, sessionAudio.stopWithFadeOut]);
@@ -163,15 +177,16 @@ export function SessionFlow() {
     startFocusRequestIdRef.current = requestId;
     sessionAudio.play(interludeAudio, "Failed to play transition audio.");
 
-    void createSessionFlowFocusPlan(label)
-      .then((plan) => {
+    void createSessionFlowRailPlans()
+      .then((railPlans) => {
         if (startFocusRequestIdRef.current !== requestId) {
           return;
         }
 
         dispatchSessionEvent({
           type: "START_FOCUS",
-          plan,
+          plan: railPlans[label],
+          railPlans,
           timestampIso: requestedAtIso,
         });
       })
@@ -255,10 +270,19 @@ export function SessionFlow() {
             className="secondary-button"
             type="button"
             onClick={() => {
-              finalizeCurrentSession();
+              stopCurrentSession();
             }}
           >
-            Cancel
+            Stop
+          </button>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => {
+              discardCurrentSession();
+            }}
+          >
+            Back
           </button>
         </div>
       </SessionPanel>
@@ -288,16 +312,19 @@ export function SessionFlow() {
             timestampIso: createTimestampIso(),
           });
         }}
-        onCancel={() => {
-          finalizeCurrentSession();
+        onStop={() => {
+          stopCurrentSession();
+        }}
+        onDiscard={() => {
+          discardCurrentSession();
         }}
         onComplete={() => {
           completeActiveSession(sessionState);
         }}
-        onSkipBreak={() => {
+        onNext={() => {
           void sessionAudio.stopWithFadeOut();
           dispatchSessionEvent({
-            type: "SKIP_BREAK",
+            type: "NEXT",
             timestampIso: createTimestampIso(),
           });
         }}
@@ -344,9 +371,10 @@ interface ActiveSessionPanelProps {
   readonly controls: ReactNode;
   readonly onPause: () => void;
   readonly onPlay: () => void;
-  readonly onCancel: () => void;
+  readonly onStop: () => void;
+  readonly onDiscard: () => void;
   readonly onComplete: () => void;
-  readonly onSkipBreak: () => void;
+  readonly onNext: () => void;
 }
 
 function ActiveSessionPanel({
@@ -355,16 +383,17 @@ function ActiveSessionPanel({
   controls,
   onPause,
   onPlay,
-  onCancel,
+  onStop,
+  onDiscard,
   onComplete,
-  onSkipBreak,
+  onNext,
 }: ActiveSessionPanelProps) {
   const isPaused = sessionState.playback === "paused";
   const controlModel = getActiveSessionControlModel(sessionState);
   const title =
     sessionState.status === "focus"
-      ? `${sessionState.plan.nominalLabel} minute focus`
-      : `${sessionState.plan.nominalLabel} minute break`;
+      ? `Focus: ${sessionState.plan.nominalLabel} minutes`
+      : "Relax: 5 minutes";
 
   return (
     <SessionPanel
@@ -374,7 +403,7 @@ function ActiveSessionPanel({
       <SessionHeader eyebrow={sessionState.status} title={title} />
       <AudioLabel displayName={sessionState.plan.audio.displayName} />
       <div className="timer-readout" aria-live="polite">
-        {timerSnapshot?.remainingText ?? "00:00"}
+        {timerSnapshot?.elapsedText ?? "00:00"}
       </div>
       <progress
         className="timer-progress"
@@ -382,7 +411,7 @@ function ActiveSessionPanel({
         value={Math.min(timerSnapshot?.progress ?? 0, 1)}
       />
       <p className="timer-meta">
-        Elapsed {timerSnapshot?.elapsedText ?? "00:00"}
+        Remaining {timerSnapshot?.remainingText ?? "00:00"}
       </p>
       <div className="button-row">
         <button
@@ -395,17 +424,20 @@ function ActiveSessionPanel({
         <button className="secondary-button" type="button" onClick={onComplete}>
           {controlModel.completeLabel}
         </button>
-        {controlModel.showSkipBreak ? (
+        {controlModel.showNext ? (
           <button
             className="secondary-button"
             type="button"
-            onClick={onSkipBreak}
+            onClick={onNext}
           >
-            {controlModel.skipBreakLabel}
+            {controlModel.nextLabel}
           </button>
         ) : null}
-        <button className="secondary-button" type="button" onClick={onCancel}>
-          {controlModel.cancelLabel}
+        <button className="secondary-button" type="button" onClick={onStop}>
+          {controlModel.stopLabel}
+        </button>
+        <button className="secondary-button" type="button" onClick={onDiscard}>
+          {controlModel.backLabel}
         </button>
       </div>
     </SessionPanel>

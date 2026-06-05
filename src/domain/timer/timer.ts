@@ -79,7 +79,7 @@ export function getTimerSnapshot(
 
 export function formatTimerTime(milliseconds: number): string {
   const sign = milliseconds < 0 ? "-" : "";
-  const totalSeconds = Math.floor(Math.abs(milliseconds) / 1000);
+  const totalSeconds = Math.round(Math.abs(milliseconds) / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
 

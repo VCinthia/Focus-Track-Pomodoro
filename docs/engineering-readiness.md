@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-04
-Status: P7 Done - P8 Pending
+Status: P8 In Progress
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1` y `P7-W1` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. P8 queda pendiente para implementar el redisenio Figma.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1` y `P8-W1` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo para el MVP. P8 queda en curso para implementar la UI Figma y motion restantes.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -183,9 +183,10 @@ npm run tauri dev
 
 ## Open Gaps
 
-- P8 debe implementar el rail Figma post-MVP y reemplazar el flujo visual actual.
-- P8-W1 debe implementar `Finalize session` como completar, contar y navegar al goodbye frame.
-- P8-W1 debe mantener `Relax: 5 minutes` como copy y mostrar el timer efectivo del descanso de `00:00` a `05:51`.
+- P8-W1 implemento el rail Figma post-MVP a nivel state/control, incluyendo rutas desde `15`, `30` y `45`.
+- P8-W1 implemento `Finalize session` como completar, contar y navegar al goodbye frame.
+- P8-W1 mantiene `Relax: 5 minutes` como copy y muestra el timer efectivo del descanso de `00:00` a `05:51`.
+- P8-W2/P8-W3 deben reemplazar el flujo visual actual por los frames Figma, motion y smoke/release final.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
 
 ## Final Run Instructions
@@ -301,6 +302,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Ejecutar P8-W1 para ajustar el modelo de estado al rail secuencial de Figma.
-2. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
-3. Endurecer CSP y revisar code signing antes de distribucion externa.
+1. Ejecutar P8-W2 para implementar la UI por frames Figma.
+2. Ejecutar P8-W3 para motion, smoke desktop y build release final.
+3. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
+4. Endurecer CSP y revisar code signing antes de distribucion externa.
