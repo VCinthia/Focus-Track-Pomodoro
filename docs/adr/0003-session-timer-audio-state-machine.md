@@ -1,16 +1,18 @@
 # ADR 0003: State Machine De Sesion, Timer Y Audio
 
 Date: 2026-06-01
-Status: Proposed Restored
+Status: Accepted For MVP - Superseded By ADR 0005 For P8 Navigation
 Builds on: ADR 0001, ADR 0002
+
+Post-MVP note: ADR 0005 supersedes the navigation rules for P8. This ADR remains valid for timer derivation, audio alignment, pause/resume behavior and persistence principles.
 
 ## Context
 
 El producto tiene estados y reglas distintas:
 
-- `15` y `30` completados llevan a descanso nominal.
-- `45` completado vuelve al selector.
-- play/stop es pausa reversible.
+- En MVP, `15` y `30` completados llevan a descanso nominal.
+- En MVP, `45` completado vuelve al selector.
+- Play/pause es pausa reversible.
 - cancelar/finalizar no es cerrar la app.
 - cerrar con sesion activa registra interrupcion.
 - descanso puede saltearse.
@@ -60,7 +62,6 @@ Eventos conceptuales:
 - `BREAK_COMPLETED`
 - `SKIP_BREAK`
 - `CANCEL_SESSION`
-- `MINIMIZE_WINDOW`
 - `CLOSE_APP`
 
 Audio:
@@ -100,8 +101,9 @@ Pruebas futuras:
 - progreso `elapsed / sessionDuration`;
 - duraciones no exactas respecto de etiqueta visible;
 - pausa reversible;
-- 15/30 completan foco y abren descanso;
-- 45 completa foco y vuelve a selector;
-- descanso completado o salteado vuelve a selector;
+- reglas MVP: 15/30 completan foco y abren descanso;
+- reglas MVP: 45 completa foco y vuelve a selector;
+- reglas MVP: descanso completado o salteado vuelve a selector;
+- reglas P8 quedan cubiertas por ADR 0005;
 - cancelar registra interrupcion;
 - cerrar con foco activo registra interrupcion.

@@ -34,6 +34,26 @@ Frame 2 is the only time selection screen. The selected start point defines the 
 
 Frame 1 precedes frame 2 during app startup. Frame 11 is reached only by `Finalize session`.
 
+```mermaid
+flowchart TD
+    Start["Frame 1: Start"] --> Selector["Frame 2: Inicio"]
+    Selector -->|15| Focus15["Frame 3: 15 minutes"]
+    Selector -->|30| Focus30["Frame 6: 30 minutes"]
+    Selector -->|45| Focus45["Frame 9: 45 minutes"]
+    Focus15 --> RestAfter15["Frame 4: 5 minutes rest"]
+    RestAfter15 --> Transition1["Frame 5: Transition 1"]
+    Transition1 --> Focus30
+    Focus30 --> RestAfter30["Frame 7: 5 minutes rest"]
+    RestAfter30 --> Transition2["Frame 8: Transition 2"]
+    Transition2 --> Focus45
+    Focus45 --> Completed["Frame 10: Session completed"]
+    Focus15 -->|Finalize session| Goodbye["Frame 11: Goodbye"]
+    Focus30 -->|Finalize session| Goodbye
+    Focus45 -->|Finalize session| Goodbye
+    RestAfter15 -->|Finalize session| Goodbye
+    RestAfter30 -->|Finalize session| Goodbye
+```
+
 ## 3. Control Semantics
 
 - `Finalize session`: completes the current in-progress session regardless of elapsed time, fades out audio, and exits through frame 11.

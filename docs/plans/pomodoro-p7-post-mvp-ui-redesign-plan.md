@@ -72,7 +72,7 @@ Definir y congelar los insumos necesarios para redisenar la UI segun Figma antes
 
 - El brief de handoff visual existe y es utilizable.
 - La Figma canonica y los assets requeridos quedan explicitados.
-- La fase P8 puede abrirse con el flujo documentado y las decisiones abiertas explicitadas.
+- La fase P8 puede abrirse con el flujo documentado y las decisiones confirmadas.
 
 ## 6. Wave Split
 

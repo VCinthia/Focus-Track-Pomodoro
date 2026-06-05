@@ -27,7 +27,7 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - `npm test` passes with 11 test files and 48 tests.
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
-- Post-MVP UI redesign requires the asset/tokens handoff documented in `docs/post-mvp-ui-redesign-inputs.md`.
+- Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
 - Post-MVP implementation is planned in P8 and changes the user journey into a sequential focus rail.
 - External distribution still requires CSP hardening and code signing review.
@@ -46,7 +46,7 @@ The Figma redesign introduces a guided sequence:
 - Next advances toward the next focus duration and avoids staying in rest.
 - Rest keeps the `Relax: 5 minutes` copy while its timer runs from `00:00` to `05:51`.
 
-The detailed frame map and open product clarifications live in `docs/figma-redesign-flow.md`.
+The detailed frame map and confirmed product decisions live in `docs/figma-redesign-flow.md`.
 
 ## Vision
 
@@ -62,7 +62,7 @@ Las herramientas de productividad suelen exigir configuracion, cuentas o metrica
 - Mantener interfaz compacta, visual y calma.
 - Reproducir audio local real para foco y descanso.
 - Usar duracion real del audio local como duracion efectiva.
-- Guiar el flujo posterior: descanso nominal para 15/30, retorno al selector para 45.
+- Guiar el flujo posterior: MVP actual conserva descanso nominal para 15/30 y retorno al selector para 45; P8 lo reemplaza por el rail secuencial Figma.
 - Registrar sesiones localmente para derivar contador diario.
 - Mantener el MVP local-first con Tauri, assets locales, sin contenido remoto y con security baseline.
 
@@ -91,8 +91,8 @@ Las herramientas de productividad suelen exigir configuracion, cuentas o metrica
 - Transiciones breves.
 - Temporizador con transcurrido, restante y barra de progreso.
 - Play/pause reversible.
-- Descanso nominal despues de 15/30.
-- Saltear descanso.
+- Descanso nominal despues de 15/30 en MVP; descanso reutilizable dentro del rail en P8.
+- Saltear descanso en MVP; `Next` para avanzar al siguiente foco en P8.
 - Finalizar/cancelar sesion activa.
 - Minimizar sin pausar.
 - Cerrar/concluir app.
@@ -116,6 +116,8 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 
 ## Functional Requirements
 
+### MVP Baseline
+
 1. Al abrir la app, se muestra `Starting` y luego `Inicio`.
 2. `Inicio` ofrece `15`, `30`, `45`.
 3. Elegir `15` inicia preparacion y foco nominal de 15.
@@ -137,6 +139,21 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 19. `5 minutes rest session.mp3` es el descanso confirmado y dura `00:05:50.87`.
 20. `interlude session.mp3` queda reservado para interludio/transicion.
 
+### P8 Figma Redesign
+
+1. Frame 1 muestra start/loading y avanza a frame 2.
+2. Frame 2 permite seleccionar `15`, `30` o `45`.
+3. Seleccionar `15` ejecuta `15 -> rest -> transition -> 30 -> rest -> transition -> 45 -> completed`.
+4. Seleccionar `30` ejecuta `30 -> rest -> transition -> 45 -> completed`.
+5. Seleccionar `45` ejecuta `45 -> completed`.
+6. Frame 4 y frame 7 reutilizan el mismo PDF de descanso pero conservan contexto distinto.
+7. `Finalize session` completa, cuenta y navega a frame 11 goodbye.
+8. `Stop` completa la sesion actual y vuelve al selector frame 2.
+9. Back arrow descarta la sesion activa, vuelve al selector y no cuenta elapsed descartado.
+10. Next avanza hacia el siguiente foco y evita permanecer en descanso.
+11. El descanso conserva copy `Relax: 5 minutes` y timer efectivo de `00:00` a `05:51`.
+12. Las transiciones visuales son armoniosas, cortas y respetan `prefers-reduced-motion`.
+
 ## Non-Functional Requirements
 
 - Performance: widget fluido en `300 x 400`.
@@ -149,7 +166,8 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 
 ## Success Criteria
 
-- Flujo `open -> select -> focus -> complete -> break/select -> repeat/exit` funciona.
+- Flujo MVP `open -> select -> focus -> complete -> break/select -> repeat/exit` funciona.
+- Flujo P8 `open -> select -> selected rail -> 45 -> completed/goodbye` funciona.
 - Contador diario se deriva de registros, no de contador aislado.
 - Audio visible coincide con pista reproducida.
 - Duracion efectiva viene del audio local.

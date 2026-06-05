@@ -17,7 +17,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP planificado al 202
 - Tests automatizados pasan: 11 archivos, 48 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
-- El rediseno visual post-MVP necesita el brief de assets/tokens de `docs/post-mvp-ui-redesign-inputs.md`.
+- El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
 - Los PDFs de Figma del redisenio post-MVP estan en `resources/figma/` y se documentan en `docs/figma-redesign-flow.md`.
 - La implementacion del nuevo flujo secuencial queda planificada en P8.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
@@ -37,7 +37,7 @@ La primera version debe cubrir:
 - Pantalla inicial de carga.
 - Selector de duracion de foco nominal: 15, 30 o 45 minutos.
 - Temporizador visual con barra de progreso.
-- Control de reproduccion basico: play/stop, donde stop significa pausa reversible.
+- Control de reproduccion basico MVP: play/pause reversible.
 - Texto contextual de sesion actual y musica activa.
 - Descanso nominal de 5 minutos posterior a sesiones de 15 y 30, con opcion de saltearlo.
 - Conteo visible de sesiones completadas en el dia.
@@ -45,6 +45,7 @@ La primera version debe cubrir:
 - Finalizar/cancelar la sesion actual sin cerrar toda la app.
 - Cierre/salida del widget cuando la usuaria decide concluir el trabajo.
 - Retorno al selector cuando corresponda.
+- Registro local de sesiones para derivar el contador diario.
 
 ## Redisenio Figma Post-MVP
 
@@ -59,7 +60,6 @@ El nuevo diseno propone un rail secuencial:
 - `Next` avanza hacia el siguiente foco y evita permanecer en descanso.
 
 Fuente de frames: `docs/figma-redesign-flow.md`.
-- Registro local de sesiones para derivar el contador diario.
 
 Fuera del alcance inicial:
 
@@ -123,7 +123,7 @@ Comportamiento:
 - Al elegir `15'`, inicia transicion previa y luego foco nominal de 15 minutos.
 - Al elegir `30'`, entra en foco nominal de 30 minutos.
 - Al elegir `45'`, entra en foco nominal de 45 minutos.
-- El control de cierre navega a salida o cierra la ventana segun implementacion aprobada.
+- En P8, la opcion elegida define desde que punto entra al rail secuencial documentado.
 
 ### Transiciones
 
@@ -148,8 +148,8 @@ Comportamiento:
 
 - Temporizador inicia en `00:00`.
 - El restante se calcula desde la duracion real del audio local asociado a `15'`.
-- Al completar el audio local de la sesion nominal de 15 minutos, navega a descanso nominal de 5 minutos.
-- El descanso posterior puede saltearse desde la pantalla de descanso.
+- En MVP, al completar el audio local de 15 minutos navega a descanso nominal de 5 minutos.
+- En P8, despues del descanso y la transicion correspondiente, el rail continua hacia foco de 30 minutos.
 
 ### Focus 30
 
@@ -161,7 +161,8 @@ Comportamiento:
 
 - Temporizador inicia en `00:00`.
 - El restante se calcula desde la duracion real del audio local asociado a `30'`.
-- Al completar el audio local de la sesion nominal de 30 minutos, navega a descanso nominal de 5 minutos.
+- En MVP, al completar el audio local de 30 minutos navega a descanso nominal de 5 minutos.
+- En P8, despues del descanso y la transicion correspondiente, el rail continua hacia foco de 45 minutos.
 
 ### Focus 45
 
@@ -173,8 +174,8 @@ Comportamiento confirmado:
 
 - Temporizador inicia en `00:00`.
 - El restante se calcula desde la duracion real del audio local asociado a `45'`.
-- Al completar el audio local de la sesion nominal de 45 minutos, no inicia descanso automatico obligatorio.
-- Una vez finalizada, vuelve a `Inicio` para elegir nuevamente.
+- En MVP, al completar el audio local de 45 minutos vuelve a `Inicio`.
+- En P8, al completar el audio local de 45 minutos navega a frame 10 `Session completed`.
 
 ### Descanso
 
@@ -186,10 +187,9 @@ Comportamiento:
 
 - Se usa despues de sesiones nominales de 15 o 30 minutos.
 - Temporizador inicia en `00:00`.
-- El restante se calcula desde la duracion real de `5 minutes rest session.mp3`, confirmada en planificacion como `00:05:50.87`.
-- Al completar el descanso, vuelve a `Inicio`.
-- Puede saltearse manualmente.
-- Si se saltea, se registra como descanso salteado.
+- El timer visible cuenta desde `00:00` hasta `05:51`, usando la duracion efectiva de `5 minutes rest session.mp3`.
+- En MVP, al completar o saltear el descanso vuelve a `Inicio`.
+- En P8, `Next` permite avanzar al siguiente foco y evita permanecer en descanso.
 
 ### Session Completed
 
@@ -197,11 +197,11 @@ Texto detectado:
 
 - `Session completed - break starts in 3... 2... 1`
 
-Uso recomendado:
+Uso P8:
 
-- Pantalla breve de transicion cuando una sesion finaliza.
-- Para `15'` y `30'`, puede preceder al descanso nominal.
-- Para `45'`, si se usa, termina en `Inicio`, no en descanso automatico.
+- Frame final despues de completar el foco de 45 minutos.
+- No es el destino final de cada foco individual de 15 o 30.
+- Desde este estado, el cierre normal queda en manos del marco nativo de la app.
 
 ### Exit
 
@@ -211,10 +211,9 @@ Texto detectado:
 
 Comportamiento:
 
-- Se alcanza desde el control de cierre.
-- Puede cerrar la ventana inmediatamente o mostrar brevemente despedida.
-- Cerrar representa concluir el trabajo con la app.
-- Si hay sesion activa al cerrar, se registra como interrumpida sin modal pesado.
+- Se alcanza desde `Finalize session`.
+- `Finalize session` completa y cuenta la sesion actual antes de navegar a este frame.
+- La app se cierra con la `x` del marco nativo.
 
 ## 6. Flujo Principal
 
@@ -242,6 +241,40 @@ flowchart TD
 ```
 
 El redisenio P8 reemplaza este flujo por el rail secuencial definido en `docs/figma-redesign-flow.md`.
+
+Flujo P8 Figma:
+
+```mermaid
+flowchart TD
+    Start["Frame 1: Start"] --> Inicio["Frame 2: Inicio / selector"]
+    Inicio -->|elige 15| Focus15["Frame 3: Focus 15"]
+    Inicio -->|elige 30| Focus30["Frame 6: Focus 30"]
+    Inicio -->|elige 45| Focus45["Frame 9: Focus 45"]
+    Focus15 -->|completa| RestA["Frame 4: Rest 5"]
+    RestA -->|Next o completa descanso| Transition1["Frame 5: Transition 1"]
+    Transition1 --> Focus30
+    Focus30 -->|completa| RestB["Frame 7: Rest 5"]
+    RestB -->|Next o completa descanso| Transition2["Frame 8: Transition 2"]
+    Transition2 --> Focus45
+    Focus45 -->|completa| Completed["Frame 10: Session completed"]
+    Focus15 -->|Stop| Inicio
+    Focus30 -->|Stop| Inicio
+    Focus45 -->|Stop| Inicio
+    RestA -->|Stop| Inicio
+    RestB -->|Stop| Inicio
+    Focus15 -->|Back| Inicio
+    Focus30 -->|Back| Inicio
+    Focus45 -->|Back| Inicio
+    RestA -->|Back| Inicio
+    RestB -->|Back| Inicio
+    Focus15 -->|Finalize session| Goodbye["Frame 11: Goodbye"]
+    Focus30 -->|Finalize session| Goodbye
+    Focus45 -->|Finalize session| Goodbye
+    RestA -->|Finalize session| Goodbye
+    RestB -->|Finalize session| Goodbye
+    Completed -->|native close| Closed["App closed"]
+    Goodbye -->|native x| Closed
+```
 
 ## 7. Temporizador
 
@@ -276,10 +309,10 @@ Formato visible:
 
 ### Finalizar Sesion Actual
 
-- Disponible durante foco y descanso.
-- Vuelve a `Inicio`.
-- Si una sesion de foco no llego a la duracion real del audio objetivo, se registra como interrumpida.
-- No cierra la aplicacion completa.
+- En MVP, disponible durante foco y descanso para volver a `Inicio` sin cerrar toda la app.
+- En P8, `Finalize session` completa, cuenta y navega al frame 11 goodbye.
+- En P8, `Stop` completa la sesion actual y vuelve al selector frame 2.
+- En P8, back arrow descarta sin contar ni persistir elapsed descartado.
 
 ### Minimizar
 
@@ -323,6 +356,7 @@ Datos conceptuales por sesion:
 Reglas:
 
 - Una sesion de foco cuenta como completada solo si llega a la duracion real del audio objetivo.
+- En P8, `Finalize session` es una excepcion confirmada: completa y cuenta la sesion actual aunque se use antes de terminar la duracion nominal.
 - Una sesion pausada no se duplica.
 - Cancelar registra `interrupted`.
 - Descanso salteado registra `skipped`.

@@ -56,7 +56,7 @@ P7 fue cerrado como intake del redisenio UI post-MVP:
 
 - Los PDFs de Figma estan disponibles en `resources/figma/`.
 - `docs/figma-redesign-flow.md` documenta los 11 frames, rutas por seleccion, controles y motion.
-- `docs/post-mvp-ui-redesign-inputs.md` documenta los inputs recibidos y decisiones abiertas.
+- `docs/post-mvp-ui-redesign-inputs.md` documenta los inputs recibidos y decisiones confirmadas.
 - `docs/adr/0005-figma-guided-sequential-focus-flow.md` acepta el rail secuencial como estrategia post-MVP.
 
 P8 queda abierto para implementar el redisenio Figma:

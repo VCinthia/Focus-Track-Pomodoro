@@ -39,7 +39,7 @@ Documentar los PDFs de Figma recibidos, el nuevo flujo secuencial, los controles
 ## Acceptance Criteria
 
 - Los PDFs locales de Figma quedan documentados como fuente canonica.
-- Queda documentada la lista de assets, tokens y decisiones abiertas.
+- Queda documentada la lista de assets, tokens y decisiones confirmadas.
 - Queda claro que la implementacion visual arranca en P8.
 
 ## Verification
