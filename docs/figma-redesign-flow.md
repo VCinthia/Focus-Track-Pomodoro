@@ -1,7 +1,7 @@
 # Figma Redesign Flow - Widget Pomodoro
 
 Date: 2026-06-05
-Status: Implemented And Verified
+Status: Implemented And PDF-Corrected
 
 ## 1. Source Frames
 
@@ -101,3 +101,4 @@ Implementation status as of P8-W3:
 - Frame transitions use local CSS motion in the documented `220ms` to `320ms` range and respect `prefers-reduced-motion`.
 - Chrome CDP smoke on 2026-06-05 covered selector, focus 15, rest after 15, focus 30, rest after 30, focus 45 and goodbye at `300 x 400` without overflow.
 - Tauri dev smoke, release build and release smoke passed on 2026-06-05 from the documented Build Tools environment.
+- P8-W4 corrected the visual layer to use runtime artwork crops derived from the PDFs and removed non-Figma internal controls such as the app-rendered `x` and visible text action buttons.

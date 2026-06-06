@@ -67,8 +67,9 @@ p {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  background: #2d5d4a;
+  background: #e8ddc5;
   overflow: hidden;
+  position: relative;
 }
 
 .app-main {
@@ -78,13 +79,18 @@ p {
 }
 
 .app-footer {
-  flex: 0 0 auto;
-  padding: 5px 8px 6px;
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  z-index: 3;
+  padding: 0 8px;
   text-align: center;
-  color: rgba(255, 253, 248, 0.84);
-  background: #233b33;
-  font-size: 0.68rem;
+  color: rgba(170, 166, 151, 0.7);
+  background: transparent;
+  font-size: 0.52rem;
   line-height: 1;
+  pointer-events: none;
 }
 
 .panel {
@@ -101,12 +107,9 @@ p {
   width: 100%;
   min-width: 0;
   min-height: 0;
-  padding: 10px;
+  padding: 0;
   color: var(--frame-ink);
-  background:
-    linear-gradient(90deg, var(--frame-rail) 1px, transparent 1px) 24px 0 / 58px 100%,
-    linear-gradient(180deg, rgba(255, 253, 248, 0.44), rgba(255, 253, 248, 0)),
-    var(--frame-bg);
+  background: #e8ddc5;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -115,15 +118,7 @@ p {
 }
 
 .panel::before {
-  content: "";
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 58px;
-  height: 58px;
-  border: 10px solid rgba(32, 36, 35, 0.06);
-  border-radius: 50%;
-  pointer-events: none;
+  display: none;
 }
 
 .frame-select {
@@ -189,34 +184,41 @@ p {
 .window-controls {
   flex: 0 0 auto;
   display: flex;
-  justify-content: flex-end;
-  gap: 5px;
-  min-height: 26px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 37px;
+  padding: 0 16px;
+  background: #bdc9cb;
   position: relative;
   z-index: 2;
 }
 
+.window-title {
+  color: #4f5c62;
+  font-size: 0.77rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .window-control-button {
-  width: 25px;
-  height: 24px;
+  width: auto;
+  height: 19px;
   padding: 0;
   display: inline-grid;
   place-items: center;
-  color: var(--frame-ink);
-  border-color: var(--frame-line);
-  background: var(--frame-surface);
-  font-size: 0.78rem;
+  color: #4f5c62;
+  border-color: #b6aa98;
+  border-radius: 2px;
+  background: #f2e8d7;
+  font-size: 0.61rem;
+  font-weight: 500;
   line-height: 1;
 }
 
 .window-control-button.finalize {
-  width: 106px;
-  font-size: 0.7rem;
+  width: 88px;
   white-space: nowrap;
-}
-
-.window-control-button.close {
-  color: #8f3328;
 }
 
 .panel-content {
@@ -224,10 +226,21 @@ p {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
   position: relative;
   z-index: 1;
+  padding: 13px 16px 34px;
+}
+
+.frame-select .panel-content {
+  padding-top: 19px;
+}
+
+.frame-start .panel-content,
+.frame-goodbye .panel-content {
+  padding-top: 20px;
 }
 
 .status-card {
@@ -332,6 +345,63 @@ p {
   padding: 0;
 }
 
+.figma-hero {
+  width: 268px;
+  height: 128px;
+  display: block;
+  object-fit: cover;
+  border-radius: 15px;
+  user-select: none;
+}
+
+.figma-hero-start {
+  height: 228px;
+}
+
+.figma-hero-phone {
+  height: 150px;
+}
+
+.figma-pill {
+  width: 268px;
+  min-height: 25px;
+  margin-top: 18px;
+  padding: 7px 12px;
+  display: grid;
+  place-items: center;
+  color: #4f5c62;
+  background: #c9c9c5;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.figma-pill.emphasis {
+  font-weight: 800;
+}
+
+.frame-start .figma-pill,
+.frame-goodbye .figma-pill {
+  min-height: 51px;
+  margin-top: 27px;
+}
+
+.frame-select .figma-pill,
+.frame-transition-one .figma-pill,
+.frame-transition-two .figma-pill {
+  min-height: 44px;
+  margin-top: 33px;
+}
+
+.figma-focus-grid {
+  width: 240px;
+  margin-top: 24px;
+  align-items: center;
+  justify-items: center;
+}
+
 .focus-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -339,27 +409,123 @@ p {
 }
 
 .duration-button {
-  min-height: 74px;
-  color: #fffdf8;
-  background: var(--frame-primary);
+  width: 25px;
+  height: 25px;
+  min-height: 0;
+  padding: 0;
+  color: #26333a;
+  background: transparent;
+  border: 1.4px solid #4f5c62;
+  border-radius: 50%;
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 3px;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+  gap: 0;
+  box-shadow: none;
 }
 
 .duration-button span {
-  font-size: 1.8rem;
+  font-size: 0.67rem;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .duration-button small {
-  color: rgba(255, 253, 248, 0.82);
-  font-size: 0.7rem;
-  font-weight: 900;
+  display: none;
+}
+
+.figma-timer-strip {
+  width: 268px;
+  margin-top: 15px;
+}
+
+.figma-timer-row {
+  display: flex;
+  justify-content: space-between;
+  color: #56636d;
+  font-size: 0.63rem;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.figma-progress {
+  width: 268px;
+  height: 9px;
+  margin-top: 4px;
+  display: block;
+  appearance: none;
+}
+
+.figma-progress::-webkit-progress-bar {
+  height: 1px;
+  border-radius: 999px;
+  background: #c2b9a9;
+}
+
+.figma-progress::-webkit-progress-value {
+  height: 1px;
+  border-radius: 999px;
+  background: #56636d;
+}
+
+.figma-progress::-moz-progress-bar {
+  height: 1px;
+  border-radius: 999px;
+  background: #56636d;
+}
+
+.figma-control-row {
+  width: 218px;
+  margin-top: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.figma-icon-button,
+.transition-duration-button {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  color: #4f5c62;
+  background: transparent;
+  border: 1.5px solid #4f5c62;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.figma-icon-button.primary {
+  color: #f7efe1;
+  background: #4f5c62;
+  border-color: #4f5c62;
+  font-size: 0.86rem;
+}
+
+.transition-duration-rail {
+  width: 240px;
+  margin-top: 27px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.transition-duration-button {
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.transition-duration-button:disabled {
+  cursor: default;
+  opacity: 0.28;
+}
+
+.transition-duration-button.active {
+  color: #26333a;
+  opacity: 1;
 }
 
 .timer-readout {

@@ -41,7 +41,7 @@ describe("sessionLog", () => {
         key: "focus-45",
         path: "resources/pomodoro-session-audios/45 minutes session.mp3",
         sourceUrl: "/pomodoro-session-audios/45 minutes session.mp3",
-        displayName: "45 minutes session.mp3",
+        displayName: "Lofi Desk Study Beat",
         role: "focus",
       },
       plannedDuration: {

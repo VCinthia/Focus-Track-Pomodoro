@@ -1,7 +1,7 @@
 # Wave P8-W2 - Figma Frame UI
 
 Date: 2026-06-04
-Status: Verified
+Status: Verified - visually superseded by P8-W4
 Wave ID: `P8-W2`
 Source Phase: `P8`
 Source Phase Plan: `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
@@ -57,6 +57,7 @@ Deferred to P8-W3:
 
 ## Visual Divergence
 
+- Superseded note: P8-W4 replaces this CSS-native visual reconstruction with PDF-derived local runtime assets and removes non-Figma controls.
 - Runtime UI is implemented as CSS-native React frames instead of embedding the PDF exports.
 - PDF rendering tooling was not available in the active shell, so the implementation uses `docs/figma-redesign-flow.md` and the local PDF filenames/roles as the visual contract.
 - No remote assets, CDN resources, Tauri permissions, capabilities or filesystem scopes were added.

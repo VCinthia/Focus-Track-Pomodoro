@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado al 2026-06-05:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado y corregido contra PDFs al 2026-06-05:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
@@ -14,7 +14,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado al 2026-06
 - El cierre desde el marco nativo finaliza la sesion activa, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
-- Tests automatizados actuales pasan: 12 archivos, 53 tests.
+- Tests automatizados actuales pasan: 12 archivos, 52 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
@@ -22,6 +22,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado al 2026-06
 - P8-W1 implementa el modelo secuencial y la semantica de controles.
 - P8-W2 implementa la UI runtime como frames React/CSS locales basados en el mapa Figma.
 - P8-W3 implementa motion accesible, smoke desktop y release final del redisenio.
+- P8-W4 corrige fidelidad visual: usa assets locales derivados de PDFs Figma, quita la `x` interna y reemplaza botones de texto por iconos circulares.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
@@ -69,6 +70,7 @@ Estado actual P8:
 - Los PDFs locales permanecen como referencia canonica de diseno; no se cargan como UI runtime.
 - Las transiciones entre frames usan motion CSS local de `260ms` y se desactivan bajo `prefers-reduced-motion: reduce`.
 - El smoke final P8-W3 valido el rail `15 -> 30 -> 45`, Tauri dev, build release y cierre sin procesos residuales.
+- El fix P8-W4 valida selector y foco 15 contra los PDFs reales en viewport `300 x 400`, sin controles internos ajenos al diseno, y regenera el release Tauri.
 
 Fuera del alcance inicial:
 

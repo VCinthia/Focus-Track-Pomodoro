@@ -11,10 +11,8 @@ import {
   sessionReducer,
   type FocusNominalLabel,
   type SessionEvent,
-  type SessionResult,
   type SessionState,
 } from "../../domain/session";
-import { pomodoroMarkAsset } from "../../assets/visualAssets";
 import {
   closeCurrentWindow,
   registerCloseRequested,
@@ -23,8 +21,8 @@ import {
 import { useSessionAudio } from "../player";
 import {
   canFinalizeSessionFromState,
-  getActiveSessionControlModel,
   getFocusDurationOptions,
+  shouldShowNextControl,
 } from "./sessionControlModel";
 import { createSessionFlowRailPlans } from "./sessionPlans";
 import { usePersistedSessionLog } from "./usePersistedSessionLog";
@@ -196,7 +194,25 @@ export function SessionFlow() {
     });
   }, [dispatchSessionEvent, sessionAudio.play, sessionState]);
 
-  const canFinalizeSession = canFinalizeSessionFromState(sessionState);
+  const showFinalizeSession =
+    sessionState.status !== "starting" && sessionState.status !== "exit";
+  const handleFinalizeSession = useCallback(() => {
+    const currentState = sessionStateRef.current;
+
+    if (
+      canFinalizeSessionFromState(currentState) ||
+      currentState.status === "completed"
+    ) {
+      finalizeCurrentSession();
+      return;
+    }
+
+    void sessionAudio.stopWithFadeOut();
+    dispatchSessionEvent({
+      type: "CLOSE_APP",
+      timestampIso: createTimestampIso(),
+    });
+  }, [dispatchSessionEvent, finalizeCurrentSession, sessionAudio.stopWithFadeOut]);
   const startFocus = (label: FocusNominalLabel) => {
     const requestId = startFocusRequestIdRef.current + 1;
     const requestedAtIso = createTimestampIso();
@@ -222,9 +238,8 @@ export function SessionFlow() {
   };
   const controls = (
     <WindowControls
-      canFinalizeSession={canFinalizeSession}
-      onFinalizeSession={finalizeCurrentSession}
-      onClose={closeApplication}
+      showFinalizeSession={showFinalizeSession}
+      onFinalizeSession={handleFinalizeSession}
     />
   );
 
@@ -235,12 +250,8 @@ export function SessionFlow() {
         controls={controls}
         frameKind="frame-start"
       >
-        <div className="status-card">
-          <PomodoroMark />
-          <p className="frame-kicker">Frame 1</p>
-          <h1>Start</h1>
-          <p>Preparing your focus rail.</p>
-        </div>
+        <FigmaHero variant="start" />
+        <FigmaPill>Starting . . 🔍</FigmaPill>
       </SessionPanel>
     );
   }
@@ -252,10 +263,9 @@ export function SessionFlow() {
         controls={controls}
         frameKind="frame-select"
       >
-        <SessionHeader eyebrow="Widget Pomodoro" title="Inicio" />
-        <DailyFocusCounter completedFocusToday={completedFocusToday} />
-        <p className="selector-copy">Select a focus session</p>
-        <div className="focus-grid" aria-label="Focus duration options">
+        <FigmaHero variant="phone" />
+        <FigmaPill>How long would you like to focus?</FigmaPill>
+        <div className="focus-grid figma-focus-grid" aria-label="Focus duration options">
           {getFocusDurationOptions().map((label) => (
             <button
               className="duration-button"
@@ -268,9 +278,6 @@ export function SessionFlow() {
             </button>
           ))}
         </div>
-        {sessionState.lastResult ? (
-          <SessionResultSummary result={sessionState.lastResult} />
-        ) : null}
       </SessionPanel>
     );
   }
@@ -284,49 +291,22 @@ export function SessionFlow() {
         controls={controls}
         frameKind={transitionCopy.frameKind}
       >
-        <SessionHeader
-          eyebrow={transitionCopy.eyebrow}
-          title={transitionCopy.title}
+        <FigmaHero variant={transitionCopy.heroVariant} />
+        <FigmaPill>{transitionCopy.body}</FigmaPill>
+        <TransitionDurationRail
+          activeLabel={transitionCopy.activeLabel}
+          onStart={() => {
+            sessionAudio.play(
+              sessionState.next.audio,
+              "Failed to play active session audio.",
+              { fadeIn: true },
+            );
+            dispatchSessionEvent({
+              type: "TRANSITION_DONE",
+              timestampIso: createTimestampIso(),
+            });
+          }}
         />
-        <p className="transition-copy">{transitionCopy.body}</p>
-        <AudioLabel displayName={interludeAudio.displayName} />
-        <div className="button-row">
-          <button
-            className="primary-button"
-            type="button"
-            onClick={() => {
-              sessionAudio.play(
-                sessionState.next.audio,
-                "Failed to play active session audio.",
-                { fadeIn: true },
-              );
-              dispatchSessionEvent({
-                type: "TRANSITION_DONE",
-                timestampIso: createTimestampIso(),
-              });
-            }}
-          >
-            Start
-          </button>
-          <button
-            className="secondary-button"
-            type="button"
-            onClick={() => {
-              stopCurrentSession();
-            }}
-          >
-            Stop
-          </button>
-          <button
-            className="secondary-button"
-            type="button"
-            onClick={() => {
-              discardCurrentSession();
-            }}
-          >
-            Back
-          </button>
-        </div>
       </SessionPanel>
     );
   }
@@ -360,9 +340,6 @@ export function SessionFlow() {
         onDiscard={() => {
           discardCurrentSession();
         }}
-        onComplete={() => {
-          completeActiveSession(sessionState);
-        }}
         onNext={() => {
           void sessionAudio.stopWithFadeOut();
           dispatchSessionEvent({
@@ -381,11 +358,8 @@ export function SessionFlow() {
         controls={controls}
         frameKind="frame-goodbye"
       >
-        <SessionHeader eyebrow="Finalize session" title="Goodbye" />
-        <p className="completion-copy">Your session was saved.</p>
-        {sessionState.lastResult ? (
-          <SessionResultSummary result={sessionState.lastResult} />
-        ) : null}
+        <FigmaHero variant="start" />
+        <FigmaPill>GoodBye 🔍</FigmaPill>
       </SessionPanel>
     );
   }
@@ -396,9 +370,14 @@ export function SessionFlow() {
       controls={controls}
       frameKind="frame-completed"
     >
-      <SessionHeader eyebrow="Frame 10" title="Session completed" />
-      <p className="completion-copy">The focus rail is complete.</p>
-      <SessionResultSummary result={sessionState.result} />
+      <FigmaHero variant="focus-30" />
+      <FigmaTimerStrip
+        elapsedText="00:00"
+        remainingText="-30:00"
+        progress={0}
+      />
+      <FigmaPill emphasis>Session completed — break starts in 3... 2... 1</FigmaPill>
+      <DailyFocusCounter completedFocusToday={completedFocusToday} />
     </SessionPanel>
   );
 }
@@ -410,8 +389,161 @@ function DailyFocusCounter({
 }) {
   return (
     <p className="daily-counter" aria-live="polite">
-      Focus today: {completedFocusToday}
+      You've completed {completedFocusToday} sessions today.
     </p>
+  );
+}
+
+type FigmaHeroVariant =
+  | "start"
+  | "phone"
+  | "focus-15"
+  | "rest"
+  | "focus-30"
+  | "focus-45";
+
+const figmaHeroSourceByVariant: Record<FigmaHeroVariant, string> = {
+  start: "/figma-assets/hero-start.png",
+  phone: "/figma-assets/hero-phone.png",
+  "focus-15": "/figma-assets/hero-focus-15.png",
+  rest: "/figma-assets/hero-rest.png",
+  "focus-30": "/figma-assets/hero-focus-30.png",
+  "focus-45": "/figma-assets/hero-focus-45.png",
+};
+
+function FigmaHero({ variant }: { readonly variant: FigmaHeroVariant }) {
+  return (
+    <img
+      className={`figma-hero figma-hero-${variant}`}
+      src={figmaHeroSourceByVariant[variant]}
+      alt=""
+      draggable={false}
+    />
+  );
+}
+
+function FigmaPill({
+  children,
+  emphasis = false,
+}: {
+  readonly children: ReactNode;
+  readonly emphasis?: boolean;
+}) {
+  return (
+    <p className={`figma-pill${emphasis ? " emphasis" : ""}`}>{children}</p>
+  );
+}
+
+function FigmaTimerStrip({
+  elapsedText,
+  remainingText,
+  progress,
+}: {
+  readonly elapsedText: string;
+  readonly remainingText: string;
+  readonly progress: number;
+}) {
+  return (
+    <div className="figma-timer-strip" aria-live="polite">
+      <div className="figma-timer-row">
+        <span>{elapsedText}</span>
+        <span>{remainingText}</span>
+      </div>
+      <progress
+        className="figma-progress"
+        max={1}
+        value={Math.min(Math.max(progress, 0), 1)}
+      />
+    </div>
+  );
+}
+
+function FigmaControlRow({
+  isPaused,
+  showNext,
+  onBack,
+  onPlayPause,
+  onStop,
+  onNext,
+}: {
+  readonly isPaused: boolean;
+  readonly showNext: boolean;
+  readonly onBack: () => void;
+  readonly onPlayPause: () => void;
+  readonly onStop: () => void;
+  readonly onNext: () => void;
+}) {
+  return (
+    <div className="figma-control-row" aria-label="Session controls">
+      <button
+        className="figma-icon-button"
+        type="button"
+        aria-label="Back"
+        title="Back"
+        onClick={onBack}
+      >
+        ↶
+      </button>
+      <button
+        className="figma-icon-button primary"
+        type="button"
+        aria-label={isPaused ? "Resume" : "Pause"}
+        title={isPaused ? "Resume" : "Pause"}
+        onClick={onPlayPause}
+      >
+        ▶
+      </button>
+      {showNext ? (
+        <button
+          className="figma-icon-button"
+          type="button"
+          aria-label="Next"
+          title="Next"
+          onClick={onNext}
+        >
+          ⏭
+        </button>
+      ) : (
+        <button
+          className="figma-icon-button"
+          type="button"
+          aria-label="Stop"
+          title="Stop"
+          onClick={onStop}
+        >
+          ■
+        </button>
+      )}
+    </div>
+  );
+}
+
+function TransitionDurationRail({
+  activeLabel,
+  onStart,
+}: {
+  readonly activeLabel: FocusNominalLabel;
+  readonly onStart: () => void;
+}) {
+  return (
+    <div className="transition-duration-rail" aria-label="Next focus duration">
+      {getFocusDurationOptions().map((label) => {
+        const isActive = label === activeLabel;
+
+        return (
+          <button
+            className={`transition-duration-button${isActive ? " active" : ""}`}
+            key={label}
+            type="button"
+            aria-label={isActive ? `Start ${label} minutes` : `${label} minutes`}
+            disabled={!isActive}
+            onClick={onStart}
+          >
+            {label}'
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -426,7 +558,6 @@ interface ActiveSessionPanelProps {
   readonly onPlay: () => void;
   readonly onStop: () => void;
   readonly onDiscard: () => void;
-  readonly onComplete: () => void;
   readonly onNext: () => void;
 }
 
@@ -438,20 +569,18 @@ function ActiveSessionPanel({
   onPlay,
   onStop,
   onDiscard,
-  onComplete,
   onNext,
 }: ActiveSessionPanelProps) {
   const isPaused = sessionState.playback === "paused";
-  const controlModel = getActiveSessionControlModel(sessionState);
   const title =
     sessionState.status === "focus"
       ? `Focus: ${sessionState.plan.nominalLabel} minutes`
       : "Relax: 5 minutes";
   const frameKind = getActiveFrameKind(sessionState);
-  const eyebrow =
-    sessionState.status === "focus"
-      ? `Frame ${focusFrameNumberByLabel[sessionState.plan.nominalLabel]}`
-      : `Frame ${sessionState.railPosition === "15" ? "4" : "7"}`;
+  const heroVariant = getActiveHeroVariant(sessionState);
+  const remainingText = formatFigmaRemainingText(
+    timerSnapshot?.remainingText ?? "00:00",
+  );
 
   return (
     <SessionPanel
@@ -459,55 +588,24 @@ function ActiveSessionPanel({
       controls={controls}
       frameKind={frameKind}
     >
-      <SessionHeader eyebrow={eyebrow} title={title} />
-      <AudioLabel displayName={sessionState.plan.audio.displayName} />
-      <div className="timer-readout" aria-live="polite">
-        {timerSnapshot?.elapsedText ?? "00:00"}
-      </div>
-      <progress
-        className="timer-progress"
-        max={1}
-        value={Math.min(timerSnapshot?.progress ?? 0, 1)}
+      <FigmaHero variant={heroVariant} />
+      <FigmaTimerStrip
+        elapsedText={timerSnapshot?.elapsedText ?? "00:00"}
+        remainingText={remainingText}
+        progress={Math.min(timerSnapshot?.progress ?? 0, 1)}
       />
-      <p className="timer-meta">
-        Remaining {timerSnapshot?.remainingText ?? "00:00"}
-      </p>
-      <div className="button-row">
-        <button
-          className="primary-button"
-          type="button"
-          onClick={isPaused ? onPlay : onPause}
-        >
-          {controlModel.primaryPlaybackLabel}
-        </button>
-        <button className="secondary-button" type="button" onClick={onComplete}>
-          {controlModel.completeLabel}
-        </button>
-        {controlModel.showNext ? (
-          <button
-            className="secondary-button"
-            type="button"
-            onClick={onNext}
-          >
-            {controlModel.nextLabel}
-          </button>
-        ) : null}
-        <button className="secondary-button" type="button" onClick={onStop}>
-          {controlModel.stopLabel}
-        </button>
-        <button className="secondary-button" type="button" onClick={onDiscard}>
-          {controlModel.backLabel}
-        </button>
-      </div>
+      <FigmaPill>
+        {title} | Now Playing: {sessionState.plan.audio.displayName}
+      </FigmaPill>
+      <FigmaControlRow
+        isPaused={isPaused}
+        showNext={shouldShowNextControl(sessionState)}
+        onBack={onDiscard}
+        onPlayPause={isPaused ? onPlay : onPause}
+        onStop={onStop}
+        onNext={onNext}
+      />
     </SessionPanel>
-  );
-}
-
-function SessionResultSummary({ result }: { readonly result: SessionResult }) {
-  return (
-    <p className="result-summary">
-      Last {result.kind}: {result.nominalLabel} min {result.outcome}
-    </p>
   );
 }
 
@@ -532,51 +630,11 @@ function SessionPanel({
   );
 }
 
-function SessionHeader({
-  eyebrow,
-  title,
-}: {
-  readonly eyebrow: string;
-  readonly title: string;
-}) {
-  return (
-    <div className="session-header">
-      <PomodoroMark />
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1>{title}</h1>
-      </div>
-    </div>
-  );
-}
-
-function AudioLabel({ displayName }: { readonly displayName: string }) {
-  return <p className="audio-label">Now Playing: {displayName}</p>;
-}
-
-function PomodoroMark() {
-  return (
-    <span
-      className={pomodoroMarkAsset.className}
-      role="img"
-      aria-label={pomodoroMarkAsset.title}
-    >
-      <span className="brand-mark-hand" aria-hidden="true" />
-    </span>
-  );
-}
-
 function shouldPlayInterludeAfterComplete(
   sessionState: SessionState,
 ): sessionState is Extract<SessionState, { status: "break" }> {
   return sessionState.status === "break";
 }
-
-const focusFrameNumberByLabel: Record<FocusNominalLabel, string> = {
-  "15": "3",
-  "30": "6",
-  "45": "9",
-};
 
 function getActiveFrameKind(
   sessionState: Extract<SessionState, { status: "focus" | "break" }>,
@@ -588,19 +646,49 @@ function getActiveFrameKind(
   return `frame-focus-${sessionState.plan.nominalLabel}`;
 }
 
+function getActiveHeroVariant(
+  sessionState: Extract<SessionState, { status: "focus" | "break" }>,
+): FigmaHeroVariant {
+  if (sessionState.status === "break") {
+    return "rest";
+  }
+
+  return getFocusHeroVariant(sessionState.plan.nominalLabel);
+}
+
+function getFocusHeroVariant(label: FocusNominalLabel): FigmaHeroVariant {
+  if (label === "15") {
+    return "focus-15";
+  }
+
+  if (label === "30") {
+    return "focus-30";
+  }
+
+  return "focus-45";
+}
+
+function formatFigmaRemainingText(remainingText: string): string {
+  if (remainingText.startsWith("-") || remainingText.startsWith("--")) {
+    return remainingText;
+  }
+
+  return `-${remainingText}`;
+}
+
 function getTransitionCopy(
   sessionState: Extract<SessionState, { status: "transition" }>,
 ): {
   readonly frameKind: string;
-  readonly eyebrow: string;
-  readonly title: string;
+  readonly heroVariant: FigmaHeroVariant;
+  readonly activeLabel: FocusNominalLabel;
   readonly body: string;
 } {
   if (sessionState.next.kind === "break") {
     return {
       frameKind: "frame-rest-pending",
-      eyebrow: "Reset",
-      title: "Relax: 5 minutes",
+      heroVariant: "rest",
+      activeLabel: sessionState.railPosition,
       body: "Begin the reset frame when you are ready.",
     };
   }
@@ -608,26 +696,26 @@ function getTransitionCopy(
   if (sessionState.next.nominalLabel === "30") {
     return {
       frameKind: "frame-transition-one",
-      eyebrow: "Frame 5",
-      title: "Transition 1",
-      body: "Move from reset into a 30 minute focus.",
+      heroVariant: "phone",
+      activeLabel: "30",
+      body: "Enjoy your focus track ✨",
     };
   }
 
   if (sessionState.next.nominalLabel === "45") {
     return {
       frameKind: "frame-transition-two",
-      eyebrow: "Frame 8",
-      title: "Transition 2",
-      body: "Move from reset into the final 45 minute focus.",
+      heroVariant: "phone",
+      activeLabel: "45",
+      body: "Focus mode begins in 3... 2... 1",
     };
   }
 
   return {
     frameKind: "frame-start-focus",
-    eyebrow: "Start focus",
-    title: `Focus: ${sessionState.next.nominalLabel} minutes`,
-    body: "Start the selected focus frame.",
+    heroVariant: getFocusHeroVariant(sessionState.next.nominalLabel),
+    activeLabel: sessionState.next.nominalLabel,
+    body: `Focus: ${sessionState.next.nominalLabel} minutes`,
   };
 }
 

@@ -1,7 +1,7 @@
 # Phase Plan P8 - Figma Guided Redesign Implementation
 
 Date: 2026-06-05
-Status: Done
+Status: Done - PDF Fidelity Corrected
 Phase: `P8`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source flow: `docs/figma-redesign-flow.md`
@@ -76,7 +76,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   - Smoke visual desktop.
   Evidence:
   - P8-W2 verified on 2026-06-05 with `npm run build` and Playwright/Chrome smoke at `300 x 400`.
-  - The runtime UI uses CSS-native React frames based on the documented Figma frame map; PDFs remain source references, not runtime UI assets.
+  - Superseded by P8-W4 for visual fidelity: the runtime now uses PDF-derived local artwork crops while keeping dynamic React controls.
 
 - [x] R8.4 Implementar transiciones visuales.
   Files:
@@ -93,6 +93,8 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   - Frame content remounts per visual frame key and uses a `260ms` opacity/vertical-offset CSS transition under `prefers-reduced-motion: no-preference`.
   - `prefers-reduced-motion: reduce` disables transition timing and movement.
   - Audio fade remains in the existing audio controller path and is not tied to visual route motion.
+  - P8-W4 corrected the visual layer against the actual PDFs, using derived local artwork assets and icon controls.
+  - P8-W4 verification added `npm test`, `npm run build`, browser smoke at `300 x 400` and `npm run tauri build`.
 
 - [x] R8.5 Validacion final y docs.
   Files:
@@ -108,7 +110,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   - `npm run tauri dev`
   - `npm run tauri build`
   Evidence:
-  - `npm test`: passed, 12 test files and 53 tests.
+  - `npm test`: passed, 12 test files and 52 tests.
   - `cargo check --manifest-path src-tauri/Cargo.toml`: passed from Build Tools with Rust in `PATH` and ScopeCppSDK in `INCLUDE`.
   - Tauri dev smoke opened `widget-pomodoro.exe`, closed via `CloseMainWindow` and left no residual process.
   - `npm run tauri build`: passed and generated release exe, MSI and NSIS.
@@ -129,3 +131,4 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
 - `docs/plans/waves/pomodoro-p8-w1-sequential-flow-state-wave.md`
 - `docs/plans/waves/pomodoro-p8-w2-figma-frame-ui-wave.md`
 - `docs/plans/waves/pomodoro-p8-w3-motion-release-smoke-wave.md`
+- `docs/plans/waves/pomodoro-p8-w4-pdf-faithful-ui-fix-wave.md`

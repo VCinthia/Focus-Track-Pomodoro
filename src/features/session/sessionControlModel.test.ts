@@ -8,8 +8,8 @@ import {
 } from "../../domain/session";
 import {
   canFinalizeSessionFromState,
-  getActiveSessionControlModel,
   getFocusDurationOptions,
+  shouldShowNextControl,
 } from "./sessionControlModel";
 
 const plannedDuration: PlannedDuration = {
@@ -68,27 +68,10 @@ describe("session control model", () => {
     );
   });
 
-  it("switches the primary playback control between pause and resume", () => {
-    expect(getActiveSessionControlModel(createFocusState("playing"))).toEqual({
-      primaryPlaybackLabel: "Pause",
-      completeLabel: "Complete",
-      stopLabel: "Stop",
-      backLabel: "Back",
-      showNext: false,
-      nextLabel: "Next",
-    });
-    expect(
-      getActiveSessionControlModel(createFocusState("paused"))
-        .primaryPlaybackLabel,
-    ).toBe("Resume");
-  });
-
   it("shows skip only for break sessions", () => {
-    expect(getActiveSessionControlModel(createFocusState("playing"))).toEqual(
-      expect.objectContaining({ showNext: false }),
-    );
+    expect(shouldShowNextControl(createFocusState("playing"))).toBe(false);
     expect(
-      getActiveSessionControlModel({
+      shouldShowNextControl({
         status: "break",
         plan: breakSessionPlan,
         playback: "playing",
@@ -97,7 +80,7 @@ describe("session control model", () => {
         railPosition: "15",
         railPlans,
       }),
-    ).toEqual(expect.objectContaining({ showNext: true }));
+    ).toBe(true);
   });
 });
 

@@ -19,21 +19,21 @@ describe("session assets", () => {
         key: "focus-15",
         path: "resources/pomodoro-session-audios/15 minutes session.mp3",
         sourceUrl: "/pomodoro-session-audios/15 minutes session.mp3",
-        displayName: "15 minutes session.mp3",
+        displayName: "Lofi Desk Study Beat",
         role: "focus",
       },
       {
         key: "focus-30",
         path: "resources/pomodoro-session-audios/30 minutes session.mp3",
         sourceUrl: "/pomodoro-session-audios/30 minutes session.mp3",
-        displayName: "30 minutes session.mp3",
+        displayName: "Lofi Desk Study Beat",
         role: "focus",
       },
       {
         key: "focus-45",
         path: "resources/pomodoro-session-audios/45 minutes session.mp3",
         sourceUrl: "/pomodoro-session-audios/45 minutes session.mp3",
-        displayName: "45 minutes session.mp3",
+        displayName: "Lofi Desk Study Beat",
         role: "focus",
       },
     ]);
@@ -53,9 +53,11 @@ describe("session assets", () => {
     expect(breakAudio.sourceUrl).toBe(
       "/pomodoro-session-audios/5 minutes rest session.mp3",
     );
+    expect(breakAudio.displayName).toBe("Tea Time Lofi");
     expect(interludeAudio).toMatchObject({
       key: "interlude",
       sourceUrl: "/pomodoro-session-audios/interlude session.mp3",
+      displayName: "Transition",
       role: "transition",
     });
   });

@@ -1,17 +1,16 @@
 interface WindowControlsProps {
-  readonly canFinalizeSession: boolean;
+  readonly showFinalizeSession: boolean;
   readonly onFinalizeSession: () => void;
-  readonly onClose: () => void;
 }
 
 export function WindowControls({
-  canFinalizeSession,
+  showFinalizeSession,
   onFinalizeSession,
-  onClose,
 }: WindowControlsProps) {
   return (
     <nav className="window-controls" aria-label="Window controls">
-      {canFinalizeSession ? (
+      <span className="window-title">✨ Single Focus Track</span>
+      {showFinalizeSession ? (
         <button
           className="window-control-button finalize"
           type="button"
@@ -22,15 +21,6 @@ export function WindowControls({
           Finalize session
         </button>
       ) : null}
-      <button
-        className="window-control-button close"
-        type="button"
-        aria-label="Close app"
-        title="Close app"
-        onClick={onClose}
-      >
-        x
-      </button>
     </nav>
   );
 }

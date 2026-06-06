@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-05
-Status: Done
+Status: Done - PDF Fidelity Corrected
 Owner: `CinthiaRV`
 
 Source docs:
@@ -64,6 +64,7 @@ P8 queda cerrado con el redisenio Figma implementado:
 - P8-W1 completo: modelo de sesion, controles nuevos y persistencia del rail `15 -> 30 -> 45`.
 - P8-W2 completo: UI React/CSS por frames Figma, descanso reutilizable y smoke visual `300 x 400`.
 - P8-W3 completo: motion accesible, smoke desktop, build release y smoke release.
+- P8-W4 completo: correccion visual contra PDFs reales, assets derivados locales, sin `x` interna ni botones de texto ajenos al diseno; release Tauri regenerado.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -196,6 +197,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - P8-W1 completo: modelo de estado secuencial, controles nuevos, timer efectivo de descanso y persistencia.
   - P8-W2 completo: UI de frames Figma implementada como CSS nativo local con smoke visual `300 x 400`.
   - P8-W3 completo: motion, smoke desktop, build release y smoke release.
+  - P8-W4 completo: fidelidad visual corregida contra los PDFs locales y release Tauri regenerado.
 
 ## 7. Exit Criteria
 

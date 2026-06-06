@@ -152,21 +152,21 @@ export const focusAudioByNominalLabel: Record<
     key: "focus-15",
     path: "resources/pomodoro-session-audios/15 minutes session.mp3",
     sourceUrl: "/pomodoro-session-audios/15 minutes session.mp3",
-    displayName: "15 minutes session.mp3",
+    displayName: "Lofi Desk Study Beat",
     role: "focus",
   },
   "30": {
     key: "focus-30",
     path: "resources/pomodoro-session-audios/30 minutes session.mp3",
     sourceUrl: "/pomodoro-session-audios/30 minutes session.mp3",
-    displayName: "30 minutes session.mp3",
+    displayName: "Lofi Desk Study Beat",
     role: "focus",
   },
   "45": {
     key: "focus-45",
     path: "resources/pomodoro-session-audios/45 minutes session.mp3",
     sourceUrl: "/pomodoro-session-audios/45 minutes session.mp3",
-    displayName: "45 minutes session.mp3",
+    displayName: "Lofi Desk Study Beat",
     role: "focus",
   },
 };
@@ -175,7 +175,7 @@ export const breakAudio: LocalAudioAsset = {
   key: "break-5",
   path: "resources/pomodoro-session-audios/5 minutes rest session.mp3",
   sourceUrl: "/pomodoro-session-audios/5 minutes rest session.mp3",
-  displayName: "5 minutes rest session.mp3",
+  displayName: "Tea Time Lofi",
   role: "break",
 };
 
@@ -183,7 +183,7 @@ export const interludeAudio: LocalAudioAsset = {
   key: "interlude",
   path: "resources/pomodoro-session-audios/interlude session.mp3",
   sourceUrl: "/pomodoro-session-audios/interlude session.mp3",
-  displayName: "interlude session.mp3",
+  displayName: "Transition",
   role: "transition",
 };
 
