@@ -28,6 +28,11 @@ import { createSessionFlowRailPlans } from "./sessionPlans";
 import { usePersistedSessionLog } from "./usePersistedSessionLog";
 import { useSessionTimer } from "./useSessionTimer";
 
+const START_SCREEN_DURATION_MS = 2_000;
+const FOCUS_TRANSITION_DURATION_MS = 3_000;
+const BREAK_TRANSITION_DURATION_MS = 120;
+const COMPLETED_SCREEN_DURATION_MS = 3_000;
+
 export function SessionFlow() {
   const [sessionState, dispatch] = useReducer(
     sessionReducer,
@@ -36,7 +41,6 @@ export function SessionFlow() {
   const startFocusRequestIdRef = useRef(0);
   const sessionStateRef = useRef(sessionState);
   const closeInProgressRef = useRef(false);
-  const autoTransitionKeyRef = useRef<string | null>(null);
   const timerSnapshot = useSessionTimer(sessionState);
   const sessionAudio = useSessionAudio(sessionState);
   const { completedFocusToday, persistResultFromState } =
@@ -60,14 +64,7 @@ export function SessionFlow() {
         { status: "focus" | "break" }
       >,
     ) => {
-      void sessionAudio.stopWithFadeOut().then((stoppedCurrentTrack) => {
-        if (
-          stoppedCurrentTrack &&
-          shouldPlayInterludeAfterComplete(activeSessionState)
-        ) {
-          sessionAudio.play(interludeAudio, "Failed to play transition audio.");
-        }
-      });
+      void sessionAudio.stopWithFadeOut();
 
       dispatchSessionEvent({
         type:
@@ -77,7 +74,7 @@ export function SessionFlow() {
         timestampIso: createTimestampIso(),
       });
     },
-    [dispatchSessionEvent, sessionAudio.play, sessionAudio.stopWithFadeOut],
+    [dispatchSessionEvent, sessionAudio.stopWithFadeOut],
   );
   const finalizeCurrentSession = useCallback(() => {
     void sessionAudio.stopWithFadeOut();
@@ -121,7 +118,13 @@ export function SessionFlow() {
   }, [sessionState]);
 
   useEffect(() => {
-    dispatchSessionEvent({ type: "APP_STARTED" });
+    const timeoutId = window.setTimeout(() => {
+      dispatchSessionEvent({ type: "APP_STARTED" });
+    }, START_SCREEN_DURATION_MS);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
   }, [dispatchSessionEvent]);
 
   useEffect(() => {
@@ -177,22 +180,36 @@ export function SessionFlow() {
       return;
     }
 
-    const autoTransitionKey = createAutoTransitionKey(sessionState);
-    if (autoTransitionKeyRef.current === autoTransitionKey) {
+    const timeoutId = window.setTimeout(() => {
+      sessionAudio.play(
+        sessionState.next.audio,
+        "Failed to play active session audio.",
+        { fadeIn: true },
+      );
+      dispatchSessionEvent({
+        type: "TRANSITION_DONE",
+        timestampIso: createTimestampIso(),
+      });
+    }, getAutoTransitionDelayMs(sessionState));
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [dispatchSessionEvent, sessionAudio.play, sessionState]);
+
+  useEffect(() => {
+    if (sessionState.status !== "completed") {
       return;
     }
 
-    autoTransitionKeyRef.current = autoTransitionKey;
-    sessionAudio.play(
-      sessionState.next.audio,
-      "Failed to play active session audio.",
-      { fadeIn: true },
-    );
-    dispatchSessionEvent({
-      type: "TRANSITION_DONE",
-      timestampIso: createTimestampIso(),
-    });
-  }, [dispatchSessionEvent, sessionAudio.play, sessionState]);
+    const timeoutId = window.setTimeout(() => {
+      dispatchSessionEvent({ type: "COMPLETED_SCREEN_DONE" });
+    }, COMPLETED_SCREEN_DURATION_MS);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [dispatchSessionEvent, sessionState]);
 
   const showFinalizeSession =
     sessionState.status !== "starting" && sessionState.status !== "exit";
@@ -293,20 +310,6 @@ export function SessionFlow() {
       >
         <FigmaHero variant={transitionCopy.heroVariant} />
         <FigmaPill>{transitionCopy.body}</FigmaPill>
-        <TransitionDurationRail
-          activeLabel={transitionCopy.activeLabel}
-          onStart={() => {
-            sessionAudio.play(
-              sessionState.next.audio,
-              "Failed to play active session audio.",
-              { fadeIn: true },
-            );
-            dispatchSessionEvent({
-              type: "TRANSITION_DONE",
-              timestampIso: createTimestampIso(),
-            });
-          }}
-        />
       </SessionPanel>
     );
   }
@@ -359,7 +362,7 @@ export function SessionFlow() {
         frameKind="frame-goodbye"
       >
         <FigmaHero variant="start" />
-        <FigmaPill>GoodBye 🔍</FigmaPill>
+        <FigmaPill>GoodBye 🎐</FigmaPill>
       </SessionPanel>
     );
   }
@@ -476,74 +479,70 @@ function FigmaControlRow({
   return (
     <div className="figma-control-row" aria-label="Session controls">
       <button
-        className="figma-icon-button"
+        className="figma-icon-button has-asset"
         type="button"
         aria-label="Back"
         title="Back"
         onClick={onBack}
       >
-        ↶
+        <FigmaControlIcon name="back" />
       </button>
       <button
-        className="figma-icon-button primary"
+        className="figma-icon-button primary has-asset"
         type="button"
         aria-label={isPaused ? "Resume" : "Pause"}
         title={isPaused ? "Resume" : "Pause"}
         onClick={onPlayPause}
       >
-        ▶
+        <FigmaControlIcon name={isPaused ? "pause" : "play"} />
       </button>
       {showNext ? (
         <button
-          className="figma-icon-button"
+          className="figma-icon-button next"
           type="button"
           aria-label="Next"
           title="Next"
           onClick={onNext}
         >
-          ⏭
+          <span className="figma-next-glyph" aria-hidden="true">›</span>
         </button>
       ) : (
         <button
-          className="figma-icon-button"
+          className="figma-icon-button has-asset"
           type="button"
           aria-label="Stop"
           title="Stop"
           onClick={onStop}
         >
-          ■
+          <FigmaControlIcon name="stop" />
         </button>
       )}
     </div>
   );
 }
 
-function TransitionDurationRail({
-  activeLabel,
-  onStart,
+type FigmaControlIconName = "back" | "play" | "pause" | "stop";
+
+const figmaControlIconSourceByName: Record<FigmaControlIconName, string> = {
+  back: "/figma-assets/icon-back.png",
+  play: "/figma-assets/icon-play.png",
+  pause: "/figma-assets/icon-pause.png",
+  stop: "/figma-assets/icon-stop.png",
+};
+
+function FigmaControlIcon({
+  name,
 }: {
-  readonly activeLabel: FocusNominalLabel;
-  readonly onStart: () => void;
+  readonly name: FigmaControlIconName;
 }) {
   return (
-    <div className="transition-duration-rail" aria-label="Next focus duration">
-      {getFocusDurationOptions().map((label) => {
-        const isActive = label === activeLabel;
-
-        return (
-          <button
-            className={`transition-duration-button${isActive ? " active" : ""}`}
-            key={label}
-            type="button"
-            aria-label={isActive ? `Start ${label} minutes` : `${label} minutes`}
-            disabled={!isActive}
-            onClick={onStart}
-          >
-            {label}'
-          </button>
-        );
-      })}
-    </div>
+    <img
+      className="figma-control-icon"
+      src={figmaControlIconSourceByName[name]}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
   );
 }
 
@@ -630,12 +629,6 @@ function SessionPanel({
   );
 }
 
-function shouldPlayInterludeAfterComplete(
-  sessionState: SessionState,
-): sessionState is Extract<SessionState, { status: "break" }> {
-  return sessionState.status === "break";
-}
-
 function getActiveFrameKind(
   sessionState: Extract<SessionState, { status: "focus" | "break" }>,
 ): string {
@@ -681,14 +674,12 @@ function getTransitionCopy(
 ): {
   readonly frameKind: string;
   readonly heroVariant: FigmaHeroVariant;
-  readonly activeLabel: FocusNominalLabel;
   readonly body: string;
 } {
   if (sessionState.next.kind === "break") {
     return {
       frameKind: "frame-rest-pending",
       heroVariant: "rest",
-      activeLabel: sessionState.railPosition,
       body: "Begin the reset frame when you are ready.",
     };
   }
@@ -697,7 +688,6 @@ function getTransitionCopy(
     return {
       frameKind: "frame-transition-one",
       heroVariant: "phone",
-      activeLabel: "30",
       body: "Enjoy your focus track ✨",
     };
   }
@@ -706,7 +696,6 @@ function getTransitionCopy(
     return {
       frameKind: "frame-transition-two",
       heroVariant: "phone",
-      activeLabel: "45",
       body: "Focus mode begins in 3... 2... 1",
     };
   }
@@ -714,7 +703,6 @@ function getTransitionCopy(
   return {
     frameKind: "frame-start-focus",
     heroVariant: getFocusHeroVariant(sessionState.next.nominalLabel),
-    activeLabel: sessionState.next.nominalLabel,
     body: `Focus: ${sessionState.next.nominalLabel} minutes`,
   };
 }
@@ -736,17 +724,12 @@ function shouldAutoStartTransition(
   );
 }
 
-function createAutoTransitionKey(
+function getAutoTransitionDelayMs(
   sessionState: Extract<SessionState, { status: "transition" }>,
-): string {
-  const resultKey = sessionState.latestResult?.id ?? "initial";
-
-  return [
-    sessionState.startedAtIso,
-    sessionState.next.kind,
-    sessionState.next.nominalLabel,
-    resultKey,
-  ].join(":");
+): number {
+  return sessionState.next.kind === "break"
+    ? BREAK_TRANSITION_DURATION_MS
+    : FOCUS_TRANSITION_DURATION_MS;
 }
 
 function createTimestampIso(): string {

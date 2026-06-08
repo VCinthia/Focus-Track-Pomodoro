@@ -1,20 +1,20 @@
 # Phase Plan P8 - Figma Guided Redesign Implementation
 
-Date: 2026-06-05
-Status: Done - PDF Fidelity Corrected
+Date: 2026-06-08
+Status: Done - Figma Flow Polished
 Phase: `P8`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source flow: `docs/figma-redesign-flow.md`
 
 ## 1. Goal
 
-Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo flujo secuencial de foco, manteniendo la app local-first, offline y fija en `300 x 400`.
+Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido de foco/descanso, manteniendo la app local-first, offline y fija en `300 x 400`.
 
 ## 2. Scope
 
 ### Included
 
-- Actualizar el modelo de sesion para soportar el rail secuencial `15 -> 30 -> 45`.
+- Actualizar el modelo de sesion para soportar el flujo Figma y el selector libre post-descanso de P8-W5.
 - Implementar la semantica diferenciada de `Finalize session`, `Stop`, back arrow y next.
 - Implementar la UI segun los frames de `resources/figma/`.
 - Agregar transiciones visuales armoniosas entre frames.
@@ -116,10 +116,36 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
   - `npm run tauri build`: passed and generated release exe, MSI and NSIS.
   - Release smoke opened and closed `src-tauri/target/release/widget-pomodoro.exe` with no residual process.
 
+- [x] R8.6 Pulir fidelidad visual y flujo post-descanso.
+  Files:
+  - `src/domain/session/`
+  - `src/features/session/`
+  - `src/App.css`
+  - `resources/figma-assets/`
+  - `docs/`
+  Acceptance:
+  - Start permanece visible aproximadamente 2 segundos.
+  - Las transiciones de foco no obligan a clickear una unica opcion activa.
+  - Despues de descanso, el selector muestra `15`, `30` y `45`.
+  - Frame 10 permanece aproximadamente 3 segundos y vuelve a selector.
+  - Goodbye muestra `GoodBye 🎐`.
+  Verification:
+  - `npm test`
+  - `npm run build`
+  - Browser smoke `300 x 400`
+  - `npm run tauri build`
+  Evidence:
+  - `npm test`: passed, 12 test files and 54 tests.
+  - `npm run build`: passed.
+  - Browser timing smoke confirmed start through approximately 1.5 seconds and selector after approximately 2.3 seconds.
+  - Visual smoke at `300 x 400` covered selector, focus 15, rest, selector post-rest, focus 45, completed, selector post-completed and finalize-to-goodbye with no overflow.
+  - Play/pause icon smoke confirmed `icon-play.png -> icon-pause.png -> icon-play.png` with accessible labels preserved.
+  - `npm run tauri build`: passed and regenerated release exe, MSI and NSIS.
+
 ## 5. Exit Criteria
 
 - El flujo Figma documentado esta implementado.
-- El usuario puede iniciar en `15`, `30` o `45` y avanzar hacia `45`.
+- El usuario puede iniciar en `15`, `30` o `45`; `15` y `30` vuelven al selector despues de descanso y `45` vuelve al selector despues de completed.
 - `Finalize session`, `Stop`, back arrow y next cumplen la semantica documentada.
 - El descanso mantiene copy nominal y timer efectivo de `00:00` a `05:51`.
 - La UI respeta los frames locales de Figma y la ventana fija.
@@ -132,3 +158,4 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y en el nuevo fluj
 - `docs/plans/waves/pomodoro-p8-w2-figma-frame-ui-wave.md`
 - `docs/plans/waves/pomodoro-p8-w3-motion-release-smoke-wave.md`
 - `docs/plans/waves/pomodoro-p8-w4-pdf-faithful-ui-fix-wave.md`
+- `docs/plans/waves/pomodoro-p8-w5-figma-flow-polish-wave.md`

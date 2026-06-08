@@ -1,7 +1,7 @@
 # Figma Redesign Flow - Widget Pomodoro
 
-Date: 2026-06-05
-Status: Implemented And PDF-Corrected
+Date: 2026-06-08
+Status: Implemented, PDF-Corrected And Flow-Polished
 
 ## 1. Source Frames
 
@@ -22,17 +22,28 @@ Each file is a one-page `300 x 400` frame export.
 | 10 | `resources/figma/10- Session completed.pdf` | Final completion screen after the 45 minute focus session. |
 | 11 | `resources/figma/11- Exit when finalize session.pdf` | Exit/goodbye screen after `Finalize session`. |
 
+Additional graphic-piece sources available for asset extraction:
+
+- `resources/figma/piezas graficas.docx`
+- `resources/figma/piezas graficas.pdf`
+
+P8-W5 analysis:
+
+- The DOCX exposes discrete PNG pieces under `word/media/`, including hero images, circular controls, time buttons and message strips.
+- The PDF is useful for visual review, but less convenient for deterministic extraction because its images are grouped by page.
+- Future Figma handoff should prefer individual exported PNG/SVG assets with stable semantic names.
+
 ## 2. Sequential Flow
 
-Frame 2 is the only time selection screen. The selected start point defines the rest of the sequence:
+Frame 2 is the only time selection screen. P8-W5 supersedes the earlier forced post-rest rail with a free selector after every rest:
 
 | Selection | Required sequence |
 | --- | --- |
-| `15` | Frame 3 -> frame 4 -> frame 5 -> frame 6 -> frame 7 -> frame 8 -> frame 9 -> frame 10 |
-| `30` | Frame 6 -> frame 7 -> frame 8 -> frame 9 -> frame 10 |
-| `45` | Frame 9 -> frame 10 |
+| `15` | Frame 3 -> frame 4 -> frame 2 |
+| `30` | Frame 6 -> frame 7 -> frame 2 |
+| `45` | Frame 9 -> frame 10 -> approximately 3 seconds -> frame 2 |
 
-Frame 1 precedes frame 2 during app startup. Frame 11 is reached only by `Finalize session`.
+Frame 1 precedes frame 2 during app startup and remains visible for approximately 2 seconds. Frame 11 is reached only by `Finalize session`.
 
 ```mermaid
 flowchart TD
@@ -41,12 +52,11 @@ flowchart TD
     Selector -->|30| Focus30["Frame 6: 30 minutes"]
     Selector -->|45| Focus45["Frame 9: 45 minutes"]
     Focus15 --> RestAfter15["Frame 4: 5 minutes rest"]
-    RestAfter15 --> Transition1["Frame 5: Transition 1"]
-    Transition1 --> Focus30
+    RestAfter15 --> Selector
     Focus30 --> RestAfter30["Frame 7: 5 minutes rest"]
-    RestAfter30 --> Transition2["Frame 8: Transition 2"]
-    Transition2 --> Focus45
+    RestAfter30 --> Selector
     Focus45 --> Completed["Frame 10: Session completed"]
+    Completed -->|after approximately 3 seconds| Selector
     Focus15 -->|Finalize session| Goodbye["Frame 11: Goodbye"]
     Focus30 -->|Finalize session| Goodbye
     Focus45 -->|Finalize session| Goodbye
@@ -59,7 +69,7 @@ flowchart TD
 - `Finalize session`: completes the current in-progress session regardless of elapsed time, fades out audio, and exits through frame 11.
 - `Stop`: completes the current in-progress session and returns to frame 2 so the user can select a new time.
 - Back arrow: discards the current in-progress session and returns to frame 2 without counting minutes and without persisting the discarded elapsed time.
-- Next button: advances to the next focus duration in the sequence and avoids leaving the user parked in the 5 minute rest frame.
+- Next button: skips the current rest and returns to the complete selector, avoiding a forced single-option transition.
 - Frame 2 time buttons remain fully selectable. Selecting `15`, `30`, or `45` starts the sequence at that selected focus duration.
 - The rest heading text remains `Relax: 5 minutes`. The timer still uses the effective rest audio duration and should count from `00:00` to `05:51`.
 
@@ -73,6 +83,7 @@ The implementation should use a restrained route transition between frames:
 - Timer/audio continuity: audio fade-in/fade-out remains the existing approximately 2 second audio behavior and should not be tied to the shorter visual route transition.
 - Reduced motion: honor `prefers-reduced-motion` by switching frame transitions to an immediate opacity change or disabling movement.
 - Desktop constraint: transitions must stay within the fixed `300 x 400` Tauri window and must not expose overflow.
+- P8-W5 timing: app start holds frame 1 for approximately 2 seconds; focus transition screens hold for approximately 3 seconds before the selected focus begins; frame 10 holds for approximately 3 seconds before returning to frame 2.
 
 ## 5. Conflicts And Decisions
 
@@ -81,7 +92,7 @@ The implementation should use a restrained route transition between frames:
 - The same PDF is used for frame 4 and frame 7. Implementation must preserve route context internally even when the visual frame is reused.
 - `Finalize session` and `Stop` both complete the current session, but they have different navigation outcomes: frame 11 for exit, frame 2 for another selection.
 - The back arrow is not equivalent to `Stop`. It discards the current in-progress session and should not create a completed or interrupted log entry.
-- Frame 10 is the final completion frame for the focus rail after `45`, not the completion target for every individual `15` or `30` focus.
+- Frame 10 is the completion frame after `45`; P8-W5 then redirects back to frame 2 after approximately 3 seconds.
 
 ### Confirmed Product Decisions
 
@@ -89,6 +100,7 @@ The implementation should use a restrained route transition between frames:
 - After reaching frame 11, the app closes through the `x` in the native app frame.
 - `Finalize session` completes the current session and counts it for persistence and `Focus today`.
 - Rest copy remains nominal (`Relax: 5 minutes`), but the timer follows the effective audio duration and displays `00:00` through `05:51`.
+- After rest completion or skip, the app returns to the complete selector with `15`, `30` and `45` all available.
 
 ## 6. Implementation Boundary
 
@@ -102,3 +114,4 @@ Implementation status as of P8-W3:
 - Chrome CDP smoke on 2026-06-05 covered selector, focus 15, rest after 15, focus 30, rest after 30, focus 45 and goodbye at `300 x 400` without overflow.
 - Tauri dev smoke, release build and release smoke passed on 2026-06-05 from the documented Build Tools environment.
 - P8-W4 corrected the visual layer to use runtime artwork crops derived from the PDFs and removed non-Figma internal controls such as the app-rendered `x` and visible text action buttons.
+- P8-W5 uses `piezas graficas.docx` as the preferred source for discrete icon and hero pieces, returns to the selector after rest, delays the start and completed frames, and changes goodbye copy to `GoodBye 🎐`.

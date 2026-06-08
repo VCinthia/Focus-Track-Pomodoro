@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
-Date: 2026-06-05
-Status: MVP Finalized - Figma Redesign Implemented
+Date: 2026-06-08
+Status: MVP Finalized - Figma Flow Polished
 
 Source artifacts:
 
@@ -24,26 +24,26 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - The in-widget minimize button was removed; the native app frame covers minimize.
 - The visible active-session action is `Finalize session` and finalizes only the current session.
 - Native frame close finalizes any active session, fades out audio, and exits the process without residual `widget-pomodoro`.
-- `npm test` passes with 12 test files and 52 tests.
+- `npm test` passes with 12 test files and 54 tests.
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
-- Post-MVP implementation is complete in P8. P8-W1 implements the sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, and P8-W3 verifies accessible motion, desktop smoke and release build.
+- Post-MVP implementation is complete in P8. P8-W1 implements the initial sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, P8-W3 verifies accessible motion, desktop smoke and release build, P8-W4 corrects PDF fidelity, and P8-W5 polishes post-rest selector flow and graphic-piece assets.
 - External distribution still requires CSP hardening and code signing review.
 
 ## Post-MVP Figma Flow
 
-The Figma redesign introduces a guided sequence:
+The Figma redesign introduces a guided sequence, polished in P8-W5 to return control to the complete selector after rest:
 
-- Selecting `15` moves through `15 -> rest -> 30 -> rest -> 45 -> completed`.
-- Selecting `30` starts at `30` and then moves through `rest -> 45 -> completed`.
-- Selecting `45` starts at `45` and then moves directly to `completed`.
+- Selecting `15` moves through `15 -> rest -> selector`.
+- Selecting `30` moves through `30 -> rest -> selector`.
+- Selecting `45` moves through `45 -> completed -> selector`.
 - `Finalize session` exits through the goodbye frame.
 - `Finalize session` completes and counts the current session.
 - `Stop` completes the current session and returns to the time selector.
 - Back arrow discards the active session and returns to the selector without counting elapsed time.
-- Next advances toward the next focus duration and avoids staying in rest.
+- Next skips the current rest and returns to the complete selector.
 - Rest keeps the `Relax: 5 minutes` copy while its timer runs from `00:00` to `05:51`.
 
 The detailed frame map and confirmed product decisions live in `docs/figma-redesign-flow.md`.
@@ -62,7 +62,7 @@ Las herramientas de productividad suelen exigir configuracion, cuentas o metrica
 - Mantener interfaz compacta, visual y calma.
 - Reproducir audio local real para foco y descanso.
 - Usar duracion real del audio local como duracion efectiva.
-- Guiar el flujo posterior: MVP actual conserva descanso nominal para 15/30 y retorno al selector para 45; P8 lo reemplaza por el rail secuencial Figma.
+- Guiar el flujo posterior: P8-W5 conserva descanso nominal para 15/30, vuelve al selector completo despues de descanso y usa completed temporal para 45.
 - Registrar sesiones localmente para derivar contador diario.
 - Mantener el MVP local-first con Tauri, assets locales, sin contenido remoto y con security baseline.
 
@@ -91,14 +91,14 @@ Las herramientas de productividad suelen exigir configuracion, cuentas o metrica
 - Transiciones breves.
 - Temporizador con transcurrido, restante y barra de progreso.
 - Play/pause reversible.
-- Descanso nominal despues de 15/30 en MVP; descanso reutilizable dentro del rail en P8.
-- Saltear descanso en MVP; `Next` para avanzar al siguiente foco en P8.
+- Descanso nominal despues de 15/30 y selector completo despues de completar o saltear descanso.
+- `Next` saltea descanso y vuelve al selector completo.
 - Finalizar/cancelar sesion activa.
 - Minimizar sin pausar.
 - Cerrar/concluir app.
 - Registro local y contador diario derivado.
 - Assets visuales y audios locales.
-- Footer `CinthiaRV - 2026`.
+- Footer `Cinthia Vota 2026`.
 - Ventana final fija `300 x 400 px`, no redimensionable.
 
 ## Scope Excluded
@@ -143,14 +143,14 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 
 1. Frame 1 muestra start/loading y avanza a frame 2.
 2. Frame 2 permite seleccionar `15`, `30` o `45`.
-3. Seleccionar `15` ejecuta `15 -> rest -> transition -> 30 -> rest -> transition -> 45 -> completed`.
-4. Seleccionar `30` ejecuta `30 -> rest -> transition -> 45 -> completed`.
-5. Seleccionar `45` ejecuta `45 -> completed`.
+3. Seleccionar `15` ejecuta `15 -> rest -> selector`.
+4. Seleccionar `30` ejecuta `30 -> rest -> selector`.
+5. Seleccionar `45` ejecuta `45 -> completed -> selector`.
 6. Frame 4 y frame 7 reutilizan el mismo PDF de descanso pero conservan contexto distinto.
 7. `Finalize session` completa, cuenta y navega a frame 11 goodbye.
 8. `Stop` completa la sesion actual y vuelve al selector frame 2.
 9. Back arrow descarta la sesion activa, vuelve al selector y no cuenta elapsed descartado.
-10. Next avanza hacia el siguiente foco y evita permanecer en descanso.
+10. Next saltea el descanso actual y vuelve al selector completo.
 11. El descanso conserva copy `Relax: 5 minutes` y timer efectivo de `00:00` a `05:51`.
 12. Las transiciones visuales son armoniosas, cortas y respetan `prefers-reduced-motion`.
 
@@ -167,7 +167,7 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 ## Success Criteria
 
 - Flujo MVP `open -> select -> focus -> complete -> break/select -> repeat/exit` funciona.
-- Flujo P8 `open -> select -> selected rail -> 45 -> completed/goodbye` funciona.
+- Flujo P8 `open -> select -> focus/rest/select` y `45 -> completed -> select` funciona.
 - Contador diario se deriva de registros, no de contador aislado.
 - Audio visible coincide con pista reproducida.
 - Duracion efectiva viene del audio local.

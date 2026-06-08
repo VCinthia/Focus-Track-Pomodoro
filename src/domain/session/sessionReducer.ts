@@ -56,6 +56,9 @@ export function sessionReducer(
     case "BREAK_COMPLETED":
       return completeBreak(state, event.timestampIso);
 
+    case "COMPLETED_SCREEN_DONE":
+      return completeCompletedScreen(state);
+
     case "NEXT":
       return advanceNext(state, event.timestampIso);
 
@@ -162,12 +165,8 @@ function completeBreak(
   );
 
   return {
-    status: "transition",
-    next: createNextFocusPlan(state),
-    startedAtIso: endedAtIso,
-    latestResult: result,
-    railPosition: nextRailPosition(state.railPosition),
-    railPlans: state.railPlans,
+    status: "select",
+    lastResult: result,
   };
 }
 
@@ -185,12 +184,8 @@ function advanceNext(
     );
 
     return {
-      status: "transition",
-      next: createNextFocusPlan(state),
-      startedAtIso: endedAtIso,
-      latestResult: result,
-      railPosition: nextRailPosition(state.railPosition),
-      railPlans: state.railPlans,
+      status: "select",
+      lastResult: result,
     };
   }
 
@@ -210,6 +205,17 @@ function advanceNext(
   }
 
   return state;
+}
+
+function completeCompletedScreen(state: SessionState): SessionState {
+  if (state.status !== "completed") {
+    return state;
+  }
+
+  return {
+    status: "select",
+    lastResult: state.result,
+  };
 }
 
 function stopSession(
@@ -399,15 +405,6 @@ function nextRailPosition(
   railPosition: Exclude<FocusRailPosition, "45">,
 ): Exclude<FocusRailPosition, "15"> {
   return railPosition === "15" ? "30" : "45";
-}
-
-function createNextFocusPlan(
-  state: ActiveBreakSessionState,
-): ActiveFocusSessionState["plan"] {
-  return createNextFocusPlanFromRailPosition(
-    state.railPosition,
-    state.railPlans,
-  );
 }
 
 function createNextFocusPlanFromRailPosition(

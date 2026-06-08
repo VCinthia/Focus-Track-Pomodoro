@@ -51,7 +51,7 @@ describe("sessionReducer", () => {
     });
   });
 
-  it("runs the normal P8 route from 15 through both rests and completes after 45", () => {
+  it("returns to the complete selector after a 15 minute focus and rest", () => {
     const focus15 = startFocus("15");
     const restAfter15Transition = sessionReducer(focus15, {
       type: "FOCUS_COMPLETED",
@@ -93,26 +93,26 @@ describe("sessionReducer", () => {
       railPosition: "15",
     });
 
-    const focus30Transition = sessionReducer(restAfter15, {
+    const selector = sessionReducer(restAfter15, {
       type: "BREAK_COMPLETED",
     });
 
-    expect(focus30Transition).toMatchObject({
-      status: "transition",
-      next: {
-        kind: "focus",
-        nominalLabel: "30",
-        plannedDuration: durationFromAudio(1_806_543),
-      },
-      latestResult: {
+    expect(selector).toMatchObject({
+      status: "select",
+      lastResult: {
         kind: "break",
         nominalLabel: "5",
         outcome: "completed",
         countsAsCompleted: false,
       },
-      railPosition: "30",
     });
+  });
 
+  it("lets the user freely choose 30 after returning from a rest", () => {
+    const focus30Transition = sessionReducer(
+      { status: "select" },
+      { type: "START_FOCUS", plan: railPlans["30"], railPlans },
+    );
     const focus30 = sessionReducer(focus30Transition, {
       type: "TRANSITION_DONE",
     });
@@ -131,41 +131,28 @@ describe("sessionReducer", () => {
       railPosition: "30",
     });
 
-    const focus45Transition = sessionReducer(restAfter30, {
+    const selector = sessionReducer(restAfter30, {
       type: "BREAK_COMPLETED",
     });
-    const focus45 = sessionReducer(focus45Transition, {
-      type: "TRANSITION_DONE",
-    });
-    const completed = sessionReducer(focus45, { type: "FOCUS_COMPLETED" });
 
-    expect(focus45).toMatchObject({
-      status: "focus",
-      plan: {
-        nominalLabel: "45",
-        plannedDuration: durationFromAudio(2_712_345),
-      },
-      railPosition: "45",
-    });
-    expect(completed).toMatchObject({
-      status: "completed",
-      result: {
-        kind: "focus",
-        nominalLabel: "45",
+    expect(selector).toMatchObject({
+      status: "select",
+      lastResult: {
+        kind: "break",
+        nominalLabel: "5",
         outcome: "completed",
-        countsAsCompleted: true,
+        countsAsCompleted: false,
       },
-      railPosition: "45",
     });
   });
 
-  it("starts the P8 route at 30 and advances to 45 after one contextual rest", () => {
+  it("starts the P8 route at 30 and returns to selector after its rest", () => {
     const focus30 = startFocus("30");
     const restTransition = sessionReducer(focus30, {
       type: "FOCUS_COMPLETED",
     });
     const rest = sessionReducer(restTransition, { type: "TRANSITION_DONE" });
-    const focus45Transition = sessionReducer(rest, {
+    const selector = sessionReducer(rest, {
       type: "BREAK_COMPLETED",
     });
 
@@ -176,13 +163,14 @@ describe("sessionReducer", () => {
       },
       railPosition: "30",
     });
-    expect(focus45Transition).toMatchObject({
-      status: "transition",
-      next: {
-        kind: "focus",
-        nominalLabel: "45",
+    expect(selector).toMatchObject({
+      status: "select",
+      lastResult: {
+        kind: "break",
+        nominalLabel: "5",
+        outcome: "completed",
+        countsAsCompleted: false,
       },
-      railPosition: "45",
     });
   });
 
@@ -200,6 +188,25 @@ describe("sessionReducer", () => {
         countsAsCompleted: true,
       },
       railPosition: "45",
+    });
+  });
+
+  it("returns to selector after the 45 completed screen finishes", () => {
+    const focus45 = startFocus("45");
+    const completed = sessionReducer(focus45, { type: "FOCUS_COMPLETED" });
+
+    const selector = sessionReducer(completed, {
+      type: "COMPLETED_SCREEN_DONE",
+    });
+
+    expect(selector).toMatchObject({
+      status: "select",
+      lastResult: {
+        kind: "focus",
+        nominalLabel: "45",
+        outcome: "completed",
+        countsAsCompleted: true,
+      },
     });
   });
 
@@ -252,7 +259,7 @@ describe("sessionReducer", () => {
     expect(next).toEqual({ status: "select" });
   });
 
-  it("next advances from rest to the next focus transition without parking in rest", () => {
+  it("next skips rest and returns to the complete selector", () => {
     const focus = startFocus("15");
     const restTransition = sessionReducer(focus, { type: "FOCUS_COMPLETED" });
     const rest = sessionReducer(restTransition, { type: "TRANSITION_DONE" });
@@ -263,17 +270,12 @@ describe("sessionReducer", () => {
     });
 
     expect(next).toMatchObject({
-      status: "transition",
-      next: {
-        kind: "focus",
-        nominalLabel: "30",
-      },
-      latestResult: {
+      status: "select",
+      lastResult: {
         kind: "break",
         outcome: "skipped",
         countsAsCompleted: false,
       },
-      railPosition: "30",
     });
   });
 

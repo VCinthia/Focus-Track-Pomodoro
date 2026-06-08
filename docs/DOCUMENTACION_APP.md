@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado y corregido contra PDFs al 2026-06-05:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs y pulido en flujo al 2026-06-08:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
@@ -14,7 +14,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado y corregid
 - El cierre desde el marco nativo finaliza la sesion activa, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
-- Tests automatizados actuales pasan: 12 archivos, 52 tests.
+- Tests automatizados actuales pasan: 12 archivos, 54 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
@@ -23,6 +23,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado y corregid
 - P8-W2 implementa la UI runtime como frames React/CSS locales basados en el mapa Figma.
 - P8-W3 implementa motion accesible, smoke desktop y release final del redisenio.
 - P8-W4 corrige fidelidad visual: usa assets locales derivados de PDFs Figma, quita la `x` interna y reemplaza botones de texto por iconos circulares.
+- P8-W5 pule fidelidad y flujo: start visible aproximadamente 2 segundos, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de piezas graficas y goodbye usa `GoodBye 🎐`.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
@@ -52,15 +53,15 @@ La primera version debe cubrir:
 
 ## Redisenio Figma Post-MVP
 
-El nuevo diseno propone un rail secuencial:
+El nuevo diseno propuso inicialmente un rail secuencial. P8-W5 lo ajusta para devolver control libre al selector despues de cada descanso:
 
-- Si se selecciona `15`, el flujo avanza por `15`, descanso, `30`, descanso, `45` y completado.
-- Si se selecciona `30`, el flujo avanza por `30`, descanso, `45` y completado.
-- Si se selecciona `45`, el flujo avanza por `45` y completado.
+- Si se selecciona `15`, el flujo avanza por `15`, descanso y vuelve al selector completo.
+- Si se selecciona `30`, el flujo avanza por `30`, descanso y vuelve al selector completo.
+- Si se selecciona `45`, el flujo avanza por `45`, muestra completado aproximadamente 3 segundos y vuelve al selector completo.
 - `Finalize session` completa la sesion actual y sale por el frame 11.
 - `Stop` completa la sesion actual y vuelve al selector frame 2.
 - La flecha atras descarta la sesion en curso y vuelve al selector sin contar minutos.
-- `Next` avanza hacia el siguiente foco y evita permanecer en descanso.
+- `Next` saltea el descanso actual y vuelve al selector completo.
 
 Fuente de frames: `docs/figma-redesign-flow.md`.
 
@@ -71,6 +72,7 @@ Estado actual P8:
 - Las transiciones entre frames usan motion CSS local de `260ms` y se desactivan bajo `prefers-reduced-motion: reduce`.
 - El smoke final P8-W3 valido el rail `15 -> 30 -> 45`, Tauri dev, build release y cierre sin procesos residuales.
 - El fix P8-W4 valida selector y foco 15 contra los PDFs reales en viewport `300 x 400`, sin controles internos ajenos al diseno, y regenera el release Tauri.
+- P8-W5 reemplaza el rail post-descanso por selector libre, mantiene transiciones iniciales con interlude y usa `resources/figma/piezas graficas.docx` como fuente practica para iconos y recortes derivados.
 
 Fuera del alcance inicial:
 
@@ -115,7 +117,7 @@ Muestra `Starting . . .` y luego avanza automaticamente a `Inicio`.
 
 Comportamiento:
 
-- Se muestra durante unos segundos al abrir la app.
+- Se muestra aproximadamente 2 segundos al abrir la app.
 - No requiere interaccion.
 - Luego navega al selector de foco.
 
@@ -134,7 +136,7 @@ Comportamiento:
 - Al elegir `15'`, inicia transicion previa y luego foco nominal de 15 minutos.
 - Al elegir `30'`, entra en foco nominal de 30 minutos.
 - Al elegir `45'`, entra en foco nominal de 45 minutos.
-- En P8, la opcion elegida define desde que punto entra al rail secuencial documentado.
+- En P8-W5, cada opcion inicia su foco correspondiente desde el selector completo.
 
 ### Transiciones
 
@@ -146,7 +148,7 @@ Textos detectados:
 Comportamiento:
 
 - Funcionan como preparacion o cuenta regresiva.
-- Son breves.
+- Duran lo suficiente para que el interlude se perciba antes de entrar al foco.
 - Luego navegan a la sesion de foco correspondiente.
 
 ### Focus 15
@@ -160,7 +162,7 @@ Comportamiento:
 - Temporizador inicia en `00:00`.
 - El restante se calcula desde la duracion real del audio local asociado a `15'`.
 - En MVP, al completar el audio local de 15 minutos navega a descanso nominal de 5 minutos.
-- En P8, despues del descanso y la transicion correspondiente, el rail continua hacia foco de 30 minutos.
+- En P8-W5, despues del descanso vuelve al selector completo con `15`, `30` y `45` disponibles.
 
 ### Focus 30
 
@@ -173,7 +175,7 @@ Comportamiento:
 - Temporizador inicia en `00:00`.
 - El restante se calcula desde la duracion real del audio local asociado a `30'`.
 - En MVP, al completar el audio local de 30 minutos navega a descanso nominal de 5 minutos.
-- En P8, despues del descanso y la transicion correspondiente, el rail continua hacia foco de 45 minutos.
+- En P8-W5, despues del descanso vuelve al selector completo con `15`, `30` y `45` disponibles.
 
 ### Focus 45
 
@@ -186,7 +188,7 @@ Comportamiento confirmado:
 - Temporizador inicia en `00:00`.
 - El restante se calcula desde la duracion real del audio local asociado a `45'`.
 - En MVP, al completar el audio local de 45 minutos vuelve a `Inicio`.
-- En P8, al completar el audio local de 45 minutos navega a frame 10 `Session completed`.
+- En P8-W5, al completar el audio local de 45 minutos navega a frame 10 `Session completed` y luego vuelve automaticamente al selector despues de aproximadamente 3 segundos.
 
 ### Descanso
 
@@ -200,7 +202,7 @@ Comportamiento:
 - Temporizador inicia en `00:00`.
 - El timer visible cuenta desde `00:00` hasta `05:51`, usando la duracion efectiva de `5 minutes rest session.mp3`.
 - En MVP, al completar o saltear el descanso vuelve a `Inicio`.
-- En P8, `Next` permite avanzar al siguiente foco y evita permanecer en descanso.
+- En P8-W5, completar el descanso o usar `Next` vuelve al selector completo.
 
 ### Session Completed
 
@@ -212,13 +214,13 @@ Uso P8:
 
 - Frame final despues de completar el foco de 45 minutos.
 - No es el destino final de cada foco individual de 15 o 30.
-- Desde este estado, el cierre normal queda en manos del marco nativo de la app.
+- Desde este estado, la app espera aproximadamente 3 segundos y vuelve al selector.
 
 ### Exit
 
 Texto detectado:
 
-- `GoodBye`
+- `GoodBye 🎐`
 
 Comportamiento:
 
@@ -251,7 +253,7 @@ flowchart TD
     Inicio -->|cerrar| Exit["Exit"]
 ```
 
-El redisenio P8 reemplaza este flujo por el rail secuencial definido en `docs/figma-redesign-flow.md`.
+El redisenio P8-W5 reemplaza el rail post-descanso por selector libre, segun `docs/figma-redesign-flow.md`.
 
 Flujo P8 Figma:
 
@@ -262,11 +264,9 @@ flowchart TD
     Inicio -->|elige 30| Focus30["Frame 6: Focus 30"]
     Inicio -->|elige 45| Focus45["Frame 9: Focus 45"]
     Focus15 -->|completa| RestA["Frame 4: Rest 5"]
-    RestA -->|Next o completa descanso| Transition1["Frame 5: Transition 1"]
-    Transition1 --> Focus30
+    RestA -->|Next o completa descanso| Inicio
     Focus30 -->|completa| RestB["Frame 7: Rest 5"]
-    RestB -->|Next o completa descanso| Transition2["Frame 8: Transition 2"]
-    Transition2 --> Focus45
+    RestB -->|Next o completa descanso| Inicio
     Focus45 -->|completa| Completed["Frame 10: Session completed"]
     Focus15 -->|Stop| Inicio
     Focus30 -->|Stop| Inicio
@@ -283,7 +283,7 @@ flowchart TD
     Focus45 -->|Finalize session| Goodbye
     RestA -->|Finalize session| Goodbye
     RestB -->|Finalize session| Goodbye
-    Completed -->|native close| Closed["App closed"]
+    Completed -->|aprox. 3 segundos| Inicio
     Goodbye -->|native x| Closed
 ```
 

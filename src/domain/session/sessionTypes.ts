@@ -138,6 +138,7 @@ export type SessionEvent =
   | { readonly type: "TICK" }
   | { readonly type: "FOCUS_COMPLETED"; readonly timestampIso?: string }
   | { readonly type: "BREAK_COMPLETED"; readonly timestampIso?: string }
+  | { readonly type: "COMPLETED_SCREEN_DONE" }
   | { readonly type: "NEXT"; readonly timestampIso?: string }
   | { readonly type: "STOP_SESSION"; readonly timestampIso?: string }
   | { readonly type: "DISCARD_SESSION"; readonly timestampIso?: string }

@@ -1,13 +1,15 @@
 # Engineering Readiness - Widget Pomodoro
 
-Date: 2026-06-05
-Status: P8 Done - PDF Fidelity Corrected
+Date: 2026-06-08
+Status: P8 Done - Figma Flow Polished
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3` y `P8-W4` estan cerradas con evidencia documental. `npm test`, `npm run build`, `cargo check`, smoke Tauri dev, smoke release y `npm run tauri build` pasan usando el entorno Build Tools documentado abajo. El redisenio Figma post-MVP queda implementado y verificado.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4` y `P8-W5` estan cerradas con evidencia documental. Para P8-W5 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y `npm run tauri build` usando el entorno Build Tools documentado abajo. El redisenio Figma post-MVP queda implementado y verificado.
 
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
+
+P8-W5 pule divergencias posteriores: frame start visible aproximadamente 2 segundos, transiciones de foco con tiempo perceptible para `interlude session.mp3`, descanso vuelve al selector completo, frame completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de `piezas graficas.docx` como assets derivados y goodbye usa `GoodBye 🎐`.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -69,12 +71,13 @@ El redisenio post-MVP queda documentado en:
 
 - Layout React/CSS compacto por frames Figma para seleccionar foco, transicionar, pausar, reanudar, completar, avanzar, detener, descartar y finalizar.
 - Contador visible `Focus today: N` derivado del registro local persistido.
-- Footer visible `CinthiaRV - 2026`.
+- Footer visible `Cinthia Vota 2026`.
 - Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
 - El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
 - P8-W2 implementa los frames como UI React/CSS nativa; los PDFs locales siguen como referencia canonica, no como runtime UI embebido.
 - P8-W3 implementa transiciones CSS locales de `260ms` entre frames y desactiva movimiento bajo `prefers-reduced-motion: reduce`.
 - P8-W4 agrega `resources/figma-assets/` con recortes de arte derivados de los PDFs y corrige controles visibles para alinearlos con Figma.
+- P8-W5 actualiza el footer a `Cinthia Vota 2026`, aumenta su legibilidad, redondea `Finalize session`, centra controles con iconos derivados del DOCX y mantiene el marco nativo Tauri.
 
 `src/domain/timer/` observado:
 
@@ -148,6 +151,17 @@ Los PDFs post-MVP estan presentes en `resources/figma/`:
 
 Todos los PDFs son de una pagina y `300 x 400`.
 
+Piezas graficas adicionales disponibles:
+
+- `resources/figma/piezas graficas.docx`
+- `resources/figma/piezas graficas.pdf`
+
+Decision P8-W5:
+
+- El DOCX es la fuente mas practica para extraer piezas discretas porque expone PNGs bajo `word/media/`.
+- El PDF sirve como revision visual, pero no como fuente primaria de extraccion por nombres estables.
+- Los nuevos runtime assets derivados se guardan en `resources/figma-assets/`; los archivos `piezas graficas.*` permanecen como referencias no trackeadas salvo decision explicita.
+
 Mapa canonico:
 
 - `docs/figma-redesign-flow.md`
@@ -192,6 +206,7 @@ npm run tauri dev
 - P8-W1 mantiene `Relax: 5 minutes` como copy y muestra el timer efectivo del descanso de `00:00` a `05:51`.
 - P8-W2 reemplazo el layout visual por frames React/CSS basados en el mapa Figma, con smoke visual `300 x 400`.
 - P8-W3 cerro motion final, smoke desktop Tauri, build release y smoke release.
+- P8-W5 cierra el polish de fidelidad/flujo antes de P9: selector libre post-descanso, completed auto-return, iconos de piezas graficas y analisis de marco nativo vs marco propio documentado.
 - PowerShell normal todavia requiere reparar PATH/SDK para compilar Tauri sin el entorno Build Tools documentado.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
 
@@ -258,6 +273,12 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 - P8-W4: `npm run build` pasa.
 - P8-W4: Browser smoke en `300 x 400` valida selector y foco 15 sin `x` interna, sin botones de texto visibles `Complete`, `Pause`, `Resume`, `Stop`, `Back` o `Next`, y sin overflow.
 - P8-W4: `npm run tauri build` pasa y regenera release exe, MSI y NSIS.
+- P8-W5: `npm test` pasa; 12 archivos de test, 54 tests.
+- P8-W5: `npm run build` pasa.
+- P8-W5: Browser smoke confirma start visible hasta aproximadamente 1.5s y selector despues de aproximadamente 2.3s.
+- P8-W5: smoke visual acelerado en `300 x 400` cubre selector, foco 15, descanso, retorno a selector completo, foco 45, completed, retorno a selector y finalize hacia `GoodBye 🎐`; no detecta overflow.
+- P8-W5: Browser smoke confirma icono primario `icon-play.png -> icon-pause.png -> icon-play.png` al pausar y reanudar, con labels accesibles `Pause` y `Resume`.
+- P8-W5: `npm run tauri build` pasa y regenera release exe, MSI y NSIS.
 - P8-W2: UI por frames React/CSS implementada para selector, foco 15/30/45, descanso reutilizable, transiciones, completed y goodbye.
 - P8-W2: `npm run build` pasa.
 - P8-W2: Playwright/Chrome smoke visual en viewport `300 x 400` cubre selector, foco 15, descanso, transition 1 y goodbye; no detecta overflow de `document`, `body` ni elementos.

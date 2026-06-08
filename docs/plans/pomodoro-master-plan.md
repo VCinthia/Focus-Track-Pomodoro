@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
-Date: 2026-06-05
-Status: Done - PDF Fidelity Corrected
+Date: 2026-06-08
+Status: Done - Figma Flow Polished
 Owner: `CinthiaRV`
 
 Source docs:
@@ -65,6 +65,7 @@ P8 queda cerrado con el redisenio Figma implementado:
 - P8-W2 completo: UI React/CSS por frames Figma, descanso reutilizable y smoke visual `300 x 400`.
 - P8-W3 completo: motion accesible, smoke desktop, build release y smoke release.
 - P8-W4 completo: correccion visual contra PDFs reales, assets derivados locales, sin `x` interna ni botones de texto ajenos al diseno; release Tauri regenerado.
+- P8-W5 completo: start visible aproximadamente 2 segundos, foco inicial con interlude no forzado por boton unico, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, piezas graficas documentadas y assets derivados actualizados.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -198,6 +199,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - P8-W2 completo: UI de frames Figma implementada como CSS nativo local con smoke visual `300 x 400`.
   - P8-W3 completo: motion, smoke desktop, build release y smoke release.
   - P8-W4 completo: fidelidad visual corregida contra los PDFs locales y release Tauri regenerado.
+  - P8-W5 completo: fidelidad/flujo pulidos con piezas graficas, selector libre post-descanso y completed auto-return.
 
 ## 7. Exit Criteria
 
@@ -206,7 +208,7 @@ El programa termina solo cuando:
 - MVP cumple PRD.
 - App inicia, corre, pausa, completa, descansa, registra y cierra correctamente.
 - En MVP actual, 15/30 completados abren descanso y 45 vuelve al selector.
-- En P8 post-MVP, seleccionar 15/30/45 inicia el rail secuencial documentado y termina en frame 10.
+- En P8 post-MVP, seleccionar `15` o `30` lleva a descanso y vuelve al selector completo; seleccionar `45` muestra frame 10 y vuelve al selector despues de aproximadamente 3 segundos.
 - Duracion efectiva viene del audio local.
 - Contador diario deriva del registro local.
 - Ventana final `300 x 400`, fija y minimizable.
@@ -218,9 +220,9 @@ El programa termina solo cuando:
 - Build Tauri genera artefacto verificable.
 - P6 cierra el ultimo tramo funcional del MVP.
 - P7 deja documentado el handoff visual post-MVP.
-- P8 implementa el flujo Figma post-MVP y sus transiciones.
+- P8 implementa el flujo Figma post-MVP, sus transiciones y el polish P8-W5.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop y release build.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5.
 
 ## 8. Canonical Validation
 

@@ -1,7 +1,7 @@
 # ADR 0005 - Figma Guided Sequential Focus Flow
 
-Date: 2026-06-05
-Status: Accepted And Implemented
+Date: 2026-06-08
+Status: Accepted, Implemented And Amended By P8-W5
 
 ## Context
 
@@ -41,3 +41,14 @@ The app will distinguish these controls:
 - The rest timer follows the existing verified audio duration and displays elapsed time from `00:00` to `05:51`.
 
 These details were implemented across P8-W1, P8-W2 and P8-W3.
+
+## P8-W5 Amendment
+
+User feedback after PDF-fidelity correction changed the post-rest behavior:
+
+- Selecting `15` now runs `15 -> rest -> selector`.
+- Selecting `30` now runs `30 -> rest -> selector`.
+- Selecting `45` now runs `45 -> completed -> selector` after an approximately 3 second completed frame.
+- `Next` from rest skips the rest and returns to the complete selector instead of forcing the next focus duration.
+
+The original rail remains useful historical context, but `docs/figma-redesign-flow.md` and P8-W5 are the current runtime source of truth.
