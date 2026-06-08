@@ -188,6 +188,11 @@ export const interludeAudio: LocalAudioAsset = {
   role: "transition",
 };
 
+export const verifiedInterludeDuration: PlannedDuration = {
+  milliseconds: 7_000,
+  source: "verified-plan",
+};
+
 export const verifiedBreakDuration: PlannedDuration = {
   milliseconds: 350_870,
   source: "verified-plan",

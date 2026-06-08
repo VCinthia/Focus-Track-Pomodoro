@@ -129,12 +129,13 @@ Roles:
 
 - 15/30/45: foco.
 - `5 minutes rest session.mp3`: descanso, duracion esperada `00:05:50.87`.
-- `interlude session.mp3`: interludio/transicion.
+- `interlude session.mp3`: interludio/transicion, duracion esperada `00:00:07.00`.
 
 Estado fisico:
 
 - La carpeta `resources/pomodoro-session-audios/` existe actualmente dentro del repo.
 - El descanso esta disponible como `.mp3`.
+- El interlude esta disponible como `.mp3` local verificado en 7 segundos.
 
 ## Markdown Restoration Checklist
 

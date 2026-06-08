@@ -5,6 +5,7 @@ import {
   focusAudioByNominalLabel,
   focusNominalLabels,
   interludeAudio,
+  verifiedInterludeDuration,
   verifiedBreakDuration,
 } from "./sessionTypes";
 
@@ -59,6 +60,10 @@ describe("session assets", () => {
       sourceUrl: "/pomodoro-session-audios/interlude session.mp3",
       displayName: "Transition",
       role: "transition",
+    });
+    expect(verifiedInterludeDuration).toEqual({
+      milliseconds: 7_000,
+      source: "verified-plan",
     });
   });
 });

@@ -1,7 +1,7 @@
 # Figma Redesign Flow - Widget Pomodoro
 
 Date: 2026-06-08
-Status: Implemented, PDF-Corrected And Flow-Polished
+Status: Implemented, PDF-Corrected, Flow-Polished And Interlude-Synced
 
 ## 1. Source Frames
 
@@ -83,7 +83,7 @@ The implementation should use a restrained route transition between frames:
 - Timer/audio continuity: audio fade-in/fade-out remains the existing approximately 2 second audio behavior and should not be tied to the shorter visual route transition.
 - Reduced motion: honor `prefers-reduced-motion` by switching frame transitions to an immediate opacity change or disabling movement.
 - Desktop constraint: transitions must stay within the fixed `300 x 400` Tauri window and must not expose overflow.
-- P8-W5 timing: app start holds frame 1 for approximately 2 seconds; focus transition screens hold for approximately 3 seconds before the selected focus begins; frame 10 holds for approximately 3 seconds before returning to frame 2.
+- P8-W6 timing: app start holds frame 1 for approximately 2 seconds; focus transition screens hold for the verified 7 second interlude before the selected focus begins; frame 10 holds for approximately 3 seconds before returning to frame 2.
 
 ## 5. Conflicts And Decisions
 
@@ -115,3 +115,4 @@ Implementation status as of P8-W3:
 - Tauri dev smoke, release build and release smoke passed on 2026-06-05 from the documented Build Tools environment.
 - P8-W4 corrected the visual layer to use runtime artwork crops derived from the PDFs and removed non-Figma internal controls such as the app-rendered `x` and visible text action buttons.
 - P8-W5 uses `piezas graficas.docx` as the preferred source for discrete icon and hero pieces, returns to the selector after rest, delays the start and completed frames, and changes goodbye copy to `GoodBye 🎐`.
+- P8-W6 replaces the transition interlude with a local 7 second MP3 and makes focus transition timing derive from that verified duration.

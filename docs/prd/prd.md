@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
 Date: 2026-06-08
-Status: MVP Finalized - Figma Flow Polished
+Status: MVP Finalized - Figma Flow Polished And Interlude Synced
 
 Source artifacts:
 
@@ -29,7 +29,7 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
-- Post-MVP implementation is complete in P8. P8-W1 implements the initial sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, P8-W3 verifies accessible motion, desktop smoke and release build, P8-W4 corrects PDF fidelity, and P8-W5 polishes post-rest selector flow and graphic-piece assets.
+- Post-MVP implementation is complete in P8. P8-W1 implements the initial sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, P8-W3 verifies accessible motion, desktop smoke and release build, P8-W4 corrects PDF fidelity, P8-W5 polishes post-rest selector flow and graphic-piece assets, and P8-W6 syncs focus transition timing to the verified 7 second interlude.
 - External distribution still requires CSP hardening and code signing review.
 
 ## Post-MVP Figma Flow
@@ -45,6 +45,7 @@ The Figma redesign introduces a guided sequence, polished in P8-W5 to return con
 - Back arrow discards the active session and returns to the selector without counting elapsed time.
 - Next skips the current rest and returns to the complete selector.
 - Rest keeps the `Relax: 5 minutes` copy while its timer runs from `00:00` to `05:51`.
+- Focus transition screens wait for the verified 7 second local interlude before starting the selected focus audio.
 
 The detailed frame map and confirmed product decisions live in `docs/figma-redesign-flow.md`.
 
@@ -137,7 +138,7 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 17. La UI no carga contenido remoto en runtime.
 18. Las sesiones y descansos finalizan por duracion real del audio local asociado.
 19. `5 minutes rest session.mp3` es el descanso confirmado y dura `00:05:50.87`.
-20. `interlude session.mp3` queda reservado para interludio/transicion.
+20. `interlude session.mp3` queda reservado para interludio/transicion y esta verificado en 7 segundos.
 
 ### P8 Figma Redesign
 
@@ -153,6 +154,7 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 10. Next saltea el descanso actual y vuelve al selector completo.
 11. El descanso conserva copy `Relax: 5 minutes` y timer efectivo de `00:00` a `05:51`.
 12. Las transiciones visuales son armoniosas, cortas y respetan `prefers-reduced-motion`.
+13. Las transiciones hacia foco esperan los 7 segundos verificados de `interlude session.mp3` antes de iniciar el audio activo.
 
 ## Non-Functional Requirements
 

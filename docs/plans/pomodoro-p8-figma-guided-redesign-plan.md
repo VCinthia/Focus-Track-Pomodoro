@@ -1,7 +1,7 @@
 # Phase Plan P8 - Figma Guided Redesign Implementation
 
 Date: 2026-06-08
-Status: Done - Figma Flow Polished
+Status: Done - Interlude Duration Synced
 Phase: `P8`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source flow: `docs/figma-redesign-flow.md`
@@ -20,6 +20,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
 - Agregar transiciones visuales armoniosas entre frames.
 - Mantener fade de audio, persistencia local, contador diario y cierre Tauri.
 - Actualizar tests, smoke checks y documentacion.
+- Sincronizar el interlude local de 7 segundos con el timing de transiciones hacia foco.
 
 ### Excluded
 
@@ -142,12 +143,34 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
   - Play/pause icon smoke confirmed `icon-play.png -> icon-pause.png -> icon-play.png` with accessible labels preserved.
   - `npm run tauri build`: passed and regenerated release exe, MSI and NSIS.
 
+- [x] R8.7 Sincronizar duracion de interlude.
+  Files:
+  - `resources/pomodoro-session-audios/interlude session.mp3`
+  - `src/domain/session/`
+  - `src/features/session/`
+  - `docs/`
+  Acceptance:
+  - `interlude session.mp3` reproduce aproximadamente 7 segundos.
+  - Las transiciones hacia foco esperan la duracion verificada del interlude antes de iniciar el audio activo.
+  - Start, break y completed conservan sus delays de P8-W5.
+  - No se agrega contenido remoto runtime ni permisos Tauri.
+  Verification:
+  - `npm test`
+  - `npm run build`
+  - `rg -n "verifiedInterludeDuration|focusTransitionDurationMs|interlude session|7 seconds|0:07" src docs`
+  Evidence:
+  - `interlude session.mp3` verified with `ffmpeg`: `Duration: 00:00:07.03`, playback reached `time=00:00:07.00`.
+  - `npm test`: passed, 13 test files and 56 tests.
+  - `npm run build`: passed.
+  - Runtime safety grep found no `youtube`, `iframe`, `cdn`, `script src`, `telemetry` or `updater` references in `src` or `src-tauri`.
+
 ## 5. Exit Criteria
 
 - El flujo Figma documentado esta implementado.
 - El usuario puede iniciar en `15`, `30` o `45`; `15` y `30` vuelven al selector despues de descanso y `45` vuelve al selector despues de completed.
 - `Finalize session`, `Stop`, back arrow y next cumplen la semantica documentada.
 - El descanso mantiene copy nominal y timer efectivo de `00:00` a `05:51`.
+- Las transiciones hacia foco reproducen el interlude local completo de 7 segundos antes de iniciar el audio activo.
 - La UI respeta los frames locales de Figma y la ventana fija.
 - Las transiciones visuales son suaves y accesibles.
 - Tests, build y smokes Tauri pasan.
@@ -159,3 +182,4 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
 - `docs/plans/waves/pomodoro-p8-w3-motion-release-smoke-wave.md`
 - `docs/plans/waves/pomodoro-p8-w4-pdf-faithful-ui-fix-wave.md`
 - `docs/plans/waves/pomodoro-p8-w5-figma-flow-polish-wave.md`
+- `docs/plans/waves/pomodoro-p8-w6-interlude-duration-wave.md`

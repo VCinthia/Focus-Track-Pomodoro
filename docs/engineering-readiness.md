@@ -1,15 +1,17 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-08
-Status: P8 Done - Figma Flow Polished
+Status: P8 Done - Interlude Duration Synced
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4` y `P8-W5` estan cerradas con evidencia documental. Para P8-W5 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y `npm run tauri build` usando el entorno Build Tools documentado abajo. El redisenio Figma post-MVP queda implementado y verificado.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5` y `P8-W6` estan cerradas con evidencia documental. Para P8-W6 pasan `npm test` y `npm run build`; el interlude local queda verificado en 7 segundos y las transiciones de foco esperan esa duracion. El redisenio Figma post-MVP queda implementado y verificado.
 
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
 
 P8-W5 pule divergencias posteriores: frame start visible aproximadamente 2 segundos, transiciones de foco con tiempo perceptible para `interlude session.mp3`, descanso vuelve al selector completo, frame completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de `piezas graficas.docx` como assets derivados y goodbye usa `GoodBye 🎐`.
+
+P8-W6 reemplaza `interlude session.mp3` por el clip local `0:00` a `0:07`, declara la duracion verificada de 7 segundos y hace que las transiciones hacia foco esperen esa duracion antes de iniciar el audio activo.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -127,11 +129,16 @@ Descanso confirmado por planificacion:
 - `5 minutes rest session.mp3`
 - Duracion esperada: `00:05:50.87`
 
+Interlude confirmado por P8-W6:
+
+- `interlude session.mp3`
+- Duracion esperada: `00:00:07.00`
+
 Mapeo P4-W1:
 
 - `15`, `30` y `45` usan sus audios de foco correspondientes.
 - Descanso usa `5 minutes rest session.mp3`.
-- Transicion usa `interlude session.mp3`.
+- Transicion usa `interlude session.mp3` y las transiciones hacia foco esperan su duracion verificada.
 - Foco usa metadata real del audio cuando el runtime la expone; si no, mantiene fallback verificado.
 
 ## Current Figma Inventory

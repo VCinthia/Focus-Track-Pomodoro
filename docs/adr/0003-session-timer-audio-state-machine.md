@@ -70,7 +70,7 @@ Audio:
 
 - Foco reproduce archivo local correspondiente a etiqueta nominal.
 - Descanso reproduce `5 minutes rest session.mp3`.
-- `interlude session.mp3` queda para interludio/transicion.
+- `interlude session.mp3` queda para interludio/transicion. P8-W6 lo verifica como asset local de 7 segundos y las transiciones hacia foco deben esperar esa duracion antes de iniciar el audio activo.
 - `Now Playing` debe coincidir con audio real.
 - Pausar detiene timer y audio; reanudar continua ambos.
 

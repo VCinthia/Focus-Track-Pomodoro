@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs y pulido en flujo al 2026-06-08:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
@@ -24,6 +24,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - P8-W3 implementa motion accesible, smoke desktop y release final del redisenio.
 - P8-W4 corrige fidelidad visual: usa assets locales derivados de PDFs Figma, quita la `x` interna y reemplaza botones de texto por iconos circulares.
 - P8-W5 pule fidelidad y flujo: start visible aproximadamente 2 segundos, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de piezas graficas y goodbye usa `GoodBye 🎐`.
+- P8-W6 sincroniza `interlude session.mp3` a un clip local verificado de 7 segundos y hace que las transiciones de foco esperen esa duracion antes de iniciar el audio activo.
 - Distribucion externa queda pendiente de CSP estricta y code signing.
 
 ## 1. Proposito
@@ -73,6 +74,7 @@ Estado actual P8:
 - El smoke final P8-W3 valido el rail `15 -> 30 -> 45`, Tauri dev, build release y cierre sin procesos residuales.
 - El fix P8-W4 valida selector y foco 15 contra los PDFs reales en viewport `300 x 400`, sin controles internos ajenos al diseno, y regenera el release Tauri.
 - P8-W5 reemplaza el rail post-descanso por selector libre, mantiene transiciones iniciales con interlude y usa `resources/figma/piezas graficas.docx` como fuente practica para iconos y recortes derivados.
+- P8-W6 reemplaza el interlude por el segmento local `0:00` a `0:07` y evita que las transiciones de foco lo corten antes de completar los 7 segundos.
 
 Fuera del alcance inicial:
 
@@ -91,6 +93,8 @@ Fuera del alcance inicial:
 El MVP es una aplicacion local de escritorio con Tauri como tecnologia objetivo. La experiencia de usuario no carga contenido remoto en runtime: no usa YouTube, CDNs, iframes, scripts remotos ni assets externos para funcionar.
 
 Los audios del MVP son archivos locales. Las opciones de 15, 30, 45 y descanso de 5 minutos son etiquetas nominales de producto: la duracion efectiva de cada sesion debe seguir la duracion real del archivo de audio local asociado, porque los audios pueden no durar exactamente el valor visible.
+
+`interlude session.mp3` es un asset local de transicion verificado en 7 segundos. Se usa solo desde `resources/pomodoro-session-audios/`; no se carga YouTube ni ningun origen remoto en runtime.
 
 Las imagenes y assets visuales deben venir del repositorio, del diseno original o de una fuente oficial/documentada antes de incorporarse al proyecto.
 
@@ -148,7 +152,7 @@ Textos detectados:
 Comportamiento:
 
 - Funcionan como preparacion o cuenta regresiva.
-- Duran lo suficiente para que el interlude se perciba antes de entrar al foco.
+- Las transiciones hacia foco duran aproximadamente 7 segundos para reproducir el interlude completo antes de entrar al foco.
 - Luego navegan a la sesion de foco correspondiente.
 
 ### Focus 15

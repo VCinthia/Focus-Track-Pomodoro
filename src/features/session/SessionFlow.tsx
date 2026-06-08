@@ -25,13 +25,14 @@ import {
   shouldShowNextControl,
 } from "./sessionControlModel";
 import { createSessionFlowRailPlans } from "./sessionPlans";
+import {
+  breakTransitionDurationMs,
+  completedScreenDurationMs,
+  focusTransitionDurationMs,
+  startScreenDurationMs,
+} from "./sessionTransitionTiming";
 import { usePersistedSessionLog } from "./usePersistedSessionLog";
 import { useSessionTimer } from "./useSessionTimer";
-
-const START_SCREEN_DURATION_MS = 2_000;
-const FOCUS_TRANSITION_DURATION_MS = 3_000;
-const BREAK_TRANSITION_DURATION_MS = 120;
-const COMPLETED_SCREEN_DURATION_MS = 3_000;
 
 export function SessionFlow() {
   const [sessionState, dispatch] = useReducer(
@@ -120,7 +121,7 @@ export function SessionFlow() {
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       dispatchSessionEvent({ type: "APP_STARTED" });
-    }, START_SCREEN_DURATION_MS);
+    }, startScreenDurationMs);
 
     return () => {
       window.clearTimeout(timeoutId);
@@ -204,7 +205,7 @@ export function SessionFlow() {
 
     const timeoutId = window.setTimeout(() => {
       dispatchSessionEvent({ type: "COMPLETED_SCREEN_DONE" });
-    }, COMPLETED_SCREEN_DURATION_MS);
+    }, completedScreenDurationMs);
 
     return () => {
       window.clearTimeout(timeoutId);
@@ -728,8 +729,8 @@ function getAutoTransitionDelayMs(
   sessionState: Extract<SessionState, { status: "transition" }>,
 ): number {
   return sessionState.next.kind === "break"
-    ? BREAK_TRANSITION_DURATION_MS
-    : FOCUS_TRANSITION_DURATION_MS;
+    ? breakTransitionDurationMs
+    : focusTransitionDurationMs;
 }
 
 function createTimestampIso(): string {
