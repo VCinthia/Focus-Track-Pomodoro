@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Local code-signing material and machine-specific Tauri overrides
+*.pfx
+*.p12
+*.pvk
+*.key
+*.pem
+src-tauri/tauri.windows.conf.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

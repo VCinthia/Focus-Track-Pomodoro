@@ -1,7 +1,7 @@
 # Security Baseline - Widget Pomodoro
 
 Date: 2026-06-09
-Status: Verified For Current MVP Core And P9-W1 CSP
+Status: Verified For Current MVP Core, P9-W1 CSP And P9-W2 Signing Definition
 
 Source docs:
 
@@ -139,6 +139,7 @@ Firma de ejecutable:
 - Distribucion fuera del entorno local requiere code signing real.
 - Certificados, PFX, private keys, passwords, thumbprints sensibles y secrets nunca se commitean.
 - La configuracion de firma debe vivir en el entorno local seguro o en secrets de CI, no en archivos versionados.
+- P9-W2 define `src-tauri/tauri.windows.conf.json` como override local/CI no versionado para valores de firma Tauri.
 
 ## 8. Acceptance Gate
 
@@ -170,4 +171,4 @@ Completed: 2026-06-02
 - P9-W1 reemplaza `security.csp = null` por una CSP estricta de produccion y `devCsp` separado para Vite localhost/HMR.
 - P9-W1 agrega un test estatico para evitar regresar a CSP nula o habilitar inline/eval en la CSP de produccion.
 - P9-W1 verification: `npm test`, `npm run build`, security greps, `npm run tauri build` and release desktop smoke passed.
-- Code signing queda fuera del MVP local y debe implementarse antes de distribucion externa formal.
+- P9-W2 define code signing real en `docs/distribution-code-signing.md`; la firma efectiva queda pendiente hasta contar con certificado o proveedor.

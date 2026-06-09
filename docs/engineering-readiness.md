@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
 Date: 2026-06-09
-Status: P9-W1 Distribution CSP Hardened
+Status: P9-W2 Code Signing Defined
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6`, `P8-W7` y `P9-W1` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. P9-W1 reemplaza `security.csp = null` por CSP estricta de produccion y `devCsp` separado para desarrollo. El redisenio Figma post-MVP queda implementado y verificado.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6`, `P8-W7`, `P9-W1` y `P9-W2` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. P9-W1 reemplaza `security.csp = null` por CSP estricta de produccion y `devCsp` separado para desarrollo. P9-W2 define code signing real sin versionar secretos. El redisenio Figma post-MVP queda implementado y verificado.
 
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
 
@@ -15,6 +15,8 @@ P8-W7 implementa el analisis de marco propio: la ventana Tauri queda sin decorac
 P8-W6 reemplaza `interlude session.mp3` por el clip local `0:00` a `0:07`, declara la duracion verificada de 7 segundos y hace que las transiciones hacia foco esperen esa duracion antes de iniciar el audio activo.
 
 P9-W1 endurece la superficie de distribucion: la build empaquetada permite solo UI local, Tauri IPC y asset protocol local por CSP; Tauri dev mantiene una CSP separada para Vite en `localhost:1420`; code signing real queda como pendiente de distribucion formal porque requiere certificado y secretos fuera de Git.
+
+P9-W2 define code signing: Authenticode/SignTool para exe, MSI y NSIS, certificado externo con private key fuera de Git, `src-tauri/tauri.windows.conf.json` local/CI no versionado y verificacion `signtool verify /pa /v` para cada artefacto.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -222,7 +224,7 @@ npm run tauri dev
 - P8-W5 cierra el polish de fidelidad/flujo antes de P9: selector libre post-descanso, completed auto-return, iconos de piezas graficas y analisis de marco nativo vs marco propio documentado.
 - P8-W7 implementa el marco propio antes de P9: barra `✨ Focus Track`, ventana sin decoraciones nativas, botones propios `-` y `x`, drag region y permissions explicitas de ventana.
 - PowerShell normal todavia requiere reparar PATH/SDK para compilar Tauri sin el entorno Build Tools documentado.
-- Distribucion externa formal todavia requiere code signing real.
+- Distribucion externa formal todavia requiere adquirir certificado/proveedor de firma y ejecutar una build firmada.
 
 P8-W7 verification:
 
@@ -242,6 +244,12 @@ P9-W1 verification:
 - Capability/filesystem grep reports only existing `core:window` permissions and `scopeguard` in `Cargo.lock`; no `fs:` or broad filesystem scope was added.
 - `npm run tauri build`: passed from the documented Build Tools environment and regenerated release exe, MSI and NSIS.
 - Release desktop smoke opened `src-tauri/target/release/widget-pomodoro.exe`, rendered the selector under packaged CSP, closed through the app-owned `x`, exited with code `0` and left no residual `widget-pomodoro` process.
+
+P9-W2 verification:
+
+- Code-signing decision documented in `docs/distribution-code-signing.md`.
+- `.gitignore` excludes local signing material and `src-tauri/tauri.windows.conf.json`.
+- Final command evidence lives in `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`.
 
 ## Final Run Instructions
 
@@ -289,6 +297,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- P9-W2: code signing queda definido para Authenticode/SignTool, con certificados/secrets fuera de Git y verificacion de exe, MSI y NSIS.
 - P9-W1: `npm test` pasa; 14 archivos de test, 59 tests.
 - P9-W1: `npm run build` pasa.
 - P9-W1: security grep sin `Cargo.lock` solo reporta schema Tauri, `devUrl` localhost y fuentes CSP locales documentadas.
@@ -391,4 +400,4 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 ## Recommended Next Step
 
 1. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
-2. Definir certificado y pipeline de code signing antes de distribucion externa formal.
+2. Adquirir certificado/proveedor de firma y ejecutar la build firmada antes de distribucion externa formal.

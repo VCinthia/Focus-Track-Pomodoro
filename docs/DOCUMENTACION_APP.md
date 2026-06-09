@@ -27,7 +27,8 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - P8-W5 pule fidelidad y flujo: start visible aproximadamente 2 segundos, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de piezas graficas y goodbye usa `GoodBye 🎐`.
 - P8-W6 sincroniza `interlude session.mp3` a un clip local verificado de 7 segundos y hace que las transiciones de foco esperen esa duracion antes de iniciar el audio activo.
 - P9-W1 reemplaza `security.csp = null` por una CSP de produccion local-only y agrega `devCsp` para Tauri dev con Vite localhost/HMR.
-- Distribucion externa formal queda pendiente de code signing real con certificado y secretos fuera de Git.
+- P9-W2 define code signing real para distribucion formal: Authenticode/SignTool, certificado externo, override Tauri local/CI no versionado y verificacion de exe, MSI y NSIS.
+- Distribucion externa formal queda pendiente de adquirir certificado/proveedor y ejecutar una build firmada.
 
 ## 1. Proposito
 

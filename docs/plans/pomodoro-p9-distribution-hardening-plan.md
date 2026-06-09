@@ -1,7 +1,7 @@
 # Phase Plan P9 - Distribution Hardening
 
 Date: 2026-06-09
-Status: P9-W1 Verified - Code Signing Pending
+Status: P9-W2 Verified - Certificate Pending
 Phase: `P9`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source security baseline: `docs/security-baseline.md`
@@ -19,13 +19,14 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - Agregar `devCsp` separado para mantener usable `npm run tauri dev` con Vite en `localhost:1420`.
 - Actualizar security baseline, readiness, PRD, app docs y master plan.
 - Documentar code signing como requisito de distribucion formal, sin commitear certificados ni secretos.
+- Definir la ruta real de code signing para Windows, incluyendo certificado, config Tauri local/CI y verificacion.
 - Ampliar tests estaticos para evitar regresar a CSP nula.
 - Regenerar build release Tauri.
 
 ### Excluded
 
 - Compra, provisionamiento o instalacion de certificado.
-- Firma real de exe/MSI/NSIS.
+- Firma real de exe/MSI/NSIS hasta que exista certificado o proveedor de firma.
 - Secrets management, CI/CD o store distribution.
 - Updater automatico.
 - Nuevos permisos Tauri de filesystem, shell, dialog, network o updater.
@@ -69,26 +70,44 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
   - `npm run tauri build`: passed and regenerated release exe, MSI and NSIS.
   - Release desktop smoke opened the packaged app under CSP, rendered the selector and closed through the app-owned `x` with no residual process.
 
-- [ ] R9.3 Preparar code signing real.
+- [x] R9.3 Definir code signing real.
   Files:
-  - `src-tauri/tauri.conf.json`
-  - documentacion de distribucion futura
+  - `.gitignore`
+  - `docs/distribution-code-signing.md`
+  - `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`
   Acceptance:
-  - Existe certificado Windows valido o una decision formal de firma.
+  - La decision de certificado y proveedor queda documentada.
   - Private key, password y secrets quedan fuera de Git.
-  - Pipeline local/CI puede firmar exe/MSI/NSIS de forma repetible.
+  - La config Tauri de firma queda definida como override local/CI no versionado.
+  - La verificacion cubre exe, MSI y NSIS con SignTool.
+  Verification:
+  - `npm test`
+  - `git diff --check`
+  - `rg -n "pfx|p12|pvk|private key|certificateThumbprint|signCommand|signtool|timestampUrl" docs .gitignore src-tauri/tauri.conf.json`
+  Evidence:
+  - P9-W2 define `docs/distribution-code-signing.md` y agrega guardrails de `.gitignore`.
+
+- [ ] R9.4 Firmar artefactos de distribucion.
+  Files:
+  - `src-tauri/tauri.windows.conf.json` generado local/CI y no versionado
+  - release exe, MSI y NSIS
+  Acceptance:
+  - Existe certificado Windows valido o proveedor cloud signing.
+  - `npm run tauri build` produce artefactos firmados.
+  - `signtool verify /pa /v` pasa para exe, MSI y NSIS.
   Verification:
   - Verificacion manual de firma del artefacto generado.
   Evidence:
-  - Pendiente por requerir certificado y decision de distribucion.
+  - Pendiente por requerir certificado o proveedor de firma.
 
 ## 5. Exit Criteria
 
 - P9-W1 queda cerrado con CSP estricta implementada.
-- Code signing queda documentado como pendiente real de distribucion formal.
+- Code signing queda definido; la firma real queda pendiente de certificado o proveedor de firma.
 - No hay runtime remoto, telemetria, updater ni permisos amplios.
 - Release Tauri se regenera y abre correctamente.
 
 ## 6. Wave Split
 
 - `docs/plans/waves/pomodoro-p9-w1-csp-code-signing-readiness-wave.md`
+- `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`

@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-09
-Status: P9-W1 Distribution CSP Hardened
+Status: P9-W2 Code Signing Defined
 Owner: `CinthiaRV`
 
 Source docs:
@@ -75,6 +75,7 @@ P9 inicia hardening de distribucion:
 - P9-W1 completo: `security.csp = null` se reemplaza por CSP de produccion local-only.
 - P9-W1 completo: `devCsp` separa los permisos de desarrollo para Vite `localhost:1420` y WebSocket HMR.
 - P9-W1 completo: code signing queda documentado como requisito de distribucion formal sin certificados ni secretos en Git.
+- P9-W2 completo: code signing queda definido para Authenticode/SignTool, con override local/CI no versionado y verificacion de exe, MSI y NSIS.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -135,7 +136,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff visual, P8 cierra la implementacion post-MVP y P9-W1 endurece CSP para builds empaquetadas. Los gaps que siguen vivos para distribucion externa quedan documentados: code signing real pendiente y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff visual, P8 cierra la implementacion post-MVP, P9-W1 endurece CSP para builds empaquetadas y P9-W2 define code signing. Los gaps que siguen vivos para distribucion externa quedan documentados: adquirir certificado/proveedor de firma, ejecutar firma real y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 
@@ -216,7 +217,8 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
 - [ ] P9. Hardening de distribucion
   - `docs/plans/pomodoro-p9-distribution-hardening-plan.md`
   - P9-W1 completo: CSP estricta para build empaquetada y readiness de code signing documentado.
-  - Pendiente: firma real de artefactos con certificado y secretos fuera de Git.
+  - P9-W2 completo: code signing definido con certificado externo, override local/CI no versionado y verificacion SignTool.
+  - Pendiente: adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 7. Exit Criteria
 
@@ -241,8 +243,9 @@ El programa termina solo cuando:
 - P7 deja documentado el handoff visual post-MVP.
 - P8 implementa el flujo Figma post-MVP, sus transiciones y el polish P8-W5.
 - P9-W1 implementa CSP estricta antes de distribucion externa formal.
+- P9-W2 define la ruta de code signing sin versionar secretos.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP y deja code signing como pendiente real de distribucion formal.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 8. Canonical Validation
 

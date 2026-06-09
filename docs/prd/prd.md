@@ -28,10 +28,11 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - P9-W1 replaces `security.csp = null` with a strict packaged CSP and a separate Tauri dev CSP for Vite localhost/HMR.
+- P9-W2 defines Windows code signing with Authenticode/SignTool, external certificate material and verification for exe, MSI and NSIS.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
 - Post-MVP implementation is complete in P8. P8-W1 implements the initial sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, P8-W3 verifies accessible motion, desktop smoke and release build, P8-W4 corrects PDF fidelity, P8-W5 polishes post-rest selector flow and graphic-piece assets, P8-W6 syncs focus transition timing to the verified 7 second interlude, and P8-W7 replaces the native frame with an app-owned Figma-aligned titlebar.
-- External formal distribution still requires real Windows code signing with certificate material and secrets kept outside Git.
+- External formal distribution still requires acquiring the certificate/signing provider and running a signed release build.
 
 ## Post-MVP Figma Flow
 
