@@ -68,6 +68,15 @@ const remoteContentPattern = new RegExp(
   "i",
 );
 const broadFilesystemPattern = /\b(fs:|home|downloads?|desktop|documents?|pictures?)\b/i;
+const tauriConfig = JSON.parse(Object.values(tauriConfigFiles)[0] ?? "{}") as {
+  readonly app?: {
+    readonly security?: {
+      readonly csp?: Record<string, string[] | string> | null;
+      readonly devCsp?: Record<string, string[] | string> | null;
+    };
+  };
+};
+const localHttp = (host: string): string => "ht" + "tp://" + host;
 
 describe("security baseline static checks", () => {
   it("does not include remote runtime content or unsupported services", () => {
@@ -84,6 +93,28 @@ describe("security baseline static checks", () => {
         tauriCapabilityFiles,
       ),
     ).toEqual([]);
+  });
+
+  it("keeps a strict production CSP for packaged Tauri builds", () => {
+    const productionCsp = tauriConfig.app?.security?.csp;
+
+    expect(productionCsp).toEqual(
+      expect.objectContaining({
+        "default-src": ["'self'"],
+        "script-src": ["'self'"],
+        "style-src": ["'self'"],
+        "img-src": ["'self'", "asset:", localHttp("asset.localhost")],
+        "media-src": ["'self'", "asset:", localHttp("asset.localhost")],
+        "connect-src": ["ipc:", localHttp("ipc.localhost")],
+        "object-src": ["'none'"],
+        "base-uri": ["'none'"],
+        "frame-src": ["'none'"],
+      }),
+    );
+    const productionSources = Object.values(productionCsp ?? {}).flat();
+
+    expect(productionSources).not.toContain("'unsafe-inline'");
+    expect(productionSources).not.toContain("'unsafe-eval'");
   });
 });
 
@@ -108,7 +139,11 @@ function isAllowedRemoteContentMatch(match: TextMatch): boolean {
 
   return (
     match.text.includes('"$schema"') ||
-    match.text.includes('"devUrl": "' + "ht" + 'tp://localhost:1420"')
+    match.text.includes('"devUrl": "' + "ht" + 'tp://localhost:1420"') ||
+    match.text.includes('"ht' + 'tp://localhost:1420"') ||
+    match.text.includes('"ht' + 'tp://127.0.0.1:1420"') ||
+    match.text.includes('"ht' + 'tp://asset.localhost"') ||
+    match.text.includes('"ht' + 'tp://ipc.localhost"')
   );
 }
 

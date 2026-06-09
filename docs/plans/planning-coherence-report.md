@@ -1,9 +1,9 @@
 # Planning Coherence Report - Widget Pomodoro
 
 Date: 2026-06-01
-Status: Historical - Superseded By P7/P8 Planning
+Status: Historical - Superseded By P7/P8/P9 Planning
 
-Note: este reporte conserva la coherencia restaurada del MVP inicial. El flujo post-MVP basado en Figma fue documentado despues en `docs/figma-redesign-flow.md`, `docs/adr/0005-figma-guided-sequential-focus-flow.md` y `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`.
+Note: este reporte conserva la coherencia restaurada del MVP inicial. El flujo post-MVP basado en Figma fue documentado despues en `docs/figma-redesign-flow.md`, `docs/adr/0005-figma-guided-sequential-focus-flow.md` y `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`. El hardening de distribucion fue documentado despues en `docs/adr/0006-distribution-hardening.md` y `docs/plans/pomodoro-p9-distribution-hardening-plan.md`.
 
 ## Scope Verified
 
@@ -51,7 +51,7 @@ Cobertura confirmada:
 - Audio local: PRD, P4.
 - Registro local y contador diario derivado: PRD, ADR 0002, P4.
 - No contenido remoto: PRD, security baseline, P3/P4/P5.
-- Footer `CinthiaRV - 2026`: producto, P3.
+- Footer actual `Cinthia Romina Vota - 2026`: producto, P3 y polish P8-W7.
 - Ventana final `300 x 400`: producto, ADR 0004, P3.
 
 No se detectaron criterios MVP sin fase o wave asociada.
@@ -75,7 +75,7 @@ Coherencia confirmada:
 Gaps actuales documentados:
 
 - Ventana scaffold observada en `800 x 600`; P3 debe corregirla.
-- `security.csp` observado en `null`; debe revisarse antes de cerrar security.
+- `security.csp` observado en `null` al momento del reporte historico; P9-W1 lo reemplaza por CSP de produccion local-only.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`; P4 debe verificar inventario y mapearlos.
 
 ## Loop 3 - Ejecucion

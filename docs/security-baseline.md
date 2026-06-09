@@ -1,7 +1,7 @@
 # Security Baseline - Widget Pomodoro
 
-Date: 2026-06-01
-Status: Verified For Current MVP Core
+Date: 2026-06-09
+Status: Verified For Current MVP Core And P9-W1 CSP
 
 Source docs:
 
@@ -45,6 +45,15 @@ Permitido:
 - Audios empaquetados con la app o copiados a directorio local propio.
 - Imagenes versionadas, exportadas del diseno original o incorporadas desde fuente oficial/documentada.
 - Registro local de sesiones.
+- Tauri IPC local requerido por la app.
+- Tauri asset protocol local si el runtime lo usa para servir recursos empaquetados.
+
+CSP desde P9-W1:
+
+- La build empaquetada usa CSP no nula en `src-tauri/tauri.conf.json`.
+- Produccion permite solo `'self'`, Tauri IPC local y asset protocol local para imagen/audio.
+- Produccion bloquea object, base-uri y frame content.
+- La CSP de desarrollo queda separada en `devCsp` y limitada a `localhost:1420`, `127.0.0.1:1420` y WebSocket HMR de Vite.
 
 ## 3. Tauri Security Model
 
@@ -127,7 +136,9 @@ Si se considera mas adelante:
 Firma de ejecutable:
 
 - Builds locales pueden permanecer sin firma.
-- Distribucion fuera del entorno local requiere revisar code signing.
+- Distribucion fuera del entorno local requiere code signing real.
+- Certificados, PFX, private keys, passwords, thumbprints sensibles y secrets nunca se commitean.
+- La configuracion de firma debe vivir en el entorno local seguro o en secrets de CI, no en archivos versionados.
 
 ## 8. Acceptance Gate
 
@@ -140,6 +151,7 @@ El MVP no puede considerarse listo salvo que:
 - Scopes esten restringidos.
 - Filesystem excluya home, downloads, desktop, documents y acceso completo.
 - Updater plugin no este habilitado.
+- La build empaquetada no use `security.csp = null`.
 - No existan telemetria, secretos, tokens, credenciales ni autenticacion.
 - Toda dependencia fuera del template tenga justificacion.
 
@@ -155,5 +167,7 @@ Completed: 2026-06-02
 - Updater automatico no esta configurado.
 - `npm run tauri build` genera `widget-pomodoro.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
 - P6 agrega solo el comando nativo custom `exit_app`, sin input, para cerrar el proceso desde el control de cierre; no agrega filesystem, shell, red, scopes ni permisos nuevos. P8-W7 mueve ese cierre a la `x` propia de la barra `✨ Focus Track` y agrega solo permisos core granulares de ventana para minimizar y drag.
-- `security.csp = null` queda aceptado para MVP local y debe endurecerse antes de distribucion externa.
-- Code signing queda fuera del MVP local y debe revisarse antes de distribucion externa.
+- P9-W1 reemplaza `security.csp = null` por una CSP estricta de produccion y `devCsp` separado para Vite localhost/HMR.
+- P9-W1 agrega un test estatico para evitar regresar a CSP nula o habilitar inline/eval en la CSP de produccion.
+- P9-W1 verification: `npm test`, `npm run build`, security greps, `npm run tauri build` and release desktop smoke passed.
+- Code signing queda fuera del MVP local y debe implementarse antes de distribucion externa formal.

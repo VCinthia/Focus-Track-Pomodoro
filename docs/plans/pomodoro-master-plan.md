@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
-Date: 2026-06-08
-Status: Done - Interlude Duration Synced
+Date: 2026-06-09
+Status: P9-W1 Distribution CSP Hardened
 Owner: `CinthiaRV`
 
 Source docs:
@@ -17,6 +17,7 @@ Source docs:
 - `docs/adr/0003-session-timer-audio-state-machine.md`
 - `docs/adr/0004-fixed-tauri-widget-window.md`
 - `docs/adr/0005-figma-guided-sequential-focus-flow.md`
+- `docs/adr/0006-distribution-hardening.md`
 
 ## 1. Goal
 
@@ -50,7 +51,7 @@ P5 fue cerrado con evidencia:
 - Smoke Tauri dev abre la app desde Build Tools y queda sin procesos residuales luego del cierre controlado.
 - Security-first grep sin `Cargo.lock` solo reporta schema Tauri y `devUrl` localhost; no hay runtime remoto, telemetria ni updater automatico.
 - Capabilities siguen en minimo privilegio con `permissions: ["core:default"]`; no hay filesystem amplio ni scopes home/downloads/desktop/documents.
-- Code signing y CSP estricta quedan como hardening previo a distribucion externa, no como blocker para MVP local.
+- P9-W1 resolvio CSP estricta para build empaquetada; code signing queda como hardening previo a distribucion externa formal, no como blocker para MVP local.
 
 P7 fue cerrado como intake del redisenio UI post-MVP:
 
@@ -68,6 +69,12 @@ P8 queda cerrado con el redisenio Figma implementado:
 - P8-W4 completo: correccion visual contra PDFs reales, assets derivados locales, sin `x` interna ni botones de texto ajenos al diseno; release Tauri regenerado.
 - P8-W5 completo: start visible aproximadamente 2 segundos, foco inicial con interlude no forzado por boton unico, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, piezas graficas documentadas y assets derivados actualizados.
 - P8-W6 completo: `interlude session.mp3` reemplazado por un clip local verificado de 7 segundos y transiciones de foco sincronizadas con esa duracion.
+
+P9 inicia hardening de distribucion:
+
+- P9-W1 completo: `security.csp = null` se reemplaza por CSP de produccion local-only.
+- P9-W1 completo: `devCsp` separa los permisos de desarrollo para Vite `localhost:1420` y WebSocket HMR.
+- P9-W1 completo: code signing queda documentado como requisito de distribucion formal sin certificados ni secretos en Git.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -97,7 +104,7 @@ P4 fue cerrado con evidencia:
 P3 fue cerrado con evidencia:
 
 - Layout React/CSS compacto orientado a `300 x 400` implementado para pantallas MVP existentes.
-- Footer visible `CinthiaRV - 2026`.
+- Footer inicialmente visible `CinthiaRV - 2026`; P8-W7 polish lo actualiza a `Cinthia Romina Vota - 2026`.
 - Asset visual local organizado bajo `src/assets/`.
 - Smoke visual cubrio selector, transicion a foco, foco activo, transicion a descanso, descanso activo y vuelta al selector.
 - Ventana Tauri final configurada en `300 x 400`, no redimensionable y no maximizizable.
@@ -128,7 +135,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff visual y P8 queda como punto de entrada para la implementacion post-MVP. Los gaps que siguen vivos para distribucion externa quedan documentados: `security.csp = null`, code signing pendiente y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff visual, P8 cierra la implementacion post-MVP y P9-W1 endurece CSP para builds empaquetadas. Los gaps que siguen vivos para distribucion externa quedan documentados: code signing real pendiente y PowerShell normal sin MSVC/Windows SDK reparado.
 
 ## 3. Execution Contract
 
@@ -162,6 +169,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
 6. P6 - Finalizacion del MVP.
 7. P7 - Intake de rediseno UI post-MVP.
 8. P8 - Implementacion de redisenio Figma.
+9. P9 - Hardening de distribucion.
 
 ## 6. Sub-Plans
 
@@ -205,6 +213,11 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - P8-W5 completo: fidelidad/flujo pulidos con piezas graficas, selector libre post-descanso y completed auto-return.
   - P8-W6 completo: duracion local de interlude verificada en 7 segundos y timing de transiciones de foco sincronizado.
 
+- [ ] P9. Hardening de distribucion
+  - `docs/plans/pomodoro-p9-distribution-hardening-plan.md`
+  - P9-W1 completo: CSP estricta para build empaquetada y readiness de code signing documentado.
+  - Pendiente: firma real de artefactos con certificado y secretos fuera de Git.
+
 ## 7. Exit Criteria
 
 El programa termina solo cuando:
@@ -219,6 +232,7 @@ El programa termina solo cuando:
 - Ventana final `300 x 400`, fija, frameless y minimizable desde la barra propia.
 - Audio local reproduce foco y descanso.
 - No hay runtime remoto, telemetry, backend ni updater.
+- Build empaquetada usa CSP no nula y local-only.
 - Capabilities/permissions/scopes son minimos y documentados.
 - Filesystem no concede home/downloads/desktop/documents/full access.
 - Tests y smoke checks de P5 pasan.
@@ -226,8 +240,9 @@ El programa termina solo cuando:
 - P6 cierra el ultimo tramo funcional del MVP.
 - P7 deja documentado el handoff visual post-MVP.
 - P8 implementa el flujo Figma post-MVP, sus transiciones y el polish P8-W5.
+- P9-W1 implementa CSP estricta antes de distribucion externa formal.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP y deja code signing como pendiente real de distribucion formal.
 
 ## 8. Canonical Validation
 

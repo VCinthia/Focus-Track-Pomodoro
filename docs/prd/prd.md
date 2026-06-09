@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
-Date: 2026-06-08
-Status: MVP Finalized - App-Owned Titlebar Verified
+Date: 2026-06-09
+Status: MVP Finalized - Distribution CSP Hardened
 
 Source artifacts:
 
@@ -24,13 +24,14 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - P8-W7 replaces the native app frame with an app-owned `✨ Focus Track` titlebar; its `-` button covers minimize.
 - The visible active-session action is `Finalize session` and finalizes only the current session.
 - The app-owned `x` close finalizes any active session as appropriate, fades out audio, and exits the process without residual `widget-pomodoro`.
-- `npm test` passes with 14 test files and 58 tests.
+- `npm test` passes with 14 test files and 59 tests.
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
+- P9-W1 replaces `security.csp = null` with a strict packaged CSP and a separate Tauri dev CSP for Vite localhost/HMR.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
 - Post-MVP implementation is complete in P8. P8-W1 implements the initial sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, P8-W3 verifies accessible motion, desktop smoke and release build, P8-W4 corrects PDF fidelity, P8-W5 polishes post-rest selector flow and graphic-piece assets, P8-W6 syncs focus transition timing to the verified 7 second interlude, and P8-W7 replaces the native frame with an app-owned Figma-aligned titlebar.
-- External distribution still requires CSP hardening and code signing review.
+- External formal distribution still requires real Windows code signing with certificate material and secrets kept outside Git.
 
 ## Post-MVP Figma Flow
 
@@ -163,6 +164,7 @@ El primer slice valido abre una ventana Tauri con capabilities, permissions y sc
 - Offline: MVP completo funciona sin red despues de instalar.
 - Privacy: datos de sesion permanecen locales.
 - Security: toda implementacion Tauri usa capabilities minimas, permissions explicitas y scopes restringidos.
+- Security: packaged builds use a non-null local-only CSP; dev CSP is limited to localhost/HMR.
 - Maintainability: separar dominio de sesion/timer/audio/persistencia de UI.
 - Accessibility baseline: controles con etiquetas accesibles y foco razonable.
 

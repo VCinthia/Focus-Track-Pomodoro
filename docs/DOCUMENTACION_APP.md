@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08. P9-W1 agrega hardening inicial de distribucion al 2026-06-09:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y con barra propia de app.
@@ -15,7 +15,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - El boton propio `x` finaliza el cierre seguro: registra la sesion activa si aplica, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
-- Tests automatizados actuales pasan: 14 archivos, 58 tests.
+- Tests automatizados actuales pasan: 14 archivos, 59 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
@@ -26,7 +26,8 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - P8-W4 corrige fidelidad visual: usa assets locales derivados de PDFs Figma, quita la `x` interna y reemplaza botones de texto por iconos circulares.
 - P8-W5 pule fidelidad y flujo: start visible aproximadamente 2 segundos, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de piezas graficas y goodbye usa `GoodBye 🎐`.
 - P8-W6 sincroniza `interlude session.mp3` a un clip local verificado de 7 segundos y hace que las transiciones de foco esperen esa duracion antes de iniciar el audio activo.
-- Distribucion externa queda pendiente de CSP estricta y code signing.
+- P9-W1 reemplaza `security.csp = null` por una CSP de produccion local-only y agrega `devCsp` para Tauri dev con Vite localhost/HMR.
+- Distribucion externa formal queda pendiente de code signing real con certificado y secretos fuera de Git.
 
 ## 1. Proposito
 
@@ -100,6 +101,8 @@ Los audios del MVP son archivos locales. Las opciones de 15, 30, 45 y descanso d
 Las imagenes y assets visuales deben venir del repositorio, del diseno original o de una fuente oficial/documentada antes de incorporarse al proyecto.
 
 Las restricciones tecnicas de Tauri, incluyendo capabilities, permissions y scopes, se documentan fuera de este documento en `docs/security-baseline.md`.
+
+Desde P9-W1, la build empaquetada Tauri usa CSP estricta para limitar scripts, estilos, imagenes, audio e IPC a origen local y protocolos internos de Tauri. La CSP de desarrollo queda separada para permitir solo `localhost:1420` y WebSocket HMR de Vite.
 
 ## 4. Intencion De Experiencia
 
@@ -380,7 +383,7 @@ Reglas:
 
 ## 11. Requisitos Visuales
 
-- Footer visible: `CinthiaRV - 2026`.
+- Footer visible: `Cinthia Romina Vota - 2026`.
 - Tamano fijo objetivo: `300 x 400 px`.
 - Ventana no redimensionable.
 - Ilustraciones locales alineadas a estado: inicio, foco, descanso, salida.
@@ -402,6 +405,7 @@ Reglas:
 - Sesiones y descanso finalizan por duracion real del audio local.
 - Audio se reproduce desde archivos locales.
 - No hay contenido remoto, CDNs, YouTube, iframes, scripts remotos ni assets externos en runtime.
-- Footer visible `CinthiaRV - 2026`.
+- La build empaquetada no usa `security.csp = null`.
+- Footer visible `Cinthia Romina Vota - 2026`.
 - Ventana fija `300 x 400`, no redimensionable.
 - Cerrar con sesion activa registra interrupcion sin modal pesado.

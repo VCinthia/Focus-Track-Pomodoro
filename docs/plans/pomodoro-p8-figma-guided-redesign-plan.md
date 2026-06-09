@@ -28,7 +28,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
 - Backend, cloud sync, telemetria, autenticacion o updater.
 - Cambiar el tamano fijo `300 x 400` salvo nueva decision explicita.
 - Cargar assets remotos o dependencias visuales desde CDN.
-- Code signing y CSP estricta para distribucion externa.
+- Code signing real para distribucion externa formal.
 
 ## 3. Dependencies And Gates
 
