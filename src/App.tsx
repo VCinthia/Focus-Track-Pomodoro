@@ -7,7 +7,7 @@ function App() {
       <main className="app-main">
         <SessionFlow />
       </main>
-      <footer className="app-footer">Cinthia Vota 2026</footer>
+      <footer className="app-footer">Cinthia Romina Vota - 2026</footer>
     </div>
   );
 }

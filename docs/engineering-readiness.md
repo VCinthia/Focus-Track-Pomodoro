@@ -74,14 +74,15 @@ El redisenio post-MVP queda documentado en:
 
 - Layout React/CSS compacto por frames Figma para seleccionar foco, transicionar, pausar, reanudar, completar, avanzar, detener, descartar y finalizar.
 - Contador visible `Focus today: N` derivado del registro local persistido.
-- Footer visible `Cinthia Vota 2026`.
+- Footer visible `Cinthia Romina Vota - 2026`.
 - Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
 - P8-W7 usa una barra propia `✨ Focus Track`; minimizar queda cubierto por el boton propio `-`.
 - P8-W2 implementa los frames como UI React/CSS nativa; los PDFs locales siguen como referencia canonica, no como runtime UI embebido.
 - P8-W3 implementa transiciones CSS locales de `260ms` entre frames y desactiva movimiento bajo `prefers-reduced-motion: reduce`.
 - P8-W4 agrega `resources/figma-assets/` con recortes de arte derivados de los PDFs y corrige controles visibles para alinearlos con Figma.
-- P8-W5 actualiza el footer a `Cinthia Vota 2026`, aumenta su legibilidad, redondea `Finalize session`, centra controles con iconos derivados del DOCX y documenta la viabilidad de marco propio.
+- P8-W5 aumenta la legibilidad del footer, redondea `Finalize session`, centra controles con iconos derivados del DOCX y documenta la viabilidad de marco propio.
 - P8-W7 desactiva las decoraciones nativas Tauri y agrega controles propios `-`/`x` derivados del DOCX con permisos explicitos `core:window:allow-minimize` y `core:window:allow-start-dragging`.
+- P8-W7 polish actualiza el footer a `Cinthia Romina Vota - 2026`, unifica las transiciones de foco con `Focus mode begins in 3... 2... 1` y balancea el espaciado de `Starting`/`GoodBye`.
 
 `src/domain/timer/` observado:
 
@@ -225,6 +226,7 @@ P8-W7 verification:
 - `npm test`: passed, 14 test files and 58 tests.
 - `npm run build`: passed.
 - Browser/CDP smoke at `300 x 400`: selector and focus 15 rendered with the app-owned `✨ Focus Track` titlebar and no overflow.
+- Browser/CDP polish smoke at `300 x 400`: `Starting` and `GoodBye` have balanced image, label and footer spacing, with no overflow.
 - `npm run tauri build`: passed from the documented Build Tools environment and regenerated release exe, MSI and NSIS.
 - Release desktop smoke: `-` minimized, `x` closed through the safe close path and no residual `widget-pomodoro` process remained.
 

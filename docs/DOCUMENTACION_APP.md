@@ -118,7 +118,7 @@ Principios de experiencia:
 
 ### Starting
 
-Muestra `Starting . . .` y luego avanza automaticamente a `Inicio`.
+Muestra `Starting . . 🎐` y luego avanza automaticamente a `Inicio`.
 
 Comportamiento:
 
@@ -147,12 +147,12 @@ Comportamiento:
 
 Textos detectados:
 
-- `Enjoy your focus track`
 - `Focus mode begins in 3... 2... 1`
 
 Comportamiento:
 
 - Funcionan como preparacion o cuenta regresiva.
+- Las transiciones hacia `15`, `30` y `45` usan el mismo mensaje `Focus mode begins in 3... 2... 1`.
 - Las transiciones hacia foco duran aproximadamente 7 segundos para reproducir el interlude completo antes de entrar al foco.
 - Luego navegan a la sesion de foco correspondiente.
 

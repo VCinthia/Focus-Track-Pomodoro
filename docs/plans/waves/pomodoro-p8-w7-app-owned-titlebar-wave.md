@@ -45,6 +45,15 @@ Replace the native Tauri frame with a Figma-aligned app-owned titlebar that uses
 - Adding maximize, resize, menus, tray, updater or remote runtime content.
 - Reworking session flow, audio durations or Figma frame art beyond the titlebar controls.
 
+## Polish Follow-Up
+
+- Keep `✨ Focus Track` as the app name in the titlebar, with slightly stronger size/weight and optical vertical alignment.
+- Center `Finalize session` text in the app-owned titlebar control.
+- Use `Starting . . 🎐` on the start frame.
+- Use the same `Focus mode begins in 3... 2... 1` transition screen for all focus selections.
+- Update the footer to `Cinthia Romina Vota - 2026`.
+- Balance `Starting` and `GoodBye` image, label and footer spacing inside the fixed `300 x 400` viewport.
+
 ## Checklist
 
 - [x] W8.8.1 Create P8-W7 branch and wave plan.
@@ -99,3 +108,4 @@ Smoke coverage:
 - Browser/CDP smoke at `300 x 400`: selector and focus 15 rendered with `✨ Focus Track`, `Finalize session`, `Minimize app`, `Close app`, no `Single Focus Track` text and no horizontal/vertical overflow.
 - `npm run tauri build`: passed after closing an already-running release exe that had locked `widget-pomodoro.exe`; regenerated release exe, MSI and NSIS.
 - Release desktop smoke: app opened with app-owned titlebar, `-` minimized, `x` closed, and no residual `widget-pomodoro` process remained.
+- Polish verification: `npm run build` passed; Browser/CDP at `300 x 400` measured `Starting` and `GoodBye` with image height `244px`, `16px` image-label gap, `16px` label-footer gap and no overflow.

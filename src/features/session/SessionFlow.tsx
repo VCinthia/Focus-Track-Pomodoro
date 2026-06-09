@@ -278,7 +278,7 @@ export function SessionFlow() {
         frameKind="frame-start"
       >
         <FigmaHero variant="start" />
-        <FigmaPill>Starting . . 🔍</FigmaPill>
+        <FigmaPill>Starting . . 🎐</FigmaPill>
       </SessionPanel>
     );
   }
@@ -696,9 +696,9 @@ function getTransitionCopy(
 
   if (sessionState.next.nominalLabel === "30") {
     return {
-      frameKind: "frame-transition-one",
+      frameKind: "frame-transition-two",
       heroVariant: "phone",
-      body: "Enjoy your focus track ✨",
+      body: "Focus mode begins in 3... 2... 1",
     };
   }
 
@@ -711,9 +711,9 @@ function getTransitionCopy(
   }
 
   return {
-    frameKind: "frame-start-focus",
-    heroVariant: getFocusHeroVariant(sessionState.next.nominalLabel),
-    body: `Focus: ${sessionState.next.nominalLabel} minutes`,
+    frameKind: "frame-transition-two",
+    heroVariant: "phone",
+    body: "Focus mode begins in 3... 2... 1",
   };
 }
 

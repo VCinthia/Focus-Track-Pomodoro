@@ -99,7 +99,7 @@ Las herramientas de productividad suelen exigir configuracion, cuentas o metrica
 - Cerrar/concluir app.
 - Registro local y contador diario derivado.
 - Assets visuales y audios locales.
-- Footer `Cinthia Vota 2026`.
+- Footer `Cinthia Romina Vota - 2026`.
 - Ventana final fija `300 x 400 px`, no redimensionable.
 
 ## Scope Excluded

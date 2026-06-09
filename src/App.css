@@ -81,7 +81,7 @@ p {
 .app-footer {
   position: absolute;
   right: 0;
-  bottom: 10px;
+  bottom: 13px;
   left: 0;
   z-index: 3;
   padding: 0 8px;
@@ -185,11 +185,11 @@ p {
 .window-controls {
   flex: 0 0 auto;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   height: 35px;
-  padding: 5px 6px 0 10px;
+  padding: 0 8px 0 10px;
   background: #bdc9cb;
   position: relative;
   z-index: 2;
@@ -200,25 +200,25 @@ p {
   min-width: 0;
   align-self: stretch;
   flex: 1;
-  padding-top: 3px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   -webkit-app-region: drag;
 }
 
 .window-actions {
   flex: 0 0 auto;
   display: flex;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
   -webkit-app-region: no-drag;
 }
 
 .window-title {
   color: #4f5c62;
-  font-size: 0.66rem;
-  font-weight: 500;
-  line-height: 1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transform: translateY(0.5px);
   white-space: nowrap;
 }
 
@@ -240,6 +240,7 @@ p {
 
 .window-control-button.finalize {
   width: 79px;
+  padding-top: 1px;
   white-space: nowrap;
 }
 
@@ -267,16 +268,16 @@ p {
   gap: 0;
   position: relative;
   z-index: 1;
-  padding: 13px 16px 34px;
+  padding: 16px 16px 26px;
 }
 
 .frame-select .panel-content {
-  padding-top: 19px;
+  padding-top: 16px;
 }
 
 .frame-start .panel-content,
 .frame-goodbye .panel-content {
-  padding-top: 20px;
+  padding-top: 16px;
 }
 
 .status-card {
@@ -383,7 +384,7 @@ p {
 
 .figma-hero {
   width: 268px;
-  height: 128px;
+  height: 158px;
   display: block;
   object-fit: cover;
   object-position: center center;
@@ -392,11 +393,11 @@ p {
 }
 
 .figma-hero-start {
-  height: 228px;
+  height: 244px;
 }
 
 .figma-hero-phone {
-  height: 150px;
+  height: 180px;
 }
 
 .figma-hero-focus-15 {
@@ -431,19 +432,19 @@ p {
 .frame-start .figma-pill,
 .frame-goodbye .figma-pill {
   min-height: 51px;
-  margin-top: 27px;
+  margin-top: 16px;
 }
 
 .frame-select .figma-pill,
 .frame-transition-one .figma-pill,
 .frame-transition-two .figma-pill {
   min-height: 44px;
-  margin-top: 33px;
+  margin-top: 25px;
 }
 
 .figma-focus-grid {
   width: 240px;
-  margin-top: 24px;
+  margin-top: 18px;
   align-items: center;
   justify-items: center;
 }
