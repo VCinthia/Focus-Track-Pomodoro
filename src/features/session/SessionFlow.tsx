@@ -15,7 +15,9 @@ import {
 } from "../../domain/session";
 import {
   closeCurrentWindow,
+  minimizeCurrentWindow,
   registerCloseRequested,
+  startCurrentWindowDrag,
   WindowControls,
 } from "../windowControls";
 import { useSessionAudio } from "../player";
@@ -258,6 +260,13 @@ export function SessionFlow() {
     <WindowControls
       showFinalizeSession={showFinalizeSession}
       onFinalizeSession={handleFinalizeSession}
+      onMinimizeWindow={() => {
+        void minimizeCurrentWindow();
+      }}
+      onCloseWindow={closeApplication}
+      onStartWindowDrag={() => {
+        void startCurrentWindowDrag();
+      }}
     />
   );
 

@@ -97,7 +97,7 @@ The implementation should use a restrained route transition between frames:
 ### Confirmed Product Decisions
 
 - Frame 11 is the confirmed exit/goodbye screen for `Finalize session`.
-- After reaching frame 11, the app closes through the `x` in the native app frame.
+- After reaching frame 11, the app closes through the app-owned `x` in the `✨ Focus Track` titlebar.
 - `Finalize session` completes the current session and counts it for persistence and `Focus today`.
 - Rest copy remains nominal (`Relax: 5 minutes`), but the timer follows the effective audio duration and displays `00:00` through `05:51`.
 - After rest completion or skip, the app returns to the complete selector with `15`, `30` and `45` all available.
@@ -115,4 +115,5 @@ Implementation status as of P8-W3:
 - Tauri dev smoke, release build and release smoke passed on 2026-06-05 from the documented Build Tools environment.
 - P8-W4 corrected the visual layer to use runtime artwork crops derived from the PDFs and removed non-Figma internal controls such as the app-rendered `x` and visible text action buttons.
 - P8-W5 uses `piezas graficas.docx` as the preferred source for discrete icon and hero pieces, returns to the selector after rest, delays the start and completed frames, and changes goodbye copy to `GoodBye 🎐`.
+- P8-W7 uses the updated `piezas graficas.docx` titlebar pieces for the app-owned `-` and `x` controls, shortens the title to `✨ Focus Track`, and hides the native Tauri frame.
 - P8-W6 replaces the transition interlude with a local 7 second MP3 and makes focus transition timing derive from that verified duration.

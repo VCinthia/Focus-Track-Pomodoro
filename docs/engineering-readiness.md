@@ -10,6 +10,7 @@ La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
 
 P8-W5 pule divergencias posteriores: frame start visible aproximadamente 2 segundos, transiciones de foco con tiempo perceptible para `interlude session.mp3`, descanso vuelve al selector completo, frame completed vuelve al selector despues de aproximadamente 3 segundos, iconos circulares salen de `piezas graficas.docx` como assets derivados y goodbye usa `GoodBye 🎐`.
+P8-W7 implementa el analisis de marco propio: la ventana Tauri queda sin decoraciones nativas y la app usa una barra `✨ Focus Track` con `Finalize session`, `-` minimizar y `x` cerrar derivados de las piezas graficas.
 
 P8-W6 reemplaza `interlude session.mp3` por el clip local `0:00` a `0:07`, declara la duracion verificada de 7 segundos y hace que las transiciones hacia foco esperen esa duracion antes de iniciar el audio activo.
 
@@ -51,7 +52,7 @@ El redisenio post-MVP queda documentado en:
 - App: `widget-pomodoro`
 - Scripts: `dev`, `build`, `preview`, `test`, `tauri`
 - Dependencies: `react`, `react-dom`
-- Dependency added by P3-W2: `@tauri-apps/api`, official Tauri frontend API now used for close-request handling and the explicit app-exit command bridge. The native frame owns minimize.
+- Dependency added by P3-W2: `@tauri-apps/api`, official Tauri frontend API now used for close-request handling, app-owned minimize, app-owned drag region and the explicit app-exit command bridge.
 - Dev dependencies: `@tauri-apps/cli`, `@vitejs/plugin-react`, `typescript`, `vite`, `vitest`, React types.
 - `vitest` is dev-only and was added for P2-W1 reducer unit tests because the scaffold did not include a test runner.
 
@@ -75,11 +76,12 @@ El redisenio post-MVP queda documentado en:
 - Contador visible `Focus today: N` derivado del registro local persistido.
 - Footer visible `Cinthia Vota 2026`.
 - Control visible `Finalize session` para finalizar solo la sesion actual y control de cierre de app.
-- El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
+- P8-W7 usa una barra propia `✨ Focus Track`; minimizar queda cubierto por el boton propio `-`.
 - P8-W2 implementa los frames como UI React/CSS nativa; los PDFs locales siguen como referencia canonica, no como runtime UI embebido.
 - P8-W3 implementa transiciones CSS locales de `260ms` entre frames y desactiva movimiento bajo `prefers-reduced-motion: reduce`.
 - P8-W4 agrega `resources/figma-assets/` con recortes de arte derivados de los PDFs y corrige controles visibles para alinearlos con Figma.
-- P8-W5 actualiza el footer a `Cinthia Vota 2026`, aumenta su legibilidad, redondea `Finalize session`, centra controles con iconos derivados del DOCX y mantiene el marco nativo Tauri.
+- P8-W5 actualiza el footer a `Cinthia Vota 2026`, aumenta su legibilidad, redondea `Finalize session`, centra controles con iconos derivados del DOCX y documenta la viabilidad de marco propio.
+- P8-W7 desactiva las decoraciones nativas Tauri y agrega controles propios `-`/`x` derivados del DOCX con permisos explicitos `core:window:allow-minimize` y `core:window:allow-start-dragging`.
 
 `src/domain/timer/` observado:
 
@@ -214,8 +216,17 @@ npm run tauri dev
 - P8-W2 reemplazo el layout visual por frames React/CSS basados en el mapa Figma, con smoke visual `300 x 400`.
 - P8-W3 cerro motion final, smoke desktop Tauri, build release y smoke release.
 - P8-W5 cierra el polish de fidelidad/flujo antes de P9: selector libre post-descanso, completed auto-return, iconos de piezas graficas y analisis de marco nativo vs marco propio documentado.
+- P8-W7 implementa el marco propio antes de P9: barra `✨ Focus Track`, ventana sin decoraciones nativas, botones propios `-` y `x`, drag region y permissions explicitas de ventana.
 - PowerShell normal todavia requiere reparar PATH/SDK para compilar Tauri sin el entorno Build Tools documentado.
 - Distribucion externa todavia requiere CSP estricta y code signing review.
+
+P8-W7 verification:
+
+- `npm test`: passed, 14 test files and 58 tests.
+- `npm run build`: passed.
+- Browser/CDP smoke at `300 x 400`: selector and focus 15 rendered with the app-owned `✨ Focus Track` titlebar and no overflow.
+- `npm run tauri build`: passed from the documented Build Tools environment and regenerated release exe, MSI and NSIS.
+- Release desktop smoke: `-` minimized, `x` closed through the safe close path and no residual `widget-pomodoro` process remained.
 
 ## Final Run Instructions
 

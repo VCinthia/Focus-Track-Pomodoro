@@ -154,6 +154,6 @@ Completed: 2026-06-02
 - Capability/filesystem grep reporta solo `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
 - Updater automatico no esta configurado.
 - `npm run tauri build` genera `widget-pomodoro.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
-- P6 agrega solo el comando nativo custom `exit_app`, sin input, para cerrar el proceso desde el boton del marco; no agrega filesystem, shell, red, scopes ni permisos nuevos.
+- P6 agrega solo el comando nativo custom `exit_app`, sin input, para cerrar el proceso desde el control de cierre; no agrega filesystem, shell, red, scopes ni permisos nuevos. P8-W7 mueve ese cierre a la `x` propia de la barra `✨ Focus Track` y agrega solo permisos core granulares de ventana para minimizar y drag.
 - `security.csp = null` queda aceptado para MVP local y debe endurecerse antes de distribucion externa.
 - Code signing queda fuera del MVP local y debe revisarse antes de distribucion externa.

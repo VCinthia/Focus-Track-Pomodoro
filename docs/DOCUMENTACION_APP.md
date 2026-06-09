@@ -5,13 +5,14 @@
 MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08:
 
 - App Tauri + React + TypeScript + npm implementada.
-- Ventana fija `300 x 400`, no redimensionable, no maximizizable y minimizable desde el marco de la app.
+- Ventana fija `300 x 400`, no redimensionable, no maximizizable y con barra propia de app.
 - Selector de foco `15`, `30`, `45`, temporizador, pausa/reanudacion, cancelacion, finalizacion, cierre y descanso implementados.
 - Duracion efectiva derivada de metadata de audio local con fallback verificado.
 - Fade de volumen de aproximadamente 2 segundos al iniciar y finalizar sesiones de foco/descanso.
-- El widget ya no incluye boton interno de minimizar; el marco nativo cubre esa accion.
+- P8-W7 reemplaza el marco nativo por una barra propia `✨ Focus Track`.
 - La accion visible `Finalize session` finaliza solo la sesion actual.
-- El cierre desde el marco nativo finaliza la sesion activa, baja el audio y cierra el proceso.
+- El boton propio `-` minimiza sin pausar sesion ni audio.
+- El boton propio `x` finaliza el cierre seguro: registra la sesion activa si aplica, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
 - Tests automatizados actuales pasan: 12 archivos, 54 tests.
@@ -46,7 +47,7 @@ La primera version debe cubrir:
 - Texto contextual de sesion actual y musica activa.
 - Descanso nominal de 5 minutos posterior a sesiones de 15 y 30, con opcion de saltearlo.
 - Conteo visible de sesiones completadas en el dia.
-- Minimizar el widget desde el marco nativo de la app.
+- Minimizar el widget desde el boton propio `-` de la barra `✨ Focus Track`.
 - Finalizar/cancelar la sesion actual sin cerrar toda la app.
 - Cierre/salida del widget cuando la usuaria decide concluir el trabajo.
 - Retorno al selector cuando corresponda.
@@ -230,7 +231,7 @@ Comportamiento:
 
 - Se alcanza desde `Finalize session`.
 - `Finalize session` completa y cuenta la sesion actual antes de navegar a este frame.
-- La app se cierra con la `x` del marco nativo.
+- La app se cierra con la `x` propia de la barra `✨ Focus Track`.
 
 ## 6. Flujo Principal
 
@@ -288,7 +289,7 @@ flowchart TD
     RestA -->|Finalize session| Goodbye
     RestB -->|Finalize session| Goodbye
     Completed -->|aprox. 3 segundos| Inicio
-    Goodbye -->|native x| Closed
+    Goodbye -->|app-owned x| Closed
 ```
 
 ## 7. Temporizador
@@ -331,7 +332,7 @@ Formato visible:
 
 ### Minimizar
 
-- Minimiza desde el marco nativo de la app.
+- Minimiza desde el boton propio `-` de la barra `✨ Focus Track`.
 - No pausa sesion ni audio.
 - Al restaurar, mantiene temporizador, progreso, pista y estado.
 - La ventana no debe ser redimensionable.

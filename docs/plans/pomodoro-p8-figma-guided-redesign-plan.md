@@ -1,7 +1,7 @@
 # Phase Plan P8 - Figma Guided Redesign Implementation
 
 Date: 2026-06-08
-Status: Done - Interlude Duration Synced
+Status: Done - App-Owned Titlebar Verified
 Phase: `P8`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source flow: `docs/figma-redesign-flow.md`
@@ -21,6 +21,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
 - Mantener fade de audio, persistencia local, contador diario y cierre Tauri.
 - Actualizar tests, smoke checks y documentacion.
 - Sincronizar el interlude local de 7 segundos con el timing de transiciones hacia foco.
+- Reemplazar el marco nativo por una barra propia `✨ Focus Track` con controles `-` y `x` derivados de piezas graficas.
 
 ### Excluded
 
@@ -164,6 +165,33 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
   - `npm run build`: passed.
   - Runtime safety grep found no `youtube`, `iframe`, `cdn`, `script src`, `telemetry` or `updater` references in `src` or `src-tauri`.
 
+- [x] R8.8 Implementar marco propio de app.
+  Files:
+  - `src-tauri/tauri.conf.json`
+  - `src-tauri/capabilities/default.json`
+  - `src/features/windowControls/`
+  - `src/features/session/SessionFlow.tsx`
+  - `src/App.css`
+  - `resources/figma-assets/`
+  - `docs/`
+  Acceptance:
+  - La ventana Tauri usa `decorations: false`.
+  - La barra propia muestra `✨ Focus Track`, `Finalize session`, `-` y `x` sin overflow en `300 x 400`.
+  - `-` minimiza sin pausar sesion ni audio.
+  - `x` usa el cierre seguro existente con persistencia, fade-out y salida explicita.
+  - La zona de titulo permite drag en runtime Tauri.
+  Verification:
+  - `npm test`
+  - `npm run build`
+  - Browser/CDP smoke `300 x 400`
+  - `npm run tauri build`
+  Evidence:
+  - `npm test`: passed, 14 test files and 58 tests.
+  - `npm run build`: passed.
+  - Browser/CDP smoke at `300 x 400` verified selector and focus 15 with `✨ Focus Track`, own `-`/`x` controls and no overflow.
+  - `npm run tauri build`: passed and regenerated release exe, MSI and NSIS.
+  - Release desktop smoke verified app-owned titlebar, minimize via `-`, close via `x` and no residual `widget-pomodoro` process.
+
 ## 5. Exit Criteria
 
 - El flujo Figma documentado esta implementado.
@@ -171,7 +199,7 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
 - `Finalize session`, `Stop`, back arrow y next cumplen la semantica documentada.
 - El descanso mantiene copy nominal y timer efectivo de `00:00` a `05:51`.
 - Las transiciones hacia foco reproducen el interlude local completo de 7 segundos antes de iniciar el audio activo.
-- La UI respeta los frames locales de Figma y la ventana fija.
+- La UI respeta los frames locales de Figma, la ventana fija y la barra propia `✨ Focus Track`.
 - Las transiciones visuales son suaves y accesibles.
 - Tests, build y smokes Tauri pasan.
 
@@ -183,3 +211,4 @@ Implementar el redisenio post-MVP basado en los PDFs de Figma y el flujo pulido 
 - `docs/plans/waves/pomodoro-p8-w4-pdf-faithful-ui-fix-wave.md`
 - `docs/plans/waves/pomodoro-p8-w5-figma-flow-polish-wave.md`
 - `docs/plans/waves/pomodoro-p8-w6-interlude-duration-wave.md`
+- `docs/plans/waves/pomodoro-p8-w7-app-owned-titlebar-wave.md`

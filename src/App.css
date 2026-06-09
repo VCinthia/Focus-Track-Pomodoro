@@ -185,26 +185,46 @@ p {
 .window-controls {
   flex: 0 0 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  height: 37px;
-  padding: 0 16px;
+  gap: 6px;
+  height: 35px;
+  padding: 5px 6px 0 10px;
   background: #bdc9cb;
   position: relative;
   z-index: 2;
+  user-select: none;
+}
+
+.window-drag-region {
+  min-width: 0;
+  align-self: stretch;
+  flex: 1;
+  padding-top: 3px;
+  display: flex;
+  align-items: flex-start;
+  -webkit-app-region: drag;
+}
+
+.window-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  -webkit-app-region: no-drag;
 }
 
 .window-title {
   color: #4f5c62;
-  font-size: 0.77rem;
+  font-size: 0.66rem;
+  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
 }
 
 .window-control-button {
   width: auto;
-  height: 19px;
+  height: 20px;
   padding: 0;
   display: inline-grid;
   place-items: center;
@@ -215,11 +235,26 @@ p {
   font-size: 0.61rem;
   font-weight: 500;
   line-height: 1;
+  -webkit-app-region: no-drag;
 }
 
 .window-control-button.finalize {
-  width: 88px;
+  width: 79px;
   white-space: nowrap;
+}
+
+.window-control-button.icon-only {
+  width: 20px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+}
+
+.window-control-button.icon-only img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  pointer-events: none;
 }
 
 .panel-content {

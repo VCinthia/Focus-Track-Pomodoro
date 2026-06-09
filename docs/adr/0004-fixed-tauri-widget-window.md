@@ -1,7 +1,7 @@
 # ADR 0004: Ventana Tauri Fija Tipo Widget
 
 Date: 2026-06-01
-Status: Proposed Restored
+Status: Accepted, Implemented, Amended By P8-W7
 Builds on: ADR 0001
 
 ## Context
@@ -22,15 +22,17 @@ La implementacion final configurara la ventana Tauri como widget fijo:
 - no redimensionable
 - minimizable
 - cerrable
+- sin decoraciones nativas Tauri desde P8-W7
 - sin contenido remoto
 
 Controles:
 
-- minimizar: no pausa sesion ni audio;
+- minimizar: boton propio `-`, no pausa sesion ni audio;
 - finalizar/cancelar sesion: vuelve a `Inicio` y registra interrupcion si aplica;
-- cerrar: registra interrupcion si hay sesion activa y cierra o muestra `Exit` breve.
+- cerrar: boton propio `x`, registra interrupcion si hay sesion activa y cierra o muestra `Exit` breve.
+- arrastrar ventana: zona de titulo `✨ Focus Track` con `startDragging`.
 
-Los controles de ventana deben usar solo permisos estrictamente necesarios. No habilitan shell/open, dialog, filesystem amplio, updater, red ni comandos nativos custom salvo decision posterior.
+Los controles de ventana deben usar solo permisos estrictamente necesarios. P8-W7 agrega permisos granulares `core:window:allow-minimize` y `core:window:allow-start-dragging`. No habilitan shell/open, dialog, filesystem amplio, updater, red ni comandos nativos custom salvo decision posterior.
 
 ## Alternatives Considered
 
@@ -60,4 +62,5 @@ Verificar:
 - no redimensionable;
 - minimizar no pausa;
 - cerrar con sesion activa registra interrupcion;
+- barra propia sin decoraciones nativas y sin overflow en `300 x 400`;
 - capabilities/permissions/scopes sin acceso remoto o filesystem amplio.

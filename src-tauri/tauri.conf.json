@@ -21,7 +21,8 @@
         "maxWidth": 300,
         "maxHeight": 400,
         "resizable": false,
-        "maximizable": false
+        "maximizable": false,
+        "decorations": false
       }
     ],
     "security": {

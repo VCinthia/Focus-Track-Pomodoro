@@ -43,7 +43,7 @@ Fase de implementacion:
 ## Decisiones Confirmadas El 2026-06-04
 
 - Frame 11 es la pantalla de salida/goodbye de `Finalize session`.
-- La app se cierra desde la `x` del marco nativo despues de llegar al frame 11.
+- Decision original: la app se cerraba desde la `x` del marco nativo despues de llegar al frame 11. Superseded por P8-W7: la app se cierra desde la `x` propia de la barra `✨ Focus Track`.
 - `Finalize session` completa y cuenta la sesion actual.
 - El texto de descanso `Relax: 5 minutes` es correcto.
 - El timer de descanso debe mostrar la duracion efectiva del audio, de `00:00` a `05:51`.

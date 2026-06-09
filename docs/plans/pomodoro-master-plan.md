@@ -28,9 +28,9 @@ P6 fue cerrado con evidencia:
 
 - Audio activo de foco/descanso arranca con fade-in de aproximadamente 2 segundos.
 - Completar, cancelar, finalizar, saltear descanso y cerrar con sesion activa aplican fade-out de aproximadamente 2 segundos antes de detener el audio.
-- El boton interno de minimizar fue retirado; minimizar queda cubierto por el marco nativo.
+- P8-W7 reemplaza el marco nativo por una barra propia `✨ Focus Track` con boton `-` para minimizar.
 - La accion visible `Finalize session` finaliza solo la sesion actual.
-- El cierre desde el marco nativo y el control interno finalizan la sesion activa, bajan el audio y ejecutan salida Tauri explicita sin dejar `widget-pomodoro` residual.
+- El cierre desde la `x` propia y el control interno finalizan la sesion activa, bajan el audio y ejecutan salida Tauri explicita sin dejar `widget-pomodoro` residual.
 - `npm test` pasa con 11 archivos de test y 48 tests.
 - `npm run build` pasa.
 - `cargo check` pasa desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
@@ -63,6 +63,7 @@ P8 queda cerrado con el redisenio Figma implementado:
 
 - P8-W1 completo: modelo de sesion, controles nuevos y persistencia del rail `15 -> 30 -> 45`.
 - P8-W2 completo: UI React/CSS por frames Figma, descanso reutilizable y smoke visual `300 x 400`.
+- P8-W7 completo: ventana Tauri frameless con barra propia `✨ Focus Track`, controles `-` y `x` derivados de piezas graficas y permissions explicitas de ventana.
 - P8-W3 completo: motion accesible, smoke desktop, build release y smoke release.
 - P8-W4 completo: correccion visual contra PDFs reales, assets derivados locales, sin `x` interna ni botones de texto ajenos al diseno; release Tauri regenerado.
 - P8-W5 completo: start visible aproximadamente 2 segundos, foco inicial con interlude no forzado por boton unico, descanso vuelve al selector completo, completed vuelve al selector despues de aproximadamente 3 segundos, piezas graficas documentadas y assets derivados actualizados.
@@ -102,7 +103,7 @@ P3 fue cerrado con evidencia:
 - Ventana Tauri final configurada en `300 x 400`, no redimensionable y no maximizizable.
 - Controles compactos de minimizar, finalizar sesion y cerrar app conectados desde React.
 - Minimizar no pausa la sesion; finalizar sesion vuelve al selector; cerrar app marca interrupcion y entra en salida.
-- `@tauri-apps/api` agregado como API oficial de Tauri para controles de ventana; no se agregaron plugins, comandos nativos ni capabilities extra.
+- `@tauri-apps/api` agregado como API oficial de Tauri para controles de ventana; P8-W7 agrega solo permissions explicitas de ventana para minimizar y drag, sin plugins, shell, dialog ni filesystem amplio.
 - `npm run build`, `npm test`, `npm run tauri dev` y checks de contenido remoto/capabilities pasan.
 
 P2 fue cerrado con evidencia:
@@ -188,7 +189,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
 
 - [x] P6. Finalizacion del MVP
   - `docs/plans/pomodoro-p6-mvp-finalization-plan.md`
-  - P6-W1 completo: fade de volumen, simplificacion de controles y fix de cierre desde el marco.
+- P6-W1 completo: fade de volumen, simplificacion de controles y fix de cierre desde el marco.
 
 - [x] P7. Intake de rediseno UI post-MVP
   - `docs/plans/pomodoro-p7-post-mvp-ui-redesign-plan.md`
@@ -197,7 +198,8 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
 - [x] P8. Implementacion de redisenio Figma
   - `docs/plans/pomodoro-p8-figma-guided-redesign-plan.md`
   - P8-W1 completo: modelo de estado secuencial, controles nuevos, timer efectivo de descanso y persistencia.
-  - P8-W2 completo: UI de frames Figma implementada como CSS nativo local con smoke visual `300 x 400`.
+- P8-W2 completo: UI de frames Figma implementada como CSS nativo local con smoke visual `300 x 400`.
+- P8-W7 completo: marco propio `✨ Focus Track` y ventana Tauri sin decoraciones nativas.
   - P8-W3 completo: motion, smoke desktop, build release y smoke release.
   - P8-W4 completo: fidelidad visual corregida contra los PDFs locales y release Tauri regenerado.
   - P8-W5 completo: fidelidad/flujo pulidos con piezas graficas, selector libre post-descanso y completed auto-return.
@@ -214,7 +216,7 @@ El programa termina solo cuando:
 - Las transiciones hacia foco esperan el interlude local verificado de 7 segundos antes de iniciar el audio activo.
 - Duracion efectiva viene del audio local.
 - Contador diario deriva del registro local.
-- Ventana final `300 x 400`, fija y minimizable.
+- Ventana final `300 x 400`, fija, frameless y minimizable desde la barra propia.
 - Audio local reproduce foco y descanso.
 - No hay runtime remoto, telemetry, backend ni updater.
 - Capabilities/permissions/scopes son minimos y documentados.

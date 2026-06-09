@@ -58,6 +58,8 @@ Cons:
 
 Future implementation should recreate app-owned `x` close and `-` minimize controls, preserve close-request persistence and verify no residual `widget-pomodoro` process.
 
+P8-W7 implements this follow-up with a shortened `✨ Focus Track` titlebar and graphic-piece `-`/`x` controls.
+
 ## Implementation Notes
 
 - The normal post-rest pattern is now:

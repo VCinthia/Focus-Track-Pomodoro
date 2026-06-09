@@ -1,7 +1,7 @@
 # ADR 0005 - Figma Guided Sequential Focus Flow
 
 Date: 2026-06-08
-Status: Accepted, Implemented And Amended By P8-W5
+Status: Accepted, Implemented And Amended By P8-W7
 
 ## Context
 
@@ -36,7 +36,7 @@ The app will distinguish these controls:
 ## Confirmed Product Details
 
 - `Finalize session` completes the current session, increments the completed focus count when applicable, and navigates to the goodbye frame.
-- The goodbye frame is frame 11. The final process close happens through the `x` in the native app frame.
+- The goodbye frame is frame 11. The final process close happens through the app-owned `x` in the `✨ Focus Track` titlebar.
 - The rest heading remains nominal as `Relax: 5 minutes`.
 - The rest timer follows the existing verified audio duration and displays elapsed time from `00:00` to `05:51`.
 
@@ -52,3 +52,7 @@ User feedback after PDF-fidelity correction changed the post-rest behavior:
 - `Next` from rest skips the rest and returns to the complete selector instead of forcing the next focus duration.
 
 The original rail remains useful historical context, but `docs/figma-redesign-flow.md` and P8-W5 are the current runtime source of truth.
+
+## P8-W7 Amendment
+
+The native Tauri frame is hidden and replaced by an app-owned `✨ Focus Track` titlebar. The titlebar keeps `Finalize session`, adds graphic-piece `-` and `x` controls, uses `-` for minimize, uses `x` for the existing safe close path and uses the title area as the drag region.
