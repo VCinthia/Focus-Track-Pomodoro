@@ -5,7 +5,7 @@ Status: P8 Done - Interlude Duration Synced
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5` y `P8-W6` estan cerradas con evidencia documental. Para P8-W6 pasan `npm test` y `npm run build`; el interlude local queda verificado en 7 segundos y las transiciones de foco esperan esa duracion. El redisenio Figma post-MVP queda implementado y verificado.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6` y `P8-W7` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. El redisenio Figma post-MVP queda implementado y verificado.
 
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
 
@@ -229,6 +229,7 @@ P8-W7 verification:
 - Browser/CDP polish smoke at `300 x 400`: `Starting` and `GoodBye` have balanced image, label and footer spacing, with no overflow.
 - `npm run tauri build`: passed from the documented Build Tools environment and regenerated release exe, MSI and NSIS.
 - Release desktop smoke: `-` minimized, `x` closed through the safe close path and no residual `widget-pomodoro` process remained.
+- 2026-06-09 recheck on `1a60995`: `npm test`, `npm run build`, `npm run tauri build` and release desktop smoke passed; Start Menu and pinned taskbar shortcuts point at `src-tauri\target\release\widget-pomodoro.exe`.
 
 ## Final Run Instructions
 

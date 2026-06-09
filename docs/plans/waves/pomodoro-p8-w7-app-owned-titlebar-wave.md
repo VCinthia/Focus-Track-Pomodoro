@@ -109,3 +109,4 @@ Smoke coverage:
 - `npm run tauri build`: passed after closing an already-running release exe that had locked `widget-pomodoro.exe`; regenerated release exe, MSI and NSIS.
 - Release desktop smoke: app opened with app-owned titlebar, `-` minimized, `x` closed, and no residual `widget-pomodoro` process remained.
 - Polish verification: `npm run build` passed; Browser/CDP at `300 x 400` measured `Starting` and `GoodBye` with image height `244px`, `16px` image-label gap, `16px` label-footer gap and no overflow.
+- 2026-06-09 recheck: `npm test`, `npm run build` and `npm run tauri build` passed on `1a60995`; release exe screenshot confirmed `✨ Focus Track` and `Cinthia Romina Vota - 2026`, and desktop close via app-owned `x` left no residual process.

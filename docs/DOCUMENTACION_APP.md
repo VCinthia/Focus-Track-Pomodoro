@@ -15,7 +15,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - El boton propio `x` finaliza el cierre seguro: registra la sesion activa si aplica, baja el audio y cierra el proceso.
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
-- Tests automatizados actuales pasan: 12 archivos, 54 tests.
+- Tests automatizados actuales pasan: 14 archivos, 58 tests.
 - Build release Tauri pasa y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.

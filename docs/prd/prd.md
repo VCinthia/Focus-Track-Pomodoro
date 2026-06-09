@@ -1,7 +1,7 @@
 # PRD - Widget Pomodoro
 
 Date: 2026-06-08
-Status: MVP Finalized - Figma Flow Polished And Interlude Synced
+Status: MVP Finalized - App-Owned Titlebar Verified
 
 Source artifacts:
 
@@ -24,7 +24,7 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - P8-W7 replaces the native app frame with an app-owned `✨ Focus Track` titlebar; its `-` button covers minimize.
 - The visible active-session action is `Finalize session` and finalizes only the current session.
 - The app-owned `x` close finalizes any active session as appropriate, fades out audio, and exits the process without residual `widget-pomodoro`.
-- `npm test` passes with 12 test files and 54 tests.
+- `npm test` passes with 14 test files and 58 tests.
 - `npm run tauri build` passes and generates release executable, MSI and NSIS artifacts.
 - Runtime security baseline verified: no remote content, telemetry, backend, automatic updater or broad filesystem access.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.

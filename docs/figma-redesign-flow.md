@@ -1,7 +1,7 @@
 # Figma Redesign Flow - Widget Pomodoro
 
 Date: 2026-06-08
-Status: Implemented, PDF-Corrected, Flow-Polished And Interlude-Synced
+Status: Implemented, PDF-Corrected, Flow-Polished, Interlude-Synced And App-Owned Titlebar
 
 ## 1. Source Frames
 
