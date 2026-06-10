@@ -81,9 +81,9 @@ P9-W3 validates the local Visual Studio/Windows SDK repair: `npm run tauri build
 Use `signtool verify` from the Windows SDK:
 
 ```powershell
-signtool verify /pa /v "src-tauri\target\release\widget-pomodoro.exe"
-signtool verify /pa /v "src-tauri\target\release\bundle\msi\Widget Pomodoro_0.1.0_x64_en-US.msi"
-signtool verify /pa /v "src-tauri\target\release\bundle\nsis\Widget Pomodoro_0.1.0_x64-setup.exe"
+signtool verify /pa /v "src-tauri\target\release\focus-track.exe"
+signtool verify /pa /v "src-tauri\target\release\bundle\msi\Focus Track_0.1.1_x64_en-US.msi"
+signtool verify /pa /v "src-tauri\target\release\bundle\nsis\Focus Track_0.1.1_x64-setup.exe"
 ```
 
 Acceptance:
@@ -96,6 +96,8 @@ Acceptance:
 ## Current Status
 
 P9-W2 defines the signing decision, artifact targets, Tauri configuration path, secret boundary and verification commands.
+
+P9-W4 updates the distribution identity to `Focus Track` and the Windows binary target to `focus-track.exe`. The `identifier` remains `com.cinthiarv.widgetpomodoro` for upgrade and storage continuity.
 
 Pending before signed public distribution:
 

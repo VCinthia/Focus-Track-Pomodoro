@@ -1,7 +1,7 @@
 # Phase Plan P9 - Distribution Hardening
 
 Date: 2026-06-10
-Status: P9-W3 Verified - Certificate Pending
+Status: P9-W4 Verified - Certificate Pending
 Phase: `P9`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source security baseline: `docs/security-baseline.md`
@@ -23,6 +23,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - Ampliar tests estaticos para evitar regresar a CSP nula.
 - Regenerar build release Tauri.
 - Validar el entorno local reparado, la build release desde PowerShell normal y la instalacion local NSIS.
+- Pulir identidad distribuida: producto `Focus Track`, binario `focus-track.exe`, version `0.1.1` e icono propio.
 
 ### Excluded
 
@@ -119,11 +120,36 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
   Evidence:
   - P9-W3 valida `npm run tauri build` desde PowerShell normal y actualiza `%LOCALAPPDATA%\Widget Pomodoro\widget-pomodoro.exe`.
 
+- [x] R9.6 Pulir identidad de app distribuida.
+  Files:
+  - `src-tauri/tauri.conf.json`
+  - `src-tauri/Cargo.toml`
+  - `package.json`
+  - `package-lock.json`
+  - `resources/app-icon-source.svg`
+  - `src-tauri/icons/*`
+  - `docs/plans/waves/pomodoro-p9-w4-app-identity-polish-wave.md`
+  Acceptance:
+  - El producto se llama `Focus Track`.
+  - El binario release se llama `focus-track.exe`; no se usa emoji en el nombre de archivo por compatibilidad con Cargo/Windows tooling.
+  - La version sube a `0.1.1` para que el instalador trate el rename/icon como actualizacion real.
+  - El icono default de Tauri queda reemplazado por un icono propio legible en 32px.
+  - El `identifier` se conserva para continuidad de upgrade/storage.
+  Verification:
+  - `npm test`
+  - `npm run build`
+  - `cargo check --manifest-path src-tauri\Cargo.toml`
+  - `npm run tauri build`
+  - Installed app smoke
+  Evidence:
+  - P9-W4 genera iconos desde `resources/app-icon-source.svg` y cambia metadata de distribucion a `Focus Track`.
+
 ## 5. Exit Criteria
 
 - P9-W1 queda cerrado con CSP estricta implementada.
 - Code signing queda definido; la firma real queda pendiente de certificado o proveedor de firma.
 - P9-W3 deja validado el entorno local reparado y la app instalada actualizada.
+- P9-W4 deja pulida la identidad distribuida y reemplaza el icono default.
 - No hay runtime remoto, telemetria, updater ni permisos amplios.
 - Release Tauri se regenera y abre correctamente.
 
@@ -132,3 +158,4 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - `docs/plans/waves/pomodoro-p9-w1-csp-code-signing-readiness-wave.md`
 - `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`
 - `docs/plans/waves/pomodoro-p9-w3-environment-validation-wave.md`
+- `docs/plans/waves/pomodoro-p9-w4-app-identity-polish-wave.md`

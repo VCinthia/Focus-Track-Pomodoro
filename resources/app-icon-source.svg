@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="164" y1="112" x2="860" y2="912" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6ecd7"/>
+      <stop offset="1" stop-color="#d8ecf2"/>
+    </linearGradient>
+    <linearGradient id="track" x1="244" y1="220" x2="816" y2="796" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#174a9b"/>
+      <stop offset="0.55" stop-color="#1f78c8"/>
+      <stop offset="1" stop-color="#1fb6c9"/>
+    </linearGradient>
+    <linearGradient id="focus" x1="380" y1="306" x2="672" y2="706" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7abb"/>
+      <stop offset="0.6" stop-color="#ec477e"/>
+      <stop offset="1" stop-color="#b52156"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#1a2340" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect x="96" y="96" width="832" height="832" rx="224" fill="url(#bg)"/>
+
+  <g filter="url(#softShadow)">
+    <path
+      d="M720 302c-54-50-126-80-206-80-168 0-304 136-304 304h110c0-107 87-194 194-194 50 0 95 19 130 50l-82 82h250V214l-92 88Z"
+      fill="url(#track)"/>
+    <path
+      d="M304 722c54 50 126 80 206 80 168 0 304-136 304-304H704c0 107-87 194-194 194-50 0-95-19-130-50l82-82H212v250l92-88Z"
+      fill="#2f243d"/>
+    <circle cx="512" cy="512" r="154" fill="url(#focus)"/>
+    <circle cx="512" cy="512" r="72" fill="#f6ecd7"/>
+    <path d="M512 410v96l70 42" fill="none" stroke="#2f243d" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M748 188l22 44 49 7-36 34 9 49-44-24-44 24 9-49-36-34 49-7 22-44Z" fill="#f2b84b"/>
+</svg>

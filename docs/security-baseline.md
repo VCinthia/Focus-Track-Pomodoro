@@ -1,7 +1,7 @@
 # Security Baseline - Widget Pomodoro
 
-Date: 2026-06-09
-Status: Verified For Current MVP Core, P9-W1 CSP And P9-W2 Signing Definition
+Date: 2026-06-10
+Status: Verified For Current MVP Core, P9 CSP, Signing Definition And App Identity
 
 Source docs:
 
@@ -166,7 +166,7 @@ Completed: 2026-06-02
 - Grep completo reporta registry sources en `Cargo.lock`; no hay runtime UI remoto.
 - Capability/filesystem grep reporta solo `permissions: ["core:default"]`; no hay `fs:` ni home/download/desktop/document scopes.
 - Updater automatico no esta configurado.
-- `npm run tauri build` genera `widget-pomodoro.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
+- `npm run tauri build` genera `focus-track.exe`, MSI y NSIS; las descargas de tooling MSI/NSIS ocurren durante build desde fuentes verificadas por hash y no agregan contenido remoto al runtime.
 - P6 agrega solo el comando nativo custom `exit_app`, sin input, para cerrar el proceso desde el control de cierre; no agrega filesystem, shell, red, scopes ni permisos nuevos. P8-W7 mueve ese cierre a la `x` propia de la barra `✨ Focus Track` y agrega solo permisos core granulares de ventana para minimizar y drag.
 - P9-W1 reemplaza `security.csp = null` por una CSP estricta de produccion y `devCsp` separado para Vite localhost/HMR.
 - P9-W1 agrega un test estatico para evitar regresar a CSP nula o habilitar inline/eval en la CSP de produccion.

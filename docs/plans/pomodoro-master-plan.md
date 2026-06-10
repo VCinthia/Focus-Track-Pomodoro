@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
 Date: 2026-06-10
-Status: P9-W3 Environment Validated
+Status: P9-W4 App Identity Polished
 Owner: `CinthiaRV`
 
 Source docs:
@@ -31,7 +31,7 @@ P6 fue cerrado con evidencia:
 - Completar, cancelar, finalizar, saltear descanso y cerrar con sesion activa aplican fade-out de aproximadamente 2 segundos antes de detener el audio.
 - P8-W7 reemplaza el marco nativo por una barra propia `✨ Focus Track` con boton `-` para minimizar.
 - La accion visible `Finalize session` finaliza solo la sesion actual.
-- El cierre desde la `x` propia y el control interno finalizan la sesion activa, bajan el audio y ejecutan salida Tauri explicita sin dejar `widget-pomodoro` residual.
+- El cierre desde la `x` propia y el control interno finalizan la sesion activa, bajan el audio y ejecutan salida Tauri explicita sin dejar proceso residual.
 - `npm test` pasa con 11 archivos de test y 48 tests.
 - `npm run build` pasa.
 - `cargo check` pasa desde PowerShell normal.
@@ -77,6 +77,7 @@ P9 inicia hardening de distribucion:
 - P9-W1 completo: code signing queda documentado como requisito de distribucion formal sin certificados ni secretos en Git.
 - P9-W2 completo: code signing queda definido para Authenticode/SignTool, con override local/CI no versionado y verificacion de exe, MSI y NSIS.
 - P9-W3 completo: entorno Visual Studio/Windows SDK reparado, build Tauri release validada desde PowerShell normal e instalacion local actualizada con NSIS.
+- P9-W4 completo: identidad distribuida `Focus Track`, binario `focus-track.exe`, version `0.1.1` e icono propio Tauri regenerado.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -220,6 +221,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - P9-W1 completo: CSP estricta para build empaquetada y readiness de code signing documentado.
   - P9-W2 completo: code signing definido con certificado externo, override local/CI no versionado y verificacion SignTool.
   - P9-W3 completo: PowerShell normal, release Tauri e instalacion local validados despues de reparar SDK.
+  - P9-W4 completo: nombre/icono de app distribuidos pulidos como `Focus Track`.
   - Pendiente: adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 7. Exit Criteria
@@ -247,8 +249,9 @@ El programa termina solo cuando:
 - P9-W1 implementa CSP estricta antes de distribucion externa formal.
 - P9-W2 define la ruta de code signing sin versionar secretos.
 - P9-W3 valida que el entorno local compile y empaquete Tauri desde PowerShell normal.
+- P9-W4 valida que la identidad distribuida use `Focus Track`, `focus-track.exe` e icono propio.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing; P9-W3 valida el entorno local reparado y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing; P9-W3 valida el entorno local reparado; P9-W4 pule identidad de app y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 8. Canonical Validation
 
