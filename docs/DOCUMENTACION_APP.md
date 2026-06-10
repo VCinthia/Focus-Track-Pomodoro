@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08. P9-W1 agrega hardening inicial de distribucion al 2026-06-09:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08. P9-W1 agrega hardening inicial de distribucion al 2026-06-09 y P9-W3 valida entorno local e instalacion al 2026-06-10:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y con barra propia de app.
@@ -16,7 +16,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - Audios locales versionados en `resources/pomodoro-session-audios/`.
 - Registro local app-owned via `localStorage` del WebView y contador diario `Focus today`.
 - Tests automatizados actuales pasan: 14 archivos, 59 tests.
-- Build release Tauri pasa y genera ejecutable, MSI y NSIS.
+- Build release Tauri pasa desde PowerShell normal y genera ejecutable, MSI y NSIS.
 - Sin contenido remoto runtime, telemetria, backend, updater automatico ni filesystem amplio.
 - El redisenio visual post-MVP ya tiene PDFs Figma locales documentados y decisiones de flujo confirmadas.
 - Los PDFs de Figma del redisenio post-MVP estan en `resources/figma/` y se documentan en `docs/figma-redesign-flow.md`.
@@ -28,6 +28,7 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - P8-W6 sincroniza `interlude session.mp3` a un clip local verificado de 7 segundos y hace que las transiciones de foco esperen esa duracion antes de iniciar el audio activo.
 - P9-W1 reemplaza `security.csp = null` por una CSP de produccion local-only y agrega `devCsp` para Tauri dev con Vite localhost/HMR.
 - P9-W2 define code signing real para distribucion formal: Authenticode/SignTool, certificado externo, override Tauri local/CI no versionado y verificacion de exe, MSI y NSIS.
+- P9-W3 confirma que Visual Studio/Windows SDK ya compila Tauri desde PowerShell normal y que la app instalada fue actualizada con el NSIS generado.
 - Distribucion externa formal queda pendiente de adquirir certificado/proveedor y ejecutar una build firmada.
 
 ## 1. Proposito

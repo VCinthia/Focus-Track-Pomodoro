@@ -1,6 +1,6 @@
 # Windows Code Signing - Widget Pomodoro
 
-Date: 2026-06-09
+Date: 2026-06-10
 Status: Defined - Certificate Pending
 
 Source references:
@@ -69,10 +69,12 @@ Run from `E:\02.FreelanceProjects\Pomodoro` after the ignored Windows signing co
 ```powershell
 npm test
 npm run build
-cmd.exe /d /v:on /c 'call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 && set "PATH=!USERPROFILE!\.cargo\bin;!PATH!" && set "SCOPE=C:\Program Files\Microsoft Visual Studio\18\Community\SDK\ScopeCppSDK\vc15\SDK" && set "INCLUDE=!SCOPE!\include\shared;!SCOPE!\include\um;!SCOPE!\include\ucrt;!INCLUDE!" && npm run tauri build'
+npm run tauri build
 ```
 
 Tauri should sign the Windows bundle outputs when `bundle.windows` signing fields are available.
+
+P9-W3 validates the local Visual Studio/Windows SDK repair: `npm run tauri build` now passes from plain PowerShell. If the SDK environment breaks again, use Developer PowerShell or the historical `VsDevCmd` command from earlier wave evidence as a diagnostic fallback.
 
 ## Verification
 

@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
-Date: 2026-06-09
-Status: P9-W2 Code Signing Defined
+Date: 2026-06-10
+Status: P9-W3 Environment Validated
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6`, `P8-W7`, `P9-W1` y `P9-W2` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. P9-W1 reemplaza `security.csp = null` por CSP estricta de produccion y `devCsp` separado para desarrollo. P9-W2 define code signing real sin versionar secretos. El redisenio Figma post-MVP queda implementado y verificado.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6`, `P8-W7`, `P9-W1`, `P9-W2` y `P9-W3` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. P9-W1 reemplaza `security.csp = null` por CSP estricta de produccion y `devCsp` separado para desarrollo. P9-W2 define code signing real sin versionar secretos. P9-W3 valida el entorno local reparado, build release desde PowerShell normal e instalacion local actualizada. El redisenio Figma post-MVP queda implementado y verificado.
 
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
 
@@ -18,11 +18,13 @@ P9-W1 endurece la superficie de distribucion: la build empaquetada permite solo 
 
 P9-W2 define code signing: Authenticode/SignTool para exe, MSI y NSIS, certificado externo con private key fuera de Git, `src-tauri/tauri.windows.conf.json` local/CI no versionado y verificacion `signtool verify /pa /v` para cada artefacto.
 
+P9-W3 cierra el cleanup local de entorno: Visual Studio Community 2026 stable e Insiders aparecen completos, `cargo check --manifest-path src-tauri/Cargo.toml` pasa desde PowerShell normal, `npm run tauri build` pasa sin `VsDevCmd` y la app instalada en `%LOCALAPPDATA%\Widget Pomodoro` fue actualizada con el NSIS recien generado.
+
 Decision de entorno para desarrollo Tauri local:
 
-- El Developer Command Prompt de Build Tools queda aceptado como entorno local requerido hasta reparar la instalacion normal.
-- `C:\Users\cinth\.cargo\bin` debe agregarse a `PATH` o inyectarse explicitamente antes de ejecutar comandos Rust/Tauri.
-- Reparar Visual Studio Community / Windows SDK para PowerShell normal queda como cleanup opcional, no como blocker para el MVP local.
+- PowerShell normal queda validado para `cargo check` y `npm run tauri build` despues de reparar Visual Studio/Windows SDK.
+- El Developer Command Prompt o `VsDevCmd` queda como fallback historico si el SDK local vuelve a romperse, no como requisito actual.
+- Para usar `cl`, `link` o `signtool` directamente en terminal generica puede seguir siendo preferible abrir Developer PowerShell; Tauri/Rust ya resuelven MSVC via la instalacion de Visual Studio.
 
 ## Current Repository State Observed
 
@@ -191,28 +193,19 @@ Validado con evidencia fresca:
 | npm | Disponible | `11.13.0` |
 | npx | Disponible | `11.13.0` |
 | Git | Disponible | `git version 2.54.0.windows.1` |
-| rustup | Instalado; requiere PATH explicito en esta sesion PowerShell | `rustup 1.29.0 (28d1352db 2026-03-05)` con `$env:PATH="$env:USERPROFILE\.cargo\bin;$env:PATH"` |
-| rustc | Instalado; requiere PATH explicito en esta sesion PowerShell | `rustc 1.96.0 (ac68faa20 2026-05-25)` con `$env:PATH="$env:USERPROFILE\.cargo\bin;$env:PATH"` |
-| cargo | Instalado; requiere PATH explicito en esta sesion PowerShell | `cargo 1.96.0 (30a34c682 2026-05-25)` con `$env:PATH="$env:USERPROFILE\.cargo\bin;$env:PATH"` |
+| rustup | Disponible en PowerShell normal | `C:\Users\cinth\.cargo\bin\rustup.exe` |
+| rustc | Disponible en PowerShell normal | `C:\Users\cinth\.cargo\bin\rustc.exe` |
+| cargo | Disponible en PowerShell normal | `C:\Users\cinth\.cargo\bin\cargo.exe` |
 | WebView2 Runtime | Disponible | `148.0.3967.96` |
-| Visual Studio Build Tools VC tools | Disponible | `C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools` |
+| Visual Studio Community 2026 | Completo y launchable | `C:\Program Files\Microsoft Visual Studio\18\Community` |
+| Visual Studio Community 2026 Insiders | Completo y launchable | `C:\Program Files\Microsoft Visual Studio\18\Insiders` |
+| MSVC/Windows SDK para Tauri | Disponible via deteccion de Visual Studio | `cargo check --manifest-path src-tauri\Cargo.toml` pasa desde PowerShell normal |
 
-Pendiente de reparar para PowerShell normal:
+Resultado P9-W3:
 
-- `C:\Users\cinth\.cargo\bin` existe, pero no esta en el `PATH` de la sesion PowerShell actual; `rustup`, `rustc` y `cargo` fallan sin agregar esa carpeta explicitamente.
-- `C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\lib\x64\msvcrt.lib` no existe.
-- `C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\specstrings_strict.h` no existe.
-- `npm run tauri dev` desde PowerShell normal falla compilando `vswhom-sys` con `windows.h(171): fatal error C1083: Cannot open include file: 'excpt.h'`.
-
-El mismo `npm run tauri dev` abre la app cuando se ejecuta desde Build Tools con el include de ScopeCppSDK:
-
-```bat
-call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
-set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
-set "SCOPE=C:\Program Files\Microsoft Visual Studio\18\Community\SDK\ScopeCppSDK\vc15\SDK"
-set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INCLUDE%"
-npm run tauri dev
-```
+- `cargo check --manifest-path src-tauri\Cargo.toml`: passed from plain PowerShell.
+- `npm run tauri build`: passed from plain PowerShell and regenerated exe, MSI and NSIS.
+- The old Build Tools/ScopeCppSDK command remains useful only as troubleshooting fallback.
 
 ## Open Gaps
 
@@ -223,7 +216,7 @@ npm run tauri dev
 - P8-W3 cerro motion final, smoke desktop Tauri, build release y smoke release.
 - P8-W5 cierra el polish de fidelidad/flujo antes de P9: selector libre post-descanso, completed auto-return, iconos de piezas graficas y analisis de marco nativo vs marco propio documentado.
 - P8-W7 implementa el marco propio antes de P9: barra `✨ Focus Track`, ventana sin decoraciones nativas, botones propios `-` y `x`, drag region y permissions explicitas de ventana.
-- PowerShell normal todavia requiere reparar PATH/SDK para compilar Tauri sin el entorno Build Tools documentado.
+- P9-W3 valida PowerShell normal para compilar Tauri despues de reparar Visual Studio/Windows SDK.
 - Distribucion externa formal todavia requiere adquirir certificado/proveedor de firma y ejecutar una build firmada.
 
 P8-W7 verification:
@@ -251,6 +244,15 @@ P9-W2 verification:
 - `.gitignore` excludes local signing material and `src-tauri/tauri.windows.conf.json`.
 - Final command evidence lives in `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`.
 
+P9-W3 verification:
+
+- `cargo check --manifest-path src-tauri\Cargo.toml`: passed from plain PowerShell.
+- `npm test`: passed, 14 test files and 59 tests.
+- `npm run build`: passed.
+- `npm run tauri build`: passed from plain PowerShell and regenerated `widget-pomodoro.exe`, MSI and NSIS.
+- NSIS install/update: `Widget Pomodoro_0.1.0_x64-setup.exe /S` exited `0`.
+- Installed app smoke: `%LOCALAPPDATA%\Widget Pomodoro\widget-pomodoro.exe` launched, rendered `✨ Focus Track` and selector, screenshot saved at `C:\Users\cinth\AppData\Local\Temp\pomodoro-installed-current-smoke.png`, then closed without leaving a residual process.
+
 ## Final Run Instructions
 
 Desde `E:\02.FreelanceProjects\Pomodoro`:
@@ -260,21 +262,15 @@ npm install
 npm run dev
 ```
 
-Para desarrollo o build desktop Tauri, usar Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`:
+Para desarrollo o build desktop Tauri, usar PowerShell normal desde `E:\02.FreelanceProjects\Pomodoro`:
 
-```bat
-call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
-set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
-set "SCOPE=C:\Program Files\Microsoft Visual Studio\18\Community\SDK\ScopeCppSDK\vc15\SDK"
-set "INCLUDE=%SCOPE%\include\shared;%SCOPE%\include\um;%SCOPE%\include\ucrt;%INCLUDE%"
+```powershell
+cargo check --manifest-path src-tauri\Cargo.toml
 npm run tauri dev
+npm run tauri build
 ```
 
-Para reproducir la build release en un `cmd.exe` no interactivo, usar delayed expansion para que `INCLUDE` tome el valor correcto luego de `VsDevCmd.bat`:
-
-```bat
-cmd /d /v:on /c "call \"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat\" -arch=x64 -host_arch=x64 && set \"PATH=!USERPROFILE!\.cargo\bin;!PATH!\" && set \"SCOPE=C:\Program Files\Microsoft Visual Studio\18\Community\SDK\ScopeCppSDK\vc15\SDK\" && set \"INCLUDE=!SCOPE!\include\shared;!SCOPE!\include\um;!SCOPE!\include\ucrt;!INCLUDE!\" && npm run tauri build"
-```
+Si el SDK local vuelve a fallar, el comando historico con `VsDevCmd` documentado en waves anteriores puede usarse como fallback de diagnostico.
 
 Artefactos finales generados:
 
@@ -297,6 +293,11 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Current Validation Results
 
+- P9-W3: `cargo check --manifest-path src-tauri\Cargo.toml` pasa desde PowerShell normal.
+- P9-W3: `npm test` pasa; 14 archivos de test, 59 tests.
+- P9-W3: `npm run build` pasa.
+- P9-W3: `npm run tauri build` pasa desde PowerShell normal y regenera exe, MSI y NSIS.
+- P9-W3: instalador NSIS local actualiza `%LOCALAPPDATA%\Widget Pomodoro\widget-pomodoro.exe`; smoke instalado renderiza `✨ Focus Track` y selector.
 - P9-W2: code signing queda definido para Authenticode/SignTool, con certificados/secrets fuera de Git y verificacion de exe, MSI y NSIS.
 - P9-W1: `npm test` pasa; 14 archivos de test, 59 tests.
 - P9-W1: `npm run build` pasa.
@@ -338,7 +339,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 - `npm run build`: pasa para P6-W1.
 - `cargo check`: pasa para P6-W1 desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
 - Smoke Tauri dev P6-W1: `npm run tauri dev` abre `target/debug/widget-pomodoro.exe` desde Build Tools; `CloseMainWindow` retorna true, el proceso sale y no quedan procesos residuales `widget-pomodoro`.
-- `cargo check` desde PowerShell normal: falla antes del codigo de app por el SDK incompleto documentado (`specstrings_strict.h` faltante).
+- Historico P6-W1 antes de P9-W3: `cargo check` desde PowerShell normal fallaba antes del codigo de app por el SDK incompleto documentado (`specstrings_strict.h` faltante).
 - `npm run tauri build`: pasa para P6-W1 desde Build Tools con delayed expansion, Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
 - `npm run tauri build`: genera `src-tauri/target/release/widget-pomodoro.exe` de 126,461,952 bytes.
 - `npm run tauri build`: genera `src-tauri/target/release/bundle/msi/Widget Pomodoro_0.1.0_x64_en-US.msi` de 120,918,016 bytes.
@@ -376,8 +377,8 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 - `npm test -- sessionReducer`: pasa para P2-W1; 1 archivo de test, 8 tests.
 - `npm test -- session`: pasa para P2; 1 archivo de test, 8 tests.
 - `npm test -- timer`: pasa para P2-W2; 1 archivo de test, 7 tests.
-- `rustup`, `rustc` y `cargo` desde PowerShell actual: fallan si `C:\Users\cinth\.cargo\bin` no se agrega a `PATH`; pasan con PATH explicito.
-- `npm run tauri dev` desde PowerShell normal: falla por entorno MSVC/SDK incompleto.
+- Historico P1 antes de P9-W3: `rustup`, `rustc` y `cargo` desde PowerShell fallaban si `C:\Users\cinth\.cargo\bin` no se agregaba a `PATH`; pasaban con PATH explicito.
+- Historico P1 antes de P9-W3: `npm run tauri dev` desde PowerShell normal fallaba por entorno MSVC/SDK incompleto.
 - `npm run tauri dev` desde Build Tools con el entorno documentado: pasa para P1-W2; abre `target\debug\widget-pomodoro.exe`; la ventana base fue detectada como proceso `widget-pomodoro` y cerrada durante smoke verification.
 - Remote-content grep: solo encuentra `tauri.conf.json` schema, `devUrl` localhost y metadata de `Cargo.lock`; no hay runtime UI remoto.
 - Capability grep: solo `src-tauri/capabilities/default.json` con `permissions: ["core:default"]`; `scopeguard` es nombre de crate en `Cargo.lock`, no scope Tauri.
@@ -386,8 +387,8 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 | Risk | Mitigation |
 |---|---|
-| Rust instalado pero fuera del PATH en sesiones PowerShell nuevas | Agregar `C:\Users\cinth\.cargo\bin` al PATH del entorno elegido o prefijarlo en comandos Tauri |
-| PowerShell normal no compila Tauri por MSVC/SDK incompleto | Reparar VS/SDK o usar Build Tools Developer Prompt documentado |
+| Visual Studio/Windows SDK vuelve a quedar inconsistente | Reinstalar o reparar Visual Studio Community 2026 con Desktop development with C++; usar Developer PowerShell como fallback |
+| `cl`, `link` o `signtool` no aparecen en una terminal generica | Abrir Developer PowerShell/Developer Command Prompt; Tauri build ya fue validado via deteccion de Visual Studio |
 | Docs restaurados no coinciden con estado real | Este readiness marca estado actual y gaps pendientes |
 | Audio resources se vuelven a mover o borrar | Mantener `resources/pomodoro-session-audios/` como ruta canonica y verificar inventario en P4 |
 | Semantica Figma confirmada se implementa distinto al MVP | Codificar en P8-W1 con tests de reducer/state machine |
@@ -399,5 +400,4 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 
 ## Recommended Next Step
 
-1. Reparar PowerShell normal o seguir usando Build Tools para comandos Tauri.
-2. Adquirir certificado/proveedor de firma y ejecutar la build firmada antes de distribucion externa formal.
+1. Adquirir certificado/proveedor de firma y ejecutar la build firmada antes de distribucion externa formal.

@@ -1,7 +1,7 @@
 # Phase Plan P9 - Distribution Hardening
 
-Date: 2026-06-09
-Status: P9-W2 Verified - Certificate Pending
+Date: 2026-06-10
+Status: P9-W3 Verified - Certificate Pending
 Phase: `P9`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source security baseline: `docs/security-baseline.md`
@@ -22,6 +22,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - Definir la ruta real de code signing para Windows, incluyendo certificado, config Tauri local/CI y verificacion.
 - Ampliar tests estaticos para evitar regresar a CSP nula.
 - Regenerar build release Tauri.
+- Validar el entorno local reparado, la build release desde PowerShell normal y la instalacion local NSIS.
 
 ### Excluded
 
@@ -100,10 +101,29 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
   Evidence:
   - Pendiente por requerir certificado o proveedor de firma.
 
+- [x] R9.5 Validar entorno local e instalacion actual.
+  Files:
+  - `docs/plans/waves/pomodoro-p9-w3-environment-validation-wave.md`
+  - `docs/engineering-readiness.md`
+  Acceptance:
+  - PowerShell normal puede compilar Tauri despues de reparar Visual Studio/Windows SDK.
+  - Release exe, MSI y NSIS se regeneran sin `VsDevCmd`.
+  - La app instalada se actualiza desde el NSIS generado.
+  Verification:
+  - `cargo check --manifest-path src-tauri\Cargo.toml`
+  - `npm test`
+  - `npm run build`
+  - `npm run tauri build`
+  - NSIS silent install/update
+  - Installed app smoke
+  Evidence:
+  - P9-W3 valida `npm run tauri build` desde PowerShell normal y actualiza `%LOCALAPPDATA%\Widget Pomodoro\widget-pomodoro.exe`.
+
 ## 5. Exit Criteria
 
 - P9-W1 queda cerrado con CSP estricta implementada.
 - Code signing queda definido; la firma real queda pendiente de certificado o proveedor de firma.
+- P9-W3 deja validado el entorno local reparado y la app instalada actualizada.
 - No hay runtime remoto, telemetria, updater ni permisos amplios.
 - Release Tauri se regenera y abre correctamente.
 
@@ -111,3 +131,4 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 
 - `docs/plans/waves/pomodoro-p9-w1-csp-code-signing-readiness-wave.md`
 - `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`
+- `docs/plans/waves/pomodoro-p9-w3-environment-validation-wave.md`

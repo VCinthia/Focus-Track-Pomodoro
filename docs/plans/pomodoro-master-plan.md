@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
-Date: 2026-06-09
-Status: P9-W2 Code Signing Defined
+Date: 2026-06-10
+Status: P9-W3 Environment Validated
 Owner: `CinthiaRV`
 
 Source docs:
@@ -34,10 +34,10 @@ P6 fue cerrado con evidencia:
 - El cierre desde la `x` propia y el control interno finalizan la sesion activa, bajan el audio y ejecutan salida Tauri explicita sin dejar `widget-pomodoro` residual.
 - `npm test` pasa con 11 archivos de test y 48 tests.
 - `npm run build` pasa.
-- `cargo check` pasa desde Build Tools con Rust en `PATH` y ScopeCppSDK en `INCLUDE`.
+- `cargo check` pasa desde PowerShell normal.
 - Smoke Tauri dev abre la app desde Build Tools, `CloseMainWindow` retorna true, el proceso sale y no quedan procesos residuales.
-- `npm run tauri build` pasa desde Build Tools y regenera exe, MSI y NSIS.
-- PowerShell normal sigue bloqueado por el Windows SDK incompleto documentado, no por codigo de la app.
+- `npm run tauri build` pasa desde PowerShell normal y regenera exe, MSI y NSIS.
+- P9-W3 valida la instalacion local actualizada desde el NSIS generado.
 
 P5 fue cerrado con evidencia:
 
@@ -76,6 +76,7 @@ P9 inicia hardening de distribucion:
 - P9-W1 completo: `devCsp` separa los permisos de desarrollo para Vite `localhost:1420` y WebSocket HMR.
 - P9-W1 completo: code signing queda documentado como requisito de distribucion formal sin certificados ni secretos en Git.
 - P9-W2 completo: code signing queda definido para Authenticode/SignTool, con override local/CI no versionado y verificacion de exe, MSI y NSIS.
+- P9-W3 completo: entorno Visual Studio/Windows SDK reparado, build Tauri release validada desde PowerShell normal e instalacion local actualizada con NSIS.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -136,7 +137,7 @@ P1 fue cerrado con evidencia:
 - Docs originales se perdieron y fueron restaurados.
 - Audios estan presentes actualmente en `resources/pomodoro-session-audios/`.
 
-Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff visual, P8 cierra la implementacion post-MVP, P9-W1 endurece CSP para builds empaquetadas y P9-W2 define code signing. Los gaps que siguen vivos para distribucion externa quedan documentados: adquirir certificado/proveedor de firma, ejecutar firma real y PowerShell normal sin MSVC/Windows SDK reparado.
+Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff visual, P8 cierra la implementacion post-MVP, P9-W1 endurece CSP para builds empaquetadas, P9-W2 define code signing y P9-W3 valida el entorno local reparado. Los gaps que siguen vivos para distribucion externa quedan documentados: adquirir certificado/proveedor de firma y ejecutar firma real.
 
 ## 3. Execution Contract
 
@@ -218,6 +219,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - `docs/plans/pomodoro-p9-distribution-hardening-plan.md`
   - P9-W1 completo: CSP estricta para build empaquetada y readiness de code signing documentado.
   - P9-W2 completo: code signing definido con certificado externo, override local/CI no versionado y verificacion SignTool.
+  - P9-W3 completo: PowerShell normal, release Tauri e instalacion local validados despues de reparar SDK.
   - Pendiente: adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 7. Exit Criteria
@@ -244,8 +246,9 @@ El programa termina solo cuando:
 - P8 implementa el flujo Figma post-MVP, sus transiciones y el polish P8-W5.
 - P9-W1 implementa CSP estricta antes de distribucion externa formal.
 - P9-W2 define la ruta de code signing sin versionar secretos.
+- P9-W3 valida que el entorno local compile y empaquete Tauri desde PowerShell normal.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing; P9-W3 valida el entorno local reparado y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 8. Canonical Validation
 
