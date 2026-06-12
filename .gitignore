@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local planning and internal project documentation
+docs/
+
 # Local code-signing material and machine-specific Tauri overrides
 *.pfx
 *.p12
