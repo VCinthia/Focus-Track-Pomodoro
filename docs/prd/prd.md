@@ -31,6 +31,7 @@ Local MVP core and P6 final closeout are implemented on 2026-06-02:
 - P9-W2 defines Windows code signing with Authenticode/SignTool, external certificate material and verification for exe, MSI and NSIS.
 - P9-W4 updates the distributed identity to `Focus Track`, `focus-track.exe`, version `0.1.1` and a project-owned icon.
 - P9-W5 updates the distributed icon to the user-provided key illustration, version `0.1.2`, while keeping the `Focus Track` identity and `focus-track.exe` binary name.
+- P9-W6 rounds the key icon corners, version `0.1.3`, while keeping the same key artwork and app identity.
 - Post-MVP UI redesign has local Figma PDFs and handoff notes documented in `docs/post-mvp-ui-redesign-inputs.md`.
 - Post-MVP Figma PDFs are now available in `resources/figma/` and mapped in `docs/figma-redesign-flow.md`.
 - Post-MVP implementation is complete in P8. P8-W1 implements the initial sequential focus rail state and control semantics, P8-W2 implements the local React/CSS Figma frame UI, P8-W3 verifies accessible motion, desktop smoke and release build, P8-W4 corrects PDF fidelity, P8-W5 polishes post-rest selector flow and graphic-piece assets, P8-W6 syncs focus transition timing to the verified 7 second interlude, and P8-W7 replaces the native frame with an app-owned Figma-aligned titlebar.

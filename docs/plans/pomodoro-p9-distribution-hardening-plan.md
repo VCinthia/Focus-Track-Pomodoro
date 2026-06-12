@@ -1,7 +1,7 @@
 # Phase Plan P9 - Distribution Hardening
 
 Date: 2026-06-12
-Status: P9-W5 Verified - Certificate Pending
+Status: P9-W6 Verified - Certificate Pending
 Phase: `P9`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source security baseline: `docs/security-baseline.md`
@@ -25,6 +25,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - Validar el entorno local reparado, la build release desde PowerShell normal y la instalacion local NSIS.
 - Pulir identidad distribuida: producto `Focus Track`, binario `focus-track.exe`, version `0.1.1` e icono propio.
 - Reemplazar el icono abstracto por la imagen de llave provista por la usuaria, version `0.1.2`.
+- Redondear bordes del icono de llave, version `0.1.3`.
 
 ### Excluded
 
@@ -168,6 +169,28 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
   Evidence:
   - P9-W5 genera iconos desde `resources/app-icon-source.png`, derivado de `resources/img/key.jpg`.
 
+- [x] R9.8 Redondear icono final de llave.
+  Files:
+  - `resources/app-icon-source.png`
+  - `src-tauri/icons/*`
+  - `src-tauri/tauri.conf.json`
+  - `src-tauri/Cargo.toml`
+  - `package.json`
+  - `package-lock.json`
+  - `docs/plans/waves/pomodoro-p9-w6-rounded-key-icon-wave.md`
+  Acceptance:
+  - El icono mantiene la llave de P9-W5.
+  - La fuente normalizada mantiene la llave centrada y usa esquinas transparentes redondeadas.
+  - La version sube a `0.1.3` para diferenciar instaladores y refrescar assets instalados.
+  - El producto sigue siendo `Focus Track` y el binario sigue siendo `focus-track.exe`.
+  Verification:
+  - `cargo check --manifest-path src-tauri\Cargo.toml`
+  - `npm test`
+  - `npm run build`
+  - `npm run tauri build`
+  Evidence:
+  - P9-W6 genera iconos desde `resources/app-icon-source.png` con corner radius `210`.
+
 ## 5. Exit Criteria
 
 - P9-W1 queda cerrado con CSP estricta implementada.
@@ -175,6 +198,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - P9-W3 deja validado el entorno local reparado y la app instalada actualizada.
 - P9-W4 deja pulida la identidad distribuida y reemplaza el icono default.
 - P9-W5 deja aplicado el icono final basado en `resources/img/key.jpg`.
+- P9-W6 deja redondeado el icono final de llave.
 - No hay runtime remoto, telemetria, updater ni permisos amplios.
 - Release Tauri se regenera y abre correctamente.
 
@@ -185,3 +209,4 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - `docs/plans/waves/pomodoro-p9-w3-environment-validation-wave.md`
 - `docs/plans/waves/pomodoro-p9-w4-app-identity-polish-wave.md`
 - `docs/plans/waves/pomodoro-p9-w5-key-image-icon-wave.md`
+- `docs/plans/waves/pomodoro-p9-w6-rounded-key-icon-wave.md`

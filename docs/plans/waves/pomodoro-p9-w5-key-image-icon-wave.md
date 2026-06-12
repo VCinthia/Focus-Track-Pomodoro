@@ -67,3 +67,5 @@ The normalized PNG is generated as a square image using cover-centered scaling. 
 ## Result
 
 The active Focus Track icon is now based on the user-provided key illustration instead of the P9-W4 abstract SVG icon. The local installed app has been updated to version `0.1.2`.
+
+P9-W6 later keeps this artwork and supersedes only the hard square mask with rounded transparent corners.

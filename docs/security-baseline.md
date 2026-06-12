@@ -1,7 +1,7 @@
 # Security Baseline - Widget Pomodoro
 
 Date: 2026-06-12
-Status: Verified For Current MVP Core, P9 CSP, Signing Definition And Key Icon Identity
+Status: Verified For Current MVP Core, P9 CSP, Signing Definition And Rounded Key Icon Identity
 
 Source docs:
 
