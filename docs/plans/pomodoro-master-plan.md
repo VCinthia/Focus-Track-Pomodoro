@@ -1,7 +1,7 @@
 # Master Plan - Widget Pomodoro
 
-Date: 2026-06-10
-Status: P9-W4 App Identity Polished
+Date: 2026-06-12
+Status: P9-W5 Key Image Icon Applied
 Owner: `CinthiaRV`
 
 Source docs:
@@ -78,6 +78,7 @@ P9 inicia hardening de distribucion:
 - P9-W2 completo: code signing queda definido para Authenticode/SignTool, con override local/CI no versionado y verificacion de exe, MSI y NSIS.
 - P9-W3 completo: entorno Visual Studio/Windows SDK reparado, build Tauri release validada desde PowerShell normal e instalacion local actualizada con NSIS.
 - P9-W4 completo: identidad distribuida `Focus Track`, binario `focus-track.exe`, version `0.1.1` e icono propio Tauri regenerado.
+- P9-W5 completo: icono distribuido reemplazado por la ilustracion de llave de `resources/img/key.jpg`, normalizada en `resources/app-icon-source.png`, version `0.1.2`.
 
 P5-W1 fue cerrado con evidencia:
 
@@ -222,6 +223,7 @@ Por lo tanto, el MVP funcional queda cerrado, P7 deja documentado el handoff vis
   - P9-W2 completo: code signing definido con certificado externo, override local/CI no versionado y verificacion SignTool.
   - P9-W3 completo: PowerShell normal, release Tauri e instalacion local validados despues de reparar SDK.
   - P9-W4 completo: nombre/icono de app distribuidos pulidos como `Focus Track`.
+  - P9-W5 completo: icono final reemplazado por la imagen de llave provista por la usuaria.
   - Pendiente: adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 7. Exit Criteria
@@ -250,8 +252,9 @@ El programa termina solo cuando:
 - P9-W2 define la ruta de code signing sin versionar secretos.
 - P9-W3 valida que el entorno local compile y empaquete Tauri desde PowerShell normal.
 - P9-W4 valida que la identidad distribuida use `Focus Track`, `focus-track.exe` e icono propio.
+- P9-W5 valida que el icono distribuido use la imagen de llave provista por la usuaria.
 
-Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing; P9-W3 valida el entorno local reparado; P9-W4 pule identidad de app y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
+Estado del roadmap: P5 dejo validada la base de release; P6 cierra el MVP funcional; P7 documenta el handoff visual post-MVP; P8 cierra el redisenio Figma con motion accesible, smoke desktop, release build y polish de flujo/fidelidad P8-W5; P9-W1 endurece CSP; P9-W2 define code signing; P9-W3 valida el entorno local reparado; P9-W4 pule identidad de app; P9-W5 aplica el icono final de llave y deja pendiente solo adquirir certificado/proveedor y firmar artefactos reales.
 
 ## 8. Canonical Validation
 

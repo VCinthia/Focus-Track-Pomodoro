@@ -82,8 +82,8 @@ Use `signtool verify` from the Windows SDK:
 
 ```powershell
 signtool verify /pa /v "src-tauri\target\release\focus-track.exe"
-signtool verify /pa /v "src-tauri\target\release\bundle\msi\Focus Track_0.1.1_x64_en-US.msi"
-signtool verify /pa /v "src-tauri\target\release\bundle\nsis\Focus Track_0.1.1_x64-setup.exe"
+signtool verify /pa /v "src-tauri\target\release\bundle\msi\Focus Track_0.1.2_x64_en-US.msi"
+signtool verify /pa /v "src-tauri\target\release\bundle\nsis\Focus Track_0.1.2_x64-setup.exe"
 ```
 
 Acceptance:
@@ -97,7 +97,7 @@ Acceptance:
 
 P9-W2 defines the signing decision, artifact targets, Tauri configuration path, secret boundary and verification commands.
 
-P9-W4 updates the distribution identity to `Focus Track` and the Windows binary target to `focus-track.exe`. The `identifier` remains `com.cinthiarv.widgetpomodoro` for upgrade and storage continuity.
+P9-W4 updates the distribution identity to `Focus Track` and the Windows binary target to `focus-track.exe`. P9-W5 keeps that identity and updates the icon source to the key illustration at version `0.1.2`. The `identifier` remains `com.cinthiarv.widgetpomodoro` for upgrade and storage continuity.
 
 Pending before signed public distribution:
 

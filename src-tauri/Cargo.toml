@@ -1,6 +1,6 @@
 [package]
 name = "focus-track"
-version = "0.1.1"
+version = "0.1.2"
 description = "Focus Track desktop app"
 authors = ["CinthiaRV"]
 edition = "2021"

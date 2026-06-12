@@ -1,7 +1,7 @@
 # Phase Plan P9 - Distribution Hardening
 
-Date: 2026-06-10
-Status: P9-W4 Verified - Certificate Pending
+Date: 2026-06-12
+Status: P9-W5 Verified - Certificate Pending
 Phase: `P9`
 Source master plan: `docs/plans/pomodoro-master-plan.md`
 Source security baseline: `docs/security-baseline.md`
@@ -24,6 +24,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - Regenerar build release Tauri.
 - Validar el entorno local reparado, la build release desde PowerShell normal y la instalacion local NSIS.
 - Pulir identidad distribuida: producto `Focus Track`, binario `focus-track.exe`, version `0.1.1` e icono propio.
+- Reemplazar el icono abstracto por la imagen de llave provista por la usuaria, version `0.1.2`.
 
 ### Excluded
 
@@ -126,7 +127,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
   - `src-tauri/Cargo.toml`
   - `package.json`
   - `package-lock.json`
-  - `resources/app-icon-source.svg`
+  - `resources/app-icon-source.svg` (fuente historica P9-W4, supersedida en P9-W5)
   - `src-tauri/icons/*`
   - `docs/plans/waves/pomodoro-p9-w4-app-identity-polish-wave.md`
   Acceptance:
@@ -142,7 +143,30 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
   - `npm run tauri build`
   - Installed app smoke
   Evidence:
-  - P9-W4 genera iconos desde `resources/app-icon-source.svg` y cambia metadata de distribucion a `Focus Track`.
+  - P9-W4 genera iconos desde `resources/app-icon-source.svg` y cambia metadata de distribucion a `Focus Track`; P9-W5 supersede solo el arte visual del icono.
+
+- [x] R9.7 Aplicar icono final de llave.
+  Files:
+  - `resources/img/key.jpg`
+  - `resources/app-icon-source.png`
+  - `src-tauri/icons/*`
+  - `src-tauri/tauri.conf.json`
+  - `src-tauri/Cargo.toml`
+  - `package.json`
+  - `package-lock.json`
+  - `docs/plans/waves/pomodoro-p9-w5-key-image-icon-wave.md`
+  Acceptance:
+  - El icono distribuido usa la ilustracion de llave provista por la usuaria.
+  - La fuente normalizada es cuadrada `1024 x 1024` y mantiene la llave centrada en `32 x 32`.
+  - La version sube a `0.1.2` para diferenciar instaladores y refrescar assets instalados.
+  - El producto sigue siendo `Focus Track` y el binario sigue siendo `focus-track.exe`.
+  Verification:
+  - `cargo check --manifest-path src-tauri\Cargo.toml`
+  - `npm test`
+  - `npm run build`
+  - `npm run tauri build`
+  Evidence:
+  - P9-W5 genera iconos desde `resources/app-icon-source.png`, derivado de `resources/img/key.jpg`.
 
 ## 5. Exit Criteria
 
@@ -150,6 +174,7 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - Code signing queda definido; la firma real queda pendiente de certificado o proveedor de firma.
 - P9-W3 deja validado el entorno local reparado y la app instalada actualizada.
 - P9-W4 deja pulida la identidad distribuida y reemplaza el icono default.
+- P9-W5 deja aplicado el icono final basado en `resources/img/key.jpg`.
 - No hay runtime remoto, telemetria, updater ni permisos amplios.
 - Release Tauri se regenera y abre correctamente.
 
@@ -159,3 +184,4 @@ Cerrar el primer hardening de distribucion formal para Widget Pomodoro sin ampli
 - `docs/plans/waves/pomodoro-p9-w2-code-signing-definition-wave.md`
 - `docs/plans/waves/pomodoro-p9-w3-environment-validation-wave.md`
 - `docs/plans/waves/pomodoro-p9-w4-app-identity-polish-wave.md`
+- `docs/plans/waves/pomodoro-p9-w5-key-image-icon-wave.md`

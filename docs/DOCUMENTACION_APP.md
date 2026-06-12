@@ -2,7 +2,7 @@
 
 ## Estado De Implementacion
 
-MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08. P9-W1 agrega hardening inicial de distribucion al 2026-06-09 y P9-W4 cierra identidad de app al 2026-06-10:
+MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido contra PDFs, pulido en flujo y sincronizado con el interlude al 2026-06-08. P9-W1 agrega hardening inicial de distribucion al 2026-06-09, P9-W4 cierra identidad de app al 2026-06-10 y P9-W5 refina el icono al 2026-06-12:
 
 - App Tauri + React + TypeScript + npm implementada.
 - Ventana fija `300 x 400`, no redimensionable, no maximizizable y con barra propia de app.
@@ -29,7 +29,8 @@ MVP funcional cerrado al 2026-06-02; redisenio Figma post-MVP cerrado, corregido
 - P9-W1 reemplaza `security.csp = null` por una CSP de produccion local-only y agrega `devCsp` para Tauri dev con Vite localhost/HMR.
 - P9-W2 define code signing real para distribucion formal: Authenticode/SignTool, certificado externo, override Tauri local/CI no versionado y verificacion de exe, MSI y NSIS.
 - P9-W3 confirma que Visual Studio/Windows SDK ya compila Tauri desde PowerShell normal y que la app instalada fue actualizada con el NSIS generado.
-- P9-W4 cambia la identidad distribuida a `Focus Track`, genera `focus-track.exe`, sube la version a `0.1.1` y reemplaza el icono default de Tauri por un icono propio derivado del lenguaje visual del proyecto.
+- P9-W4 cambia la identidad distribuida a `Focus Track`, genera `focus-track.exe`, sube la version a `0.1.1` y reemplaza el icono default de Tauri por un icono propio.
+- P9-W5 sube la version a `0.1.2` y reemplaza el icono abstracto por la ilustracion de llave provista en `resources/img/key.jpg`, normalizada en `resources/app-icon-source.png` y regenerada como iconos Tauri.
 - Distribucion externa formal queda pendiente de adquirir certificado/proveedor y ejecutar una build firmada.
 
 ## 1. Proposito

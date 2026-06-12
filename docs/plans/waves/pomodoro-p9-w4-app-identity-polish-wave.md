@@ -37,7 +37,7 @@ The provided full-frame images are useful visual references, but they carry too 
 - pink center clock/focus mark;
 - small gold sparkle accent.
 
-The source lives at `resources/app-icon-source.svg`; generated Tauri icons live under `src-tauri/icons/`.
+The source lived at `resources/app-icon-source.svg` during P9-W4; P9-W5 later replaced it with the key illustration source at `resources/img/key.jpg` and normalized PNG at `resources/app-icon-source.png`.
 
 ## Acceptance Criteria
 
@@ -68,3 +68,5 @@ The source lives at `resources/app-icon-source.svg`; generated Tauri icons live 
 ## Result
 
 The final local app identity is `Focus Track` with `focus-track.exe` and a project-owned icon. The Windows app listing no longer shows the old installed `Widget Pomodoro` entry.
+
+P9-W5 supersedes only the icon artwork; the P9-W4 app identity decision remains unchanged.

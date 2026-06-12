@@ -1,11 +1,11 @@
 # Engineering Readiness - Widget Pomodoro
 
-Date: 2026-06-10
-Status: P9-W4 App Identity Polished
+Date: 2026-06-12
+Status: P9-W5 Key Image Icon Applied
 
 ## Verdict
 
-La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6`, `P8-W7`, `P9-W1`, `P9-W2`, `P9-W3` y `P9-W4` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. P9-W1 reemplaza `security.csp = null` por CSP estricta de produccion y `devCsp` separado para desarrollo. P9-W2 define code signing real sin versionar secretos. P9-W3 valida el entorno local reparado, build release desde PowerShell normal e instalacion local actualizada. P9-W4 reemplaza el nombre distribuido `Widget Pomodoro`/`widget-pomodoro.exe` por `Focus Track`/`focus-track.exe` y cambia el icono default por un icono propio. El redisenio Figma post-MVP queda implementado y verificado.
+La base del MVP local esta estable con scaffold Tauri + React + TypeScript + npm. Las waves `P1-W1`, `P1-W2`, `P2-W1`, `P2-W2`, `P3-W1`, `P3-W2`, `P4-W1`, `P4-W2`, `P5-W1`, `P5-W2`, `P6-W1`, `P7-W1`, `P8-W1`, `P8-W2`, `P8-W3`, `P8-W4`, `P8-W5`, `P8-W6`, `P8-W7`, `P9-W1`, `P9-W2`, `P9-W3`, `P9-W4` y `P9-W5` estan cerradas con evidencia documental. Para P8-W7 pasan `npm test`, `npm run build`, smoke visual `300 x 400` y build Tauri release; la app usa barra propia `✨ Focus Track` sin marco nativo visible. P9-W1 reemplaza `security.csp = null` por CSP estricta de produccion y `devCsp` separado para desarrollo. P9-W2 define code signing real sin versionar secretos. P9-W3 valida el entorno local reparado, build release desde PowerShell normal e instalacion local actualizada. P9-W4 reemplaza el nombre distribuido `Widget Pomodoro`/`widget-pomodoro.exe` por `Focus Track`/`focus-track.exe`. P9-W5 reemplaza el icono abstracto por la ilustracion de llave provista por la usuaria y sube la build a `0.1.2`. El redisenio Figma post-MVP queda implementado y verificado.
 
 P8-W4 corrige una divergencia visual detectada despues del cierre inicial: la UI runtime ahora usa assets locales derivados de los PDFs Figma, elimina la `x` interna y reemplaza botones de texto ajenos al diseno por controles circulares con labels accesibles.
 
@@ -20,7 +20,9 @@ P9-W2 define code signing: Authenticode/SignTool para exe, MSI y NSIS, certifica
 
 P9-W3 cierra el cleanup local de entorno: Visual Studio Community 2026 stable e Insiders aparecen completos, `cargo check --manifest-path src-tauri/Cargo.toml` pasa desde PowerShell normal, `npm run tauri build` pasa sin `VsDevCmd` y la app instalada entonces en `%LOCALAPPDATA%\Widget Pomodoro` fue actualizada con el NSIS recien generado. P9-W4 supersede esa instalacion con `%LOCALAPPDATA%\Focus Track\focus-track.exe`.
 
-P9-W4 cierra la identidad de distribucion: `productName` y titulo Tauri pasan a `Focus Track`, el paquete Rust/npm pasa a `focus-track`, la version pasa a `0.1.1`, el `identifier` se conserva como `com.cinthiarv.widgetpomodoro` para continuidad de upgrade y storage, y los iconos Tauri se regeneran desde `resources/app-icon-source.svg`.
+P9-W4 cierra la identidad de distribucion: `productName` y titulo Tauri pasan a `Focus Track`, el paquete Rust/npm pasa a `focus-track`, la version pasa a `0.1.1` y el `identifier` se conserva como `com.cinthiarv.widgetpomodoro` para continuidad de upgrade y storage.
+
+P9-W5 cierra el ajuste visual del icono: la version pasa a `0.1.2`, `resources/img/key.jpg` queda como fuente original, `resources/app-icon-source.png` como fuente normalizada `1024 x 1024` y los iconos Tauri se regeneran desde esa imagen de llave.
 
 Decision de entorno para desarrollo Tauri local:
 
@@ -261,10 +263,22 @@ P9-W4 verification:
 - `npm test`: passed, 14 test files and 59 tests.
 - `npm run build`: passed.
 - `npm run tauri build`: passed and generated `focus-track.exe`, `Focus Track_0.1.1_x64_en-US.msi` and `Focus Track_0.1.1_x64-setup.exe`.
-- Icon source is tracked at `resources/app-icon-source.svg`; generated Tauri icons live under `src-tauri/icons/`.
+- P9-W4 icon source was tracked at `resources/app-icon-source.svg`; P9-W5 later replaced the active icon source with `resources/img/key.jpg` and `resources/app-icon-source.png`.
 - NSIS install/update: `Focus Track_0.1.1_x64-setup.exe /S` exited `0`.
 - Old installed `Widget Pomodoro 0.1.0`, old generated `widget-pomodoro.exe` artifacts and the stale `widget-pomodoro.lnk` Start Menu shortcut were removed.
 - Installed app smoke: `C:\Users\cinth\AppData\Local\Focus Track\focus-track.exe` launched, rendered `✨ Focus Track` and selector, showed the new icon in the taskbar, screenshot saved at `C:\Users\cinth\AppData\Local\Temp\focus-track-installed-smoke.png`, then closed without leaving residual `focus-track` or `widget-pomodoro` processes.
+
+P9-W5 verification:
+
+- Source image `resources/img/key.jpg`: inspected at `381 x 388`.
+- Normalized icon source `resources/app-icon-source.png`: generated at `1024 x 1024` with cover-centered scaling.
+- Manual visual check: `src-tauri/icons/32x32.png` and `src-tauri/icons/icon.png` show the key illustration centered.
+- `cargo check --manifest-path src-tauri\Cargo.toml`: passed.
+- `npm test`: passed, 14 test files and 59 tests.
+- `npm run build`: passed.
+- `npm run tauri build`: passed and generated `focus-track.exe`, `Focus Track_0.1.2_x64_en-US.msi` and `Focus Track_0.1.2_x64-setup.exe`.
+- NSIS install/update: `Focus Track_0.1.2_x64-setup.exe /S` exited `0`.
+- Installed app smoke: `C:\Users\cinth\AppData\Local\Focus Track\focus-track.exe` launched, Start Menu reported `Focus Track <com.cinthiarv.widgetpomodoro>`, the app closed cleanly and no residual `focus-track` or `widget-pomodoro` processes remained.
 
 ## Final Run Instructions
 
@@ -285,11 +299,11 @@ npm run tauri build
 
 Si el SDK local vuelve a fallar, el comando historico con `VsDevCmd` documentado en waves anteriores puede usarse como fallback de diagnostico.
 
-Artefactos finales P9-W4 generados:
+Artefactos finales P9-W5 generados:
 
 - `src-tauri/target/release/focus-track.exe`
-- `src-tauri/target/release/bundle/msi/Focus Track_0.1.1_x64_en-US.msi`
-- `src-tauri/target/release/bundle/nsis/Focus Track_0.1.1_x64-setup.exe`
+- `src-tauri/target/release/bundle/msi/Focus Track_0.1.2_x64_en-US.msi`
+- `src-tauri/target/release/bundle/nsis/Focus Track_0.1.2_x64-setup.exe`
 
 ## Current Validation Commands
 
@@ -313,6 +327,7 @@ Get-ChildItem -LiteralPath resources\pomodoro-session-audios -File
 - P9-W3: instalador NSIS local actualizo la instalacion previa `%LOCALAPPDATA%\Widget Pomodoro\widget-pomodoro.exe`; ese artefacto quedo supersedido y removido en P9-W4.
 - P9-W4: `cargo check --manifest-path src-tauri\Cargo.toml`, `npm test`, `npm run build` y `npm run tauri build` pasan.
 - P9-W4: identidad distribuida definida como `Focus Track`; binario `focus-track.exe`; icono default reemplazado por icono propio; instalacion local actualizada y smoke instalado pasa.
+- P9-W5: icono distribuido actualizado desde `resources/img/key.jpg` y `resources/app-icon-source.png`; `cargo check`, `npm test`, `npm run build`, `npm run tauri build`, instalacion NSIS y smoke instalado pasan.
 - P9-W2: code signing queda definido para Authenticode/SignTool, con certificados/secrets fuera de Git y verificacion de exe, MSI y NSIS.
 - P9-W1: `npm test` pasa; 14 archivos de test, 59 tests.
 - P9-W1: `npm run build` pasa.
